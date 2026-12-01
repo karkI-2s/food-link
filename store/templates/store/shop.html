@@ -1,0 +1,421 @@
+
+{% extends "store/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Shop" %} | Food Link{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/shop.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- SHOP HERO -->
+<section class="shop-hero">
+
+    <div class="container shop-hero-content">
+
+        <div>
+
+            <span>
+                {% trans "✦ THE GLOBAL FOOD MARKETPLACE" %}
+            </span>
+
+            <h1>
+                {% trans "Explore the world." %}
+                <br>
+                <em>{% trans "One bite at a time." %}</em>
+            </h1>
+
+            <p>
+                {% trans "Discover delicious food, authentic flavors and culinary treasures from around the globe." %}
+            </p>
+
+        </div>
+
+        <div class="shop-hero-icon">
+            🌎
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BREADCRUMB -->
+<div class="container shop-breadcrumb">
+
+    <a href="{% url 'home' %}">
+        {% trans "Home" %}
+    </a>
+
+    /
+
+    <span>
+        {% trans "Shop" %}
+    </span>
+
+</div>
+
+
+<!-- SHOP MAIN -->
+<section class="container shop-main">
+
+    <div class="shop-heading">
+
+        <div>
+
+            <span class="shop-label">
+                {% trans "FIND YOUR NEXT FAVORITE" %}
+            </span>
+
+            <h2>
+                {% trans "Discover" %}
+                <em>{% trans "deliciousness." %}</em>
+            </h2>
+
+            <p>
+                {% trans "Explore our collection of international food." %}
+            </p>
+
+        </div>
+
+
+        <div class="shop-count">
+
+            <span>{{ products|length }}</span>
+
+            {% trans "Products" %}
+
+        </div>
+
+    </div>
+
+
+    <div class="shop-layout">
+
+
+        <!-- SIDEBAR -->
+        <aside class="shop-sidebar">
+
+            <h3>
+                {% trans "Filter Products" %}
+            </h3>
+
+
+            <form method="get" action="{% url 'shop' %}">
+
+
+                <!-- SEARCH -->
+                <div class="filter-group">
+
+                    <label for="shop-search">
+                        {% trans "Search Food" %}
+                    </label>
+
+                    <input
+                        type="search"
+                        id="shop-search"
+                        name="q"
+                        value="{{ request.GET.q|default:'' }}"
+                        placeholder="{% trans 'Search dishes...' %}"
+                    >
+
+                </div>
+
+
+                <!-- CATEGORIES -->
+                <div class="filter-group">
+
+                    <h4>
+                        {% trans "Categories" %}
+                    </h4>
+
+
+                    <label class="filter-option">
+
+                        <input
+                            type="radio"
+                            name="category"
+                            value=""
+                            {% if not request.GET.category %}checked{% endif %}
+                        >
+
+                        {% trans "All Categories" %}
+
+                    </label>
+
+
+                    {% for category in categories %}
+
+                        <label class="filter-option">
+
+                            <input
+                                type="radio"
+                                name="category"
+                                value="{{ category.slug }}"
+                                {% if request.GET.category == category.slug %}checked{% endif %}
+                            >
+
+                            {{ category.name }}
+
+                        </label>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- SORT PRODUCTS -->
+                <div class="filter-group">
+
+                    <h4>
+                        {% trans "Sort Products" %}
+                    </h4>
+
+
+                    <select name="sort">
+
+                        <option value="">
+                            {% trans "Default Sorting" %}
+                        </option>
+
+
+                        <option
+                            value="price_low"
+                            {% if request.GET.sort == 'price_low' %}selected{% endif %}
+                        >
+                            {% trans "Price: Low to High" %}
+                        </option>
+
+
+                        <option
+                            value="price_high"
+                            {% if request.GET.sort == 'price_high' %}selected{% endif %}
+                        >
+                            {% trans "Price: High to Low" %}
+                        </option>
+
+
+                        <option
+                            value="name"
+                            {% if request.GET.sort == 'name' %}selected{% endif %}
+                        >
+                            {% trans "Name: A to Z" %}
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- FILTER BUTTON -->
+                <button type="submit" class="filter-button">
+
+                    {% trans "Apply Filters" %} →
+
+                </button>
+
+
+                <a href="{% url 'shop' %}" class="clear-filter">
+
+                    {% trans "Clear All Filters" %}
+
+                </a>
+
+            </form>
+
+
+            <!-- SIDEBAR PROMOTION -->
+            <div class="sidebar-promo">
+
+                <span>🍜</span>
+
+                <h4>
+                    {% trans "Explore New Flavors" %}
+                </h4>
+
+                <p>
+                    {% trans "Every dish tells a story. Discover yours." %}
+                </p>
+
+                <a href="{% url 'countries' %}">
+                    {% trans "Explore Countries" %} →
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- PRODUCTS -->
+        <div class="shop-products">
+
+
+            <div class="shop-toolbar">
+
+                <span>
+
+                    {% blocktrans count count=products|length %}
+                        Showing {{ count }} product
+                    {% plural %}
+                        Showing {{ count }} products
+                    {% endblocktrans %}
+
+                </span>
+
+
+                <span>
+                    🌍 {% trans "Global Food Collection" %}
+                </span>
+
+            </div>
+
+
+            <div class="shop-product-grid">
+
+
+                {% for product in products %}
+
+                    <article class="shop-product-card">
+
+
+                        <!-- PRODUCT IMAGE -->
+                        <a
+                            href="{% url 'product_detail' product.slug %}"
+                            class="shop-product-image"
+                        >
+
+                            {% if product.image %}
+
+                                <img
+                                    src="{{ product.image.url }}"
+                                    alt="{{ product.name }}"
+                                    loading="lazy"
+                                >
+
+                            {% else %}
+
+                                <div class="no-product-image">
+                                    🍽️
+                                </div>
+
+                            {% endif %}
+
+
+                            <span class="shop-product-tag">
+                                {% trans "FOOD LINK" %}
+                            </span>
+
+                        </a>
+
+
+                        <!-- PRODUCT INFO -->
+                        <div class="shop-product-info">
+
+
+                            <span class="shop-category-name">
+
+                                {% if product.category %}
+
+                                    {{ product.category.name }}
+
+                                {% else %}
+
+                                    {% trans "International Food" %}
+
+                                {% endif %}
+
+                            </span>
+
+
+                            <h3>
+
+                                <a href="{% url 'product_detail' product.slug %}">
+                                    {{ product.name }}
+                                </a>
+
+                            </h3>
+
+
+                            <p>
+                                {{ product.description|truncatewords:12 }}
+                            </p>
+
+
+                            <div class="shop-price-row">
+
+                                <strong>
+                                    ¥{{ product.price }}
+                                </strong>
+
+                                <a
+                                    href="{% url 'product_detail' product.slug %}"
+                                    aria-label="{% trans 'View product' %}"
+                                >
+                                    →
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                {% empty %}
+
+
+                    <!-- EMPTY PRODUCTS -->
+                    <div class="shop-empty">
+
+                        <span>🔍</span>
+
+                        <h3>
+                            {% trans "No products found" %}
+                        </h3>
+
+                        <p>
+                            {% trans "Try another search or explore all our products." %}
+                        </p>
+
+                        <a href="{% url 'shop' %}" class="filter-button">
+                            {% trans "View All Products" %}
+                        </a>
+
+                    </div>
+
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BOTTOM PROMOTION -->
+<section class="shop-bottom-banner">
+
+    <div class="container">
+
+        <span>
+            {% trans "FOOD HAS NO BORDERS" %}
+        </span>
+
+        <h2>
+            {% trans "Discover a new world of taste." %}
+        </h2>
+
+        <a href="{% url 'countries' %}">
+            {% trans "Explore Food By Country" %} →
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

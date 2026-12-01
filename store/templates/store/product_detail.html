@@ -1,0 +1,337 @@
+
+{% extends "store/base.html" %}
+{% load static i18n %}
+
+{% block title %}{{ product.name }} | Food Link{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/product_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="product-page">
+
+    <div class="product-breadcrumb">
+
+        <a href="{% url 'home' %}">{% trans "Home" %}</a>
+
+        <span>/</span>
+
+        <a href="{% url 'shop' %}">{% trans "Shop" %}</a>
+
+        <span>/</span>
+
+        <span>{{ product.name }}</span>
+
+    </div>
+
+
+    <div class="product-layout">
+
+        <!-- PRODUCT IMAGE -->
+        <div class="product-gallery">
+
+            <div class="main-image">
+
+                {% if product.image %}
+
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+
+                {% else %}
+
+                    <div class="image-placeholder">🍽️</div>
+
+                {% endif %}
+
+                <span class="image-tag">
+                    {% trans "Fresh Choice" %}
+                </span>
+
+            </div>
+
+
+            <div class="gallery-caption">
+
+                <span>
+                    🌍 {% trans "Food from around the world" %}
+                </span>
+
+                <span>
+                    {% trans "Quality you can taste" %}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT INFORMATION -->
+        <div class="product-information">
+
+            {% if product.category %}
+
+                <p class="product-category">
+                    {{ product.category.name }}
+                </p>
+
+            {% endif %}
+
+
+            <h1>{{ product.name }}</h1>
+
+
+            <div class="product-rating">
+
+                <span class="stars">★★★★★</span>
+
+                <span>
+                    {% trans "Customer favourite" %}
+                </span>
+
+            </div>
+
+
+            <p class="product-description">
+
+                {% if product.description %}
+
+                    {{ product.description }}
+
+                {% else %}
+
+                    {% blocktrans %}
+                    Discover delicious food made with care. Explore its flavour and enjoy a wonderful food experience with Food Link.
+                    {% endblocktrans %}
+
+                {% endif %}
+
+            </p>
+
+
+            <!-- PRODUCT PRICE -->
+            <div class="product-price">
+
+                <span class="price-label">
+                    {% trans "Our price" %}
+                </span>
+
+                <strong>¥{{ product.price }}</strong>
+
+                <span class="price-note">
+                    {% trans "Tax and delivery may apply" %}
+                </span>
+
+            </div>
+
+
+            <!-- PRODUCT BENEFITS -->
+            <div class="product-benefits">
+
+                <div>
+
+                    <span class="benefit-icon">🚚</span>
+
+                    <div>
+
+                        <strong>
+                            {% trans "Delivery service" %}
+                        </strong>
+
+                        <small>
+                            {% trans "Delivery options at checkout" %}
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <span class="benefit-icon">🥬</span>
+
+                    <div>
+
+                        <strong>
+                            {% trans "Quality food" %}
+                        </strong>
+
+                        <small>
+                            {% trans "Carefully selected products" %}
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <span class="benefit-icon">🔒</span>
+
+                    <div>
+
+                        <strong>
+                            {% trans "Safe shopping" %}
+                        </strong>
+
+                        <small>
+                            {% trans "Shop with confidence" %}
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ADD TO CART -->
+            <form method="POST" class="add-cart-form">
+
+                {% csrf_token %}
+
+                <label for="quantity">
+                    {% trans "Quantity" %}
+                </label>
+
+                <div class="purchase-controls">
+
+                    <input
+                        type="number"
+                        id="quantity"
+                        name="quantity"
+                        value="1"
+                        min="1"
+                        max="20"
+                        required
+                    >
+
+                    <button type="submit" class="add-cart-button">
+
+                        <span>🛒</span>
+
+                        {% trans "Add to Cart" %}
+
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            {% if added_to_cart %}
+
+                <p class="cart-success">
+                    ✓ {% trans "Product added to your cart!" %}
+                </p>
+
+            {% endif %}
+
+
+            <!-- EXTRA PRODUCT INFORMATION -->
+            <div class="product-extra">
+
+                <p>
+                    <strong>{% trans "Product ID" %}:</strong>
+                    #{{ product.id }}
+                </p>
+
+                {% if product.category %}
+
+                    <p>
+                        <strong>{% trans "Category" %}:</strong>
+                        {{ product.category.name }}
+                    </p>
+
+                {% endif %}
+
+                <p>
+                    <strong>{% trans "Available" %}:</strong>
+                    {% trans "Contact us for availability" %}
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- RELATED PRODUCTS -->
+{% if related_products %}
+
+<section class="related-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="eyebrow">
+                {% trans "YOU MAY ALSO LIKE" %}
+            </span>
+
+            <h2>
+                {% trans "Explore More Flavours" %}
+            </h2>
+
+        </div>
+
+        <a href="{% url 'shop' %}" class="view-all">
+            {% trans "View all products" %} →
+        </a>
+
+    </div>
+
+
+    <div class="related-grid">
+
+        {% for item in related_products %}
+
+            <article class="related-card">
+
+                <a href="{% url 'product_detail' item.slug %}">
+
+                    <div class="related-image">
+
+                        {% if item.image %}
+
+                            <img
+                                src="{{ item.image.url }}"
+                                alt="{{ item.name }}"
+                                loading="lazy"
+                            >
+
+                        {% else %}
+
+                            <div class="image-placeholder">🍴</div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="related-info">
+
+                        <h3>{{ item.name }}</h3>
+
+                        <p>¥{{ item.price }}</p>
+
+                    </div>
+
+                </a>
+
+            </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endif %}
+
+{% endblock %}

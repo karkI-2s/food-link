@@ -1,0 +1,152 @@
+
+{% extends "store/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Login" %} | Food Link{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="auth-page">
+
+    <div class="auth-visual">
+        <div class="auth-visual-content">
+            <span class="auth-brand">FOOD LINK</span>
+
+            <h1>
+                {% trans "Discover the world, one bite at a time." %}
+            </h1>
+
+            <p>
+                {% trans "Explore authentic food, discover new cultures and enjoy flavours from around the world." %}
+            </p>
+
+            <div class="auth-food-icons">🍣 🍕 🍜 🥗 🍛</div>
+
+            <div class="auth-visual-bottom">
+                {% trans "GOOD FOOD. GLOBAL CONNECTIONS." %}
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-form-side">
+        <div class="auth-form-container">
+
+            <a href="{% url 'home' %}" class="auth-back">
+                ← {% trans "Back to Home" %}
+            </a>
+
+            <span class="auth-eyebrow">
+                {% trans "WELCOME BACK" %}
+            </span>
+
+            <h2>{% trans "Login to your account" %}</h2>
+
+            <p class="auth-subtitle">
+                {% trans "Welcome back! Please enter your details." %}
+            </p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="auth-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" action="{% url 'login' %}">
+                {% csrf_token %}
+
+                <div class="auth-field">
+                    <label for="username">
+                        {% trans "Username" %}
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="{% trans 'Enter your username' %}"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="auth-field">
+                    <label for="password">
+                        {% trans "Password" %}
+                    </label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="{% trans 'Enter your password' %}"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            onclick="togglePassword('password', this)"
+                        >
+                            {% trans "Show" %}
+                        </button>
+                    </div>
+                </div>
+
+                <div class="auth-options">
+                    <label>
+                        <input type="checkbox" name="remember">
+                        {% trans "Remember me" %}
+                    </label>
+
+                    <a href="{% url 'password_reset' %}">
+                        {% trans "Forgot password?" %}
+                    </a>
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    {% trans "Login" %} →
+                </button>
+            </form>
+
+            <div class="auth-switch">
+                {% trans "Don't have an account?" %}
+
+                <a href="{% url 'register' %}">
+                    {% trans "Create account" %}
+                </a>
+            </div>
+
+            <div class="auth-secure">
+                🔒 {% trans "Your account is protected by Django authentication." %}
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<script>
+const showPasswordText = "{% trans 'Show' %}";
+const hidePasswordText = "{% trans 'Hide' %}";
+
+function togglePassword(id, button) {
+    const field = document.getElementById(id);
+
+    if (field.type === "password") {
+        field.type = "text";
+        button.textContent = hidePasswordText;
+    } else {
+        field.type = "password";
+        button.textContent = showPasswordText;
+    }
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,778 @@
+
+{% extends "store/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Seller Dashboard" %} | Food Link{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/seller_dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="seller-dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="seller-sidebar">
+
+        <div class="seller-brand">
+            <div class="seller-brand-icon">F</div>
+            <div>
+                <strong>Food Link</strong>
+                <span>{% trans "SELLER CENTER" %}</span>
+            </div>
+        </div>
+
+        <div class="seller-profile">
+
+            <div class="seller-avatar">
+                {{ request.user.first_name|default:request.user.username|first|upper }}
+            </div>
+
+            <div>
+                <strong>{{ request.user.get_full_name|default:request.user.username }}</strong>
+                <span>{% trans "Seller Account" %}</span>
+            </div>
+
+        </div>
+
+        <nav class="seller-navigation">
+
+            <span class="seller-nav-heading">
+                {% trans "MAIN MENU" %}
+            </span>
+
+            <a href="{% url 'seller_dashboard' %}" class="active">
+                <span>▦</span> {% trans "Dashboard" %}
+            </a>
+
+            <a href="#customer-purchases">
+                <span>□</span> {% trans "My Sales" %}
+            </a>
+
+            <a href="#recent-orders">
+                <span>▤</span> {% trans "Recent Orders" %}
+            </a>
+
+            <a href="{% url 'profile' %}">
+                <span>♙</span> {% trans "My Profile" %}
+            </a>
+
+            <span class="seller-nav-heading seller-nav-second">
+                {% trans "ACCOUNT" %}
+            </span>
+
+            <a href="{% url 'profile' %}">
+                <span>⚙</span> {% trans "Settings" %}
+            </a>
+
+            <a href="{% url 'home' %}">
+                <span>⌂</span> {% trans "Visit Store" %}
+            </a>
+
+            <form
+                method="post"
+                action="{% url 'logout' %}"
+                class="seller-logout-form"
+            >
+
+                {% csrf_token %}
+
+                <button type="submit">
+                    <span>↪</span> {% trans "Logout" %}
+                </button>
+
+            </form>
+
+        </nav>
+
+
+        <div class="seller-sidebar-bottom">
+
+            <div class="seller-help-icon">?</div>
+
+            <strong>
+                {% trans "Need Help?" %}
+            </strong>
+
+            <p>
+                {% trans "Contact our Food Link support team." %}
+            </p>
+
+            <a href="{% url 'contact' %}">
+                {% trans "Get Support" %} →
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="seller-main">
+
+
+        <!-- TOPBAR -->
+        <header class="seller-topbar">
+
+            <div>
+
+                <span class="seller-date-label">
+                    {% trans "SELLER WORKSPACE" %}
+                </span>
+
+                <h1>
+                    {% trans "Dashboard Overview" %}
+                </h1>
+
+                <p>
+
+                    {% trans "Welcome back," %}
+                    {{ request.user.first_name|default:request.user.username }}!
+
+                </p>
+
+            </div>
+
+
+            <div class="seller-top-actions">
+
+                <a href="{% url 'home' %}" class="store-preview">
+                    ↗ {% trans "Visit Store" %}
+                </a>
+
+                <div class="seller-top-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME BANNER -->
+        <section class="seller-welcome">
+
+            <div>
+
+                <span>
+                    {% trans "FOOD LINK SELLER CENTER" %}
+                </span>
+
+                <h2>
+                    {% trans "Grow Your Business With Food Link." %}
+                </h2>
+
+                <p>
+                    {% trans "Manage your products, follow customer orders and build your global food business." %}
+                </p>
+
+                <a href="#customer-purchases">
+                    {% trans "View My Sales" %} →
+                </a>
+
+            </div>
+
+
+            <div class="seller-welcome-graphic">
+
+                <div class="seller-graphic-circle">🌍</div>
+
+                <span>
+                    {% trans "SELL WORLDWIDE" %}
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- SELLER REWARD POINTS -->
+        <section class="seller-section seller-reward-section">
+
+            <div class="seller-section-heading">
+
+                <div>
+
+                    <span>
+                        {% trans "FOOD LINK REWARDS" %}
+                    </span>
+
+                    <h2>
+                        {% trans "My Seller Reward Points" %} 🎁
+                    </h2>
+
+                </div>
+
+                <span class="seller-reward-label">
+                    {% trans "Seller Rewards" %}
+                </span>
+
+            </div>
+
+
+            <div class="seller-reward-overview">
+
+                <div class="seller-reward-main">
+
+                    <div class="seller-reward-icon">
+                        ⭐
+                    </div>
+
+                    <div>
+
+                        <small>
+                            {% trans "TOTAL EARNED POINTS" %}
+                        </small>
+
+                        <h2>
+                            {{ seller_total_earned_points|default:0 }}
+                        </h2>
+
+                        <span>
+                            {% trans "Available reward transactions" %}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="seller-reward-balance">
+
+                    <span>💰</span>
+
+                    <div>
+
+                        <small>
+                            {% trans "AVAILABLE POINTS" %}
+                        </small>
+
+                        <strong>
+                            {{ seller_available_points|default:0 }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="seller-reward-note">
+
+                <span>💡</span>
+
+                <p>
+                    {% trans "Seller reward points are credited when an order is both delivered and paid. Your points are calculated according to the Food Link reward policy." %}
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="seller-statistics">
+
+
+            <!-- REVENUE -->
+            <article class="seller-stat-card">
+
+                <div class="stat-icon green">💰</div>
+
+                <span>
+                    {% trans "Total Revenue" %}
+                </span>
+
+                <h2 class="revenue-totals">
+
+                    {% for revenue in revenue_by_currency %}
+
+                        <span>
+                            {{ revenue.currency }}
+                            {{ revenue.total|floatformat:2 }}
+                        </span>
+
+                    {% empty %}
+
+                        <span>—</span>
+
+                    {% endfor %}
+
+                </h2>
+
+                <small>
+                    {% trans "Based on available order data" %}
+                </small>
+
+            </article>
+
+
+            <!-- PRODUCTS -->
+            <article class="seller-stat-card">
+
+                <div class="stat-icon orange">📦</div>
+
+                <span>
+                    {% trans "Total Products" %}
+                </span>
+
+                <h2>
+                    {{ total_products|default:0 }}
+                </h2>
+
+                <small>
+                    {% trans "Products in your store" %}
+                </small>
+
+            </article>
+
+
+            <!-- ORDERS -->
+            <article class="seller-stat-card">
+
+                <div class="stat-icon blue">🛒</div>
+
+                <span>
+                    {% trans "Total Orders" %}
+                </span>
+
+                <h2>
+                    {{ total_orders|default:0 }}
+                </h2>
+
+                <small>
+                    {% trans "Orders received" %}
+                </small>
+
+            </article>
+
+
+            <!-- CUSTOMERS -->
+            <article class="seller-stat-card">
+
+                <div class="stat-icon purple">👥</div>
+
+                <span>
+                    {% trans "Customers" %}
+                </span>
+
+                <h2>
+                    {{ total_customers|default:0 }}
+                </h2>
+
+                <small>
+                    {% trans "Unique customers" %}
+                </small>
+
+            </article>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+        <section class="seller-section">
+
+            <div class="seller-section-heading">
+
+                <div>
+
+                    <span>
+                        {% trans "QUICK MANAGEMENT" %}
+                    </span>
+
+                    <h2>
+                        {% trans "Manage Your Business" %}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="seller-quick-actions">
+
+
+                <a href="#customer-purchases" class="quick-action">
+
+                    <div class="quick-action-icon">🛍️</div>
+
+                    <div>
+
+                        <strong>
+                            {% trans "My Sales" %}
+                        </strong>
+
+                        <small>
+                            {% trans "View your product sales" %}
+                        </small>
+
+                    </div>
+
+                    <span>→</span>
+
+                </a>
+
+
+                <a href="#recent-orders" class="quick-action">
+
+                    <div class="quick-action-icon">📋</div>
+
+                    <div>
+
+                        <strong>
+                            {% trans "Manage Orders" %}
+                        </strong>
+
+                        <small>
+                            {% trans "Check customer orders" %}
+                        </small>
+
+                    </div>
+
+                    <span>→</span>
+
+                </a>
+
+
+                <a href="{% url 'profile' %}" class="quick-action">
+
+                    <div class="quick-action-icon">👤</div>
+
+                    <div>
+
+                        <strong>
+                            {% trans "Seller Profile" %}
+                        </strong>
+
+                        <small>
+                            {% trans "Update account information" %}
+                        </small>
+
+                    </div>
+
+                    <span>→</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMER PURCHASE DETAILS -->
+        <section class="seller-section" id="customer-purchases">
+
+            <div class="seller-section-heading">
+
+                <div>
+
+                    <span>
+                        {% trans "SALES TRANSPARENCY" %}
+                    </span>
+
+                    <h2>
+                        {% trans "Customer Purchase Details" %}
+                    </h2>
+
+                </div>
+
+
+                <span>
+
+                    {% blocktrans count item_count=seller_order_detail|length %}
+                        {{ item_count }} item
+                    {% plural %}
+                        {{ item_count }} items
+                    {% endblocktrans %}
+
+                </span>
+
+            </div>
+
+
+            <div class="seller-orders-table">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>{% trans "ORDER ID" %}</th>
+                            <th>{% trans "CUSTOMER" %}</th>
+                            <th>{% trans "PRODUCT" %}</th>
+                            <th>{% trans "QUANTITY" %}</th>
+                            <th>{% trans "SALE AMOUNT" %}</th>
+                            <th>{% trans "STATUS" %}</th>
+                            <th>{% trans "ACTION" %}</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for item in seller_order_detail %}
+
+                            <tr>
+
+
+                                <!-- ORDER ID -->
+                                <td class="order-number">
+                                    #{{ item.order.id }}
+                                </td>
+
+
+                                <!-- CUSTOMER -->
+                                <td>
+
+                                    <strong>
+                                        {{ item.order.full_name }}
+                                    </strong>
+
+                                    <small>
+                                        {{ item.order.email }}
+                                    </small>
+
+                                </td>
+
+
+                                <!-- PRODUCT -->
+                                <td>
+
+                                    <strong>
+                                        {{ item.product.name }}
+                                    </strong>
+
+                                </td>
+
+
+                                <!-- QUANTITY -->
+                                <td>
+                                    {{ item.quantity }}
+                                </td>
+
+
+                                <!-- SALE AMOUNT -->
+                                <td class="order-amount">
+
+                                    {{ item.order.currency }}
+                                    {{ item.line_total|floatformat:2 }}
+
+                                </td>
+
+
+                                <!-- STATUS -->
+                                <td>
+
+                                    <span class="order-status">
+                                        {{ item.order.status }}
+                                    </span>
+
+                                </td>
+
+
+                                <!-- ACTION -->
+                                <td>
+
+                                    <a
+                                        href="{% url 'seller_order_detail' order_number=item.order.order_number %}"
+                                        class="order-view-link"
+                                    >
+                                        {% trans "View Details" %} →
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+
+                        {% empty %}
+
+                            <tr>
+
+                                <td colspan="7" class="no-orders">
+
+                                    <span>🛍️</span>
+
+                                    <strong>
+                                        {% trans "No Customer Purchases Yet" %}
+                                    </strong>
+
+                                    <small>
+                                        {% trans "Customer product purchases will appear here." %}
+                                    </small>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT ORDERS -->
+        <section class="seller-section" id="recent-orders">
+
+            <div class="seller-section-heading">
+
+                <div>
+
+                    <span>
+                        {% trans "ORDER MANAGEMENT" %}
+                    </span>
+
+                    <h2>
+                        {% trans "Recent Orders" %}
+                    </h2>
+
+                </div>
+
+                <a href="#recent-orders" class="view-all-orders">
+                    {% trans "View Recent Orders" %} →
+                </a>
+
+            </div>
+
+
+            <div class="seller-orders-table">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>{% trans "ORDER ID" %}</th>
+                            <th>{% trans "CUSTOMER" %}</th>
+                            <th>{% trans "DATE" %}</th>
+                            <th>{% trans "AMOUNT" %}</th>
+                            <th>{% trans "STATUS" %}</th>
+                            <th>{% trans "ACTION" %}</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for order in recent_orders %}
+
+                            <tr>
+
+
+                                <!-- ORDER ID -->
+                                <td class="order-number">
+                                    #{{ order.id }}
+                                </td>
+
+
+                                <!-- CUSTOMER -->
+                                <td>
+
+                                    <strong>
+                                        {{ order.full_name }}
+                                    </strong>
+
+                                    <small>
+                                        {{ order.email }}
+                                    </small>
+
+                                </td>
+
+
+                                <!-- DATE -->
+                                <td>
+                                    {{ order.created_at|date:"M d, Y" }}
+                                </td>
+
+
+                                <!-- AMOUNT -->
+                                <td class="order-amount">
+
+                                    {{ order.currency }}
+                                    {{ order.total|floatformat:2 }}
+
+                                </td>
+
+
+                                <!-- STATUS -->
+                                <td>
+
+                                    <span class="order-status">
+                                        {{ order.status }}
+                                    </span>
+
+                                </td>
+
+
+                                <!-- ACTION -->
+                                <td>
+
+                                    <a
+                                        href="{% url 'seller_order_detail' order_number=order.order_number %}"
+                                        class="order-view-link"
+                                    >
+                                        {% trans "View Details" %} →
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+
+                        {% empty %}
+
+                            <tr>
+
+                                <td colspan="6" class="no-orders">
+
+                                    <span>📦</span>
+
+                                    <strong>
+                                        {% trans "No Orders Yet" %}
+                                    </strong>
+
+                                    <small>
+                                        {% trans "Your recent orders will appear here." %}
+                                    </small>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="seller-footer">
+
+            © {% now "Y" %}
+            {% trans "Food Link Seller Center. All rights reserved." %}
+
+        </footer>
+
+    </main>
+
+</div>
+
+{% endblock %}

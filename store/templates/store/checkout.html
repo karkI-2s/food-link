@@ -1,0 +1,706 @@
+
+{% extends "store/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Checkout" %} | Food Link{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/checkout.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="checkout-page">
+
+    <!-- HERO -->
+    <div class="checkout-hero">
+        <div>
+            <span>{% trans "ALMOST THERE" %}</span>
+
+            <h1>
+                {% trans "Complete Your" %}
+                <strong>{% trans "Order" %}</strong>
+            </h1>
+
+            <p>
+                {% trans "Just a few details before your delicious journey begins." %}
+            </p>
+        </div>
+
+        <div class="checkout-hero-icon">🥡</div>
+    </div>
+
+
+    <!-- BREADCRUMB -->
+    <div class="checkout-breadcrumb">
+
+        <a href="{% url 'home' %}">
+            {% trans "Home" %}
+        </a>
+
+        <span>/</span>
+
+        <a href="{% url 'cart' %}">
+            {% trans "Cart" %}
+        </a>
+
+        <span>/</span>
+
+        <span>{% trans "Checkout" %}</span>
+
+    </div>
+
+
+    <!-- MESSAGES -->
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="checkout-message {{ message.tags }}" role="status">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <form
+        method="POST"
+        action="{% url 'checkout' %}"
+        class="checkout-layout"
+    >
+
+        {% csrf_token %}
+
+
+        <!-- LEFT SIDE -->
+        <div class="checkout-main">
+
+
+            <!-- CUSTOMER INFORMATION -->
+            <section class="checkout-card">
+
+                <div class="checkout-card-heading">
+
+                    <div class="checkout-number">01</div>
+
+                    <div>
+                        <h2>{% trans "Customer Information" %}</h2>
+                        <p>{% trans "Who is placing this order?" %}</p>
+                    </div>
+
+                </div>
+
+
+                <div class="checkout-form-grid">
+
+                    <div class="form-field">
+
+                        <label for="full_name">
+                            {% trans "Full Name" %} *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="full_name"
+                            name="full_name"
+                            value="{{ form_data.full_name|default:'' }}"
+                            placeholder="{% trans 'Enter your full name' %}"
+                            maxlength="150"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-field">
+
+                        <label for="email">
+                            {% trans "Email Address" %} *
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value="{{ form_data.email|default:'' }}"
+                            placeholder="example@email.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-field full-width">
+
+                        <label for="phone">
+                            {% trans "Phone Number" %} *
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            value="{{ form_data.phone|default:'' }}"
+                            placeholder="+81 90 1234 5678"
+                            autocomplete="tel"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- DELIVERY ADDRESS -->
+            <section class="checkout-card">
+
+                <div class="checkout-card-heading">
+
+                    <div class="checkout-number">02</div>
+
+                    <div>
+                        <h2>{% trans "Delivery Address" %}</h2>
+                        <p>{% trans "Where should we deliver your order?" %}</p>
+                    </div>
+
+                </div>
+
+
+                <div class="checkout-form-grid">
+
+
+                    <!-- COUNTRY -->
+                    <div class="form-field">
+
+                        <label for="country">
+                            {% trans "Country" %} *
+                        </label>
+
+                        <select id="country" name="country" required>
+
+                            <option value="">
+                                {% trans "Select country" %}
+                            </option>
+
+                            {% for country in countries %}
+
+                                <option
+                                    value="{{ country.id }}"
+                                    {% if form_data.country == country.id|stringformat:"s" %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    {{ country.name }}
+                                </option>
+
+                            {% empty %}
+
+                                <option value="" disabled>
+                                    {% trans "No countries available" %}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- CITY -->
+                    <div class="form-field">
+
+                        <label for="city">
+                            {% trans "City" %} *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="city"
+                            name="city"
+                            value="{{ form_data.city|default:'' }}"
+                            placeholder="{% trans 'Your city' %}"
+                            maxlength="100"
+                            autocomplete="address-level2"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- POSTAL CODE -->
+                    <div class="form-field full-width">
+
+                        <label for="postal_code">
+                            {% trans "Postal Code" %}
+                        </label>
+
+                        <input
+                            type="text"
+                            id="postal_code"
+                            name="postal_code"
+                            value="{{ form_data.postal_code|default:'' }}"
+                            placeholder="{% trans 'Postal / ZIP code' %}"
+                            maxlength="20"
+                            autocomplete="postal-code"
+                        >
+
+                    </div>
+
+
+                    <!-- STREET ADDRESS -->
+                    <div class="form-field full-width">
+
+                        <label for="address">
+                            {% trans "Street Address" %} *
+                        </label>
+
+                        <textarea
+                            id="address"
+                            name="address"
+                            rows="3"
+                            placeholder="{% trans 'House number, street, building, apartment...' %}"
+                            maxlength="500"
+                            autocomplete="street-address"
+                            required
+                        >{{ form_data.address|default:'' }}</textarea>
+
+                    </div>
+
+
+                    <!-- DELIVERY INSTRUCTIONS -->
+                    <div class="form-field full-width">
+
+                        <label for="instructions">
+                            {% trans "Delivery Instructions" %}
+                        </label>
+
+                        <textarea
+                            id="instructions"
+                            name="instructions"
+                            rows="3"
+                            placeholder="{% trans 'Any special delivery instructions? (Optional)' %}"
+                            maxlength="500"
+                        >{{ form_data.instructions|default:'' }}</textarea>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- REWARD POINTS -->
+            <section class="checkout-card reward-checkout-card">
+
+                <div class="checkout-card-heading">
+
+                    <div class="checkout-number">03</div>
+
+                    <div>
+                        <h2>{% trans "Food Link Rewards" %}</h2>
+
+                        <p>
+                            {% trans "Use your points to save money on this order." %}
+                        </p>
+                    </div>
+
+                </div>
+
+
+                {% if user.is_authenticated %}
+
+
+                    <div class="reward-balance-box">
+
+                        <div class="reward-balance-icon">
+                            🎁
+                        </div>
+
+                        <div class="reward-balance-info">
+
+                            <span>
+                                {% trans "Your Available Points" %}
+                            </span>
+
+                            <strong>
+                                {{ available_points|default:0 }}
+                                {% trans "Points" %}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="reward-points-info">
+
+                        <p>
+                            <strong>
+                                {% trans "1 Point = ¥1 Discount" %}
+                            </strong>
+                        </p>
+
+                        <p>
+                            {% trans "You can use your available points to reduce your order subtotal." %}
+                        </p>
+
+                    </div>
+
+
+                    <div class="form-field reward-input-field">
+
+                        <label for="points_to_use">
+                            {% trans "How many points would you like to use?" %}
+                        </label>
+
+                        <input
+                            type="number"
+                            id="points_to_use"
+                            name="points_to_use"
+                            value="{{ points_to_use|default:0 }}"
+                            min="0"
+                            max="{{ available_points|default:0 }}"
+                            step="1"
+                            placeholder="{% trans 'Enter points' %}"
+                        >
+
+                        <small>
+
+                            {% trans "Maximum available:" %}
+
+                            {{ available_points|default:0 }}
+
+                            {% trans "points" %}
+
+                        </small>
+
+                    </div>
+
+
+                    <div class="reward-note">
+
+                        <span>💡</span>
+
+                        <p>
+                            {% trans "Points can be earned after an order is both delivered and paid. You can use your existing points on this order." %}
+                        </p>
+
+                    </div>
+
+
+                {% else %}
+
+
+                    <div class="reward-login-message">
+
+                        <div class="reward-balance-icon">
+                            🎁
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                {% trans "Want to use reward points?" %}
+                            </strong>
+
+                            <p>
+                                {% trans "Please log in to check your points balance and receive discounts." %}
+                            </p>
+
+                            <a href="{% url 'login' %}">
+                                {% trans "Login to Your Account" %} →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <input
+                        type="hidden"
+                        name="points_to_use"
+                        value="0"
+                    >
+
+                {% endif %}
+
+            </section>
+
+
+
+            <!-- PAYMENT METHOD -->
+            <section class="checkout-card">
+
+                <div class="checkout-card-heading">
+
+                    <div class="checkout-number">04</div>
+
+                    <div>
+                        <h2>{% trans "Payment Method" %}</h2>
+
+                        <p>
+                            {% trans "Select how you would like to pay." %}
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="payment-options">
+
+                    <label class="payment-option">
+
+                        <input
+                            type="radio"
+                            name="payment_method"
+                            value="cod"
+                            checked
+                            required
+                        >
+
+                        <span class="payment-icon">💵</span>
+
+                        <span class="payment-text">
+
+                            <strong>
+                                {% trans "Cash on Delivery" %}
+                            </strong>
+
+                            <small>
+                                {% trans "Pay when your order arrives." %}
+                            </small>
+
+                        </span>
+
+                        <span class="payment-check"></span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="reward-note">
+
+                    <span>🔒</span>
+
+                    <p>
+                        {% trans "Your order will be placed with Cash on Delivery. Online payment options will be available after payment integration." %}
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- TERMS -->
+            <label class="terms-checkbox">
+
+                <input
+                    type="checkbox"
+                    name="agree_terms"
+                    value="yes"
+                    required
+                >
+
+                <span>
+                    {% trans "I confirm that my information is correct and agree to the order terms." %}
+                </span>
+
+            </label>
+
+
+        </div>
+
+
+
+        <!-- RIGHT SIDE: ORDER SUMMARY -->
+        <aside class="checkout-summary">
+
+
+            <div class="checkout-summary-heading">
+
+                <span>
+                    {% trans "YOUR PURCHASE" %}
+                </span>
+
+                <h2>
+                    {% trans "Order Summary" %}
+                </h2>
+
+            </div>
+
+
+
+            <!-- PRODUCTS -->
+            {% for item in cart_items %}
+
+                <div class="checkout-product">
+
+                    <div class="checkout-product-image">
+
+                        {% if item.product.image %}
+
+                            <img
+                                src="{{ item.product.image.url }}"
+                                alt="{{ item.product.name }}"
+                            >
+
+                        {% else %}
+
+                            🍽️
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="checkout-product-info">
+
+                        <strong>
+                            {{ item.product.name }}
+                        </strong>
+
+                        <small>
+                            {% trans "Quantity" %}: {{ item.quantity }}
+                        </small>
+
+                    </div>
+
+
+                    <strong class="checkout-product-price">
+                        ¥{{ item.total }}
+                    </strong>
+
+                </div>
+
+            {% empty %}
+
+                <p>
+                    {% trans "Your cart is empty." %}
+                </p>
+
+            {% endfor %}
+
+
+
+            <!-- SUBTOTAL -->
+            <div class="checkout-total-line">
+
+                <span>
+                    {% trans "Subtotal" %}
+                </span>
+
+                <strong>
+                    ¥{{ subtotal }}
+                </strong>
+
+            </div>
+
+
+
+            <!-- DELIVERY -->
+            <div class="checkout-total-line">
+
+                <span>
+                    {% trans "Delivery" %}
+                </span>
+
+                <strong>
+                    ¥{{ delivery_fee|default:0 }}
+                </strong>
+
+            </div>
+
+
+
+            <!-- TAX -->
+            <div class="checkout-total-line">
+
+                <span>
+                    {% trans "Tax" %}
+                </span>
+
+                <strong>
+                    ¥{{ tax|default:0 }}
+                </strong>
+
+            </div>
+
+
+
+            <!-- REWARD DISCOUNT -->
+            {% if points_discount %}
+
+                <div class="checkout-total-line reward-discount-line">
+
+                    <span>
+                        🎁 {% trans "Reward Discount" %}
+                    </span>
+
+                    <strong>
+                        -¥{{ points_discount }}
+                    </strong>
+
+                </div>
+
+            {% endif %}
+
+
+
+            <div class="checkout-summary-divider"></div>
+
+
+
+            <!-- GRAND TOTAL -->
+            <div class="checkout-grand-total">
+
+                <span>
+                    {% trans "Total Amount" %}
+                </span>
+
+                <strong>
+                    ¥{{ grand_total|default:subtotal }}
+                </strong>
+
+            </div>
+
+
+
+            <!-- PLACE ORDER -->
+            <button type="submit" class="place-order-button">
+
+                {% trans "Place My Order" %}
+
+                <span>→</span>
+
+            </button>
+
+
+
+            <p class="checkout-security">
+                🔒 {% trans "Your information is handled securely." %}
+            </p>
+
+
+
+            <a href="{% url 'cart' %}" class="edit-cart-link">
+                ← {% trans "Return to Cart" %}
+            </a>
+
+
+        </aside>
+
+    </form>
+
+</section>
+
+{% endblock %}

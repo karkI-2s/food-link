@@ -1,0 +1,259 @@
+
+/* =================================
+   FOOD LINK - MY ORDERS
+================================= */
+
+.orders-page {
+    min-height: 750px;
+    padding: 60px 25px 90px;
+    background: #f5f8f4;
+}
+
+.orders-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    max-width: 1050px;
+    margin: 0 auto 35px;
+}
+
+.orders-header span {
+    color: #e27e42;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.orders-header h1 {
+    margin: 12px 0;
+    color: #183c2a;
+    font-size: 35px;
+    font-weight: 900;
+}
+
+.orders-header p {
+    color: #89948b;
+    font-size: 13px;
+}
+
+.orders-shop-btn {
+    padding: 15px 20px;
+    border-radius: 10px;
+    background: #e9783d;
+    color: white;
+    font-size: 12px;
+    font-weight: 850;
+    text-decoration: none;
+}
+
+/* SUMMARY */
+
+.orders-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    max-width: 1050px;
+    margin: 0 auto 25px;
+}
+
+.orders-summary > div {
+    padding: 23px;
+    border: 1px solid #e9eee8;
+    border-radius: 13px;
+    background: white;
+}
+
+.orders-summary span,
+.orders-summary strong {
+    display: block;
+}
+
+.orders-summary span {
+    color: #89948b;
+    font-size: 11px;
+}
+
+.orders-summary strong {
+    margin-top: 10px;
+    color: #183c2a;
+    font-size: 22px;
+}
+
+/* ORDER CARD */
+
+.orders-list {
+    display: grid;
+    gap: 18px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.order-card {
+    padding: 25px;
+    border: 1px solid #e8eee7;
+    border-radius: 14px;
+    background: white;
+    transition: .25s;
+}
+
+.order-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(30,70,40,.06);
+}
+
+.order-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #edf0eb;
+}
+
+.order-label {
+    color: #9ba49b;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.order-card-top h3 {
+    margin: 7px 0 0;
+    color: #183c2a;
+    font-size: 19px;
+}
+
+.order-status {
+    padding: 8px 13px;
+    border-radius: 20px;
+    background: #fff1df;
+    color: #c7772c;
+    font-size: 10px;
+    font-weight: 850;
+}
+
+.status-delivered {
+    background: #e7f6e9;
+    color: #32814a;
+}
+
+.status-cancelled {
+    background: #ffebeb;
+    color: #c44747;
+}
+
+.status-pending {
+    background: #fff1df;
+    color: #c7772c;
+}
+
+.order-information {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 23px 0;
+}
+
+.order-information small,
+.order-information strong {
+    display: block;
+}
+
+.order-information small {
+    margin-bottom: 9px;
+    color: #9ba49b;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.order-information strong {
+    color: #344c3b;
+    font-size: 12px;
+}
+
+.order-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 18px;
+    border-top: 1px solid #edf0eb;
+}
+
+.order-card-bottom span {
+    color: #929c93;
+    font-size: 10px;
+}
+
+.order-card-bottom a {
+    color: #34764a;
+    font-size: 11px;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+/* EMPTY STATE */
+
+.orders-empty {
+    max-width: 550px;
+    padding: 65px 25px;
+    margin: 30px auto;
+    border: 1px solid #e8eee7;
+    border-radius: 18px;
+    background: white;
+    text-align: center;
+}
+
+.orders-empty > div {
+    font-size: 65px;
+}
+
+.orders-empty h2 {
+    margin: 18px 0 10px;
+    color: #183c2a;
+    font-size: 24px;
+}
+
+.orders-empty p {
+    color: #929c93;
+    font-size: 12px;
+}
+
+.orders-empty a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 23px;
+    border-radius: 9px;
+    background: #e9783d;
+    color: white;
+    font-size: 12px;
+    font-weight: 850;
+    text-decoration: none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 650px) {
+    .orders-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .orders-header h1 {
+        font-size: 29px;
+    }
+
+    .orders-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .order-information {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .order-card-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

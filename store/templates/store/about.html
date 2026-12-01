@@ -1,0 +1,322 @@
+
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% trans "About Us" %} | Food Link</title>
+
+    <meta name="description" content="{% trans 'Learn about Food Link, our mission, vision and passion for bringing global food cultures together.' %}">
+
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+
+    <a href="{% url 'home' %}" class="logo">
+        Food<span>Link</span>
+    </a>
+
+    <nav>
+        <a href="{% url 'home' %}">{% trans "Home" %}</a>
+
+        <a href="{% url 'shop' %}">{% trans "Shop" %}</a>
+
+        <a href="{% url 'countries' %}">{% trans "Countries" %}</a>
+
+        <a href="{% url 'about' %}" class="active">
+            {% trans "About" %}
+        </a>
+
+        <a href="{% url 'contact' %}">{% trans "Contact" %}</a>
+    </nav>
+
+    <a href="{% url 'shop' %}" class="header-btn">
+        {% trans "Explore Food" %} →
+    </a>
+
+</header>
+
+<main>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                {% trans "WELCOME TO FOOD LINK" %}
+            </span>
+
+            <h1>
+                {% trans "One World." %}
+                <br>
+                <span>{% trans "Many Flavours." %}</span>
+            </h1>
+
+            <p>
+                {% trans "Bringing the taste of the world closer to your table. Discover amazing dishes, explore different cultures and enjoy unforgettable food experiences." %}
+            </p>
+
+            <a href="{% url 'shop' %}" class="hero-btn">
+                {% trans "Discover Our Foods" %} →
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1000"
+                alt="{% trans 'Delicious international food' %}"
+            >
+
+        </div>
+
+    </section>
+
+
+    <!-- OUR STORY -->
+    <section class="story section">
+
+        <div class="story-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900"
+                alt="{% trans 'Fresh food' %}"
+            >
+
+        </div>
+
+        <div class="story-content">
+
+            <span class="eyebrow">
+                {% trans "OUR STORY" %}
+            </span>
+
+            <h2>
+                {% trans "Food Connects" %}
+                <br>
+                <span>{% trans "Every Culture" %}</span>
+            </h2>
+
+            <p>
+                {% trans "Food Link is a global food marketplace concept created to bring people closer through food." %}
+            </p>
+
+            <p>
+                {% trans "From traditional Nepali dishes to Japanese favourites, Indian spices and Italian classics, we want to make discovering different cuisines simple and enjoyable." %}
+            </p>
+
+            <p>
+                {% trans "Our vision is to create one convenient place where food lovers can explore flavours from around the world." %}
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MISSION AND VISION -->
+    <section class="mission section">
+
+        <div class="section-title">
+
+            <span class="eyebrow">
+                {% trans "WHAT DRIVES US" %}
+            </span>
+
+            <h2>{% trans "Our Mission & Vision" %}</h2>
+
+            <p>
+                {% trans "More than food. It's about connecting people." %}
+            </p>
+
+        </div>
+
+        <div class="mission-grid">
+
+            <!-- MISSION CARD -->
+            <div class="mission-card">
+
+                <div class="mission-icon">🌍</div>
+
+                <h3>{% trans "Our Mission" %}</h3>
+
+                <p>
+                    {% trans "Make international food discovery accessible, convenient and enjoyable for everyone." %}
+                </p>
+
+            </div>
+
+            <!-- VISION CARD -->
+            <div class="mission-card">
+
+                <div class="mission-icon">🚀</div>
+
+                <h3>{% trans "Our Vision" %}</h3>
+
+                <p>
+                    {% trans "Build a trusted global platform that celebrates food, cultures and local flavours." %}
+                </p>
+
+            </div>
+
+            <!-- VALUES CARD -->
+            <div class="mission-card">
+
+                <div class="mission-icon">❤️</div>
+
+                <h3>{% trans "Our Values" %}</h3>
+
+                <p>
+                    {% trans "Quality, customer satisfaction, cultural diversity and a passion for delicious food." %}
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- COUNTRIES SECTION -->
+    <section class="countries-section section">
+
+        <div class="section-title">
+
+            <span class="eyebrow">
+                {% trans "A WORLD OF TASTE" %}
+            </span>
+
+            <h2>{% trans "Explore Food Cultures" %}</h2>
+
+            <p>
+                {% trans "Every country has a story. Every dish has a flavour." %}
+            </p>
+
+        </div>
+
+        <div class="country-grid">
+
+            <!-- NEPAL -->
+            <div class="country-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600"
+                    alt="{% trans 'Nepali cuisine' %}"
+                >
+
+                <div>
+                    <h3>🇳🇵 {% trans "Nepal" %}</h3>
+                    <p>{% trans "Traditional Himalayan flavours" %}</p>
+                </div>
+
+            </div>
+
+            <!-- JAPAN -->
+            <div class="country-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600"
+                    alt="{% trans 'Japanese sushi' %}"
+                >
+
+                <div>
+                    <h3>🇯🇵 {% trans "Japan" %}</h3>
+                    <p>{% trans "Fresh and beautiful cuisine" %}</p>
+                </div>
+
+            </div>
+
+            <!-- INDIA -->
+            <div class="country-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600"
+                    alt="{% trans 'Indian food' %}"
+                >
+
+                <div>
+                    <h3>🇮🇳 {% trans "India" %}</h3>
+                    <p>{% trans "Rich spices and flavours" %}</p>
+                </div>
+
+            </div>
+
+            <!-- ITALY -->
+            <div class="country-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600"
+                    alt="{% trans 'Italian pasta' %}"
+                >
+
+                <div>
+                    <h3>🇮🇹 {% trans "Italy" %}</h3>
+                    <p>{% trans "Classic pasta and pizza" %}</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="center-btn">
+
+            <a href="{% url 'countries' %}" class="hero-btn">
+                {% trans "Explore All Countries" %} →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    <section class="cta">
+
+        <span class="eyebrow">
+            {% trans "YOUR NEXT FOOD ADVENTURE" %}
+        </span>
+
+        <h2>{% trans "Ready to Taste the World?" %}</h2>
+
+        <p>
+            {% trans "Discover your next favourite dish with Food Link." %}
+        </p>
+
+        <a href="{% url 'shop' %}" class="hero-btn">
+            {% trans "Start Exploring" %} →
+        </a>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-logo">
+        Food<span>Link</span>
+    </div>
+
+    <p>
+        {% trans "Fresh Food. Global Taste. One Connection." %}
+    </p>
+
+    <p class="copyright">
+        © {% now "Y" %} Food Link.
+        {% trans "All rights reserved." %}
+    </p>
+
+</footer>
+
+</body>
+</html>

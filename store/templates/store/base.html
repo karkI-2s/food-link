@@ -1,0 +1,1106 @@
+
+{% load static i18n %}
+{% get_current_language as CURRENT_LANGUAGE %}
+
+<!DOCTYPE html>
+<html
+    lang="{{ CURRENT_LANGUAGE }}"
+    dir="{% if CURRENT_LANGUAGE == 'ar' or CURRENT_LANGUAGE == 'ur' %}rtl{% else %}ltr{% endif %}"
+>
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Food Link | Global Food Marketplace{% endblock %}</title>
+
+    <meta name="description" content="{% trans 'Discover authentic food, recipes and products from around the world with Food Link.' %}">
+    <meta name="theme-color" content="#092b20">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+    {% block extra_css %}{% endblock %}
+
+    <!-- =========================================
+         FOOD LINK MULTILINGUAL CSS
+    ========================================== -->
+
+    <style>
+
+        /* LANGUAGE SELECTOR */
+
+        .language-form {
+            display: inline-flex;
+            align-items: center;
+            margin: 0 8px;
+        }
+
+        .language-select {
+            background: #ffffff;
+            color: #092b20;
+            border: 1px solid #dce5df;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            max-width: 170px;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        .language-select:hover,
+        .language-select:focus {
+            border-color: #168653;
+            box-shadow: 0 0 0 3px rgba(22,134,83,0.10);
+        }
+
+        .mobile-language {
+            display: none;
+        }
+
+        .language-select option {
+            padding: 8px;
+        }
+
+        /* MOBILE LANGUAGE */
+
+        @media (max-width: 900px) {
+
+            .desktop-language {
+                display: none !important;
+            }
+
+            .mobile-language {
+                display: block;
+                padding: 12px 15px;
+            }
+
+            .mobile-language .language-form {
+                margin: 0;
+                width: 100%;
+            }
+
+            .mobile-language .language-select {
+                width: 100%;
+                max-width: 100%;
+            }
+
+        }
+
+        /* =====================================
+           RTL SUPPORT - ARABIC AND URDU
+        ====================================== */
+
+        html[dir="rtl"] body {
+            direction: rtl;
+            text-align: right;
+        }
+
+        html[dir="rtl"] .announcement-inner,
+        html[dir="rtl"] .header-inner {
+            direction: rtl;
+        }
+
+        html[dir="rtl"] .main-navigation {
+            direction: rtl;
+        }
+
+        html[dir="rtl"] .header-actions {
+            direction: rtl;
+        }
+
+        html[dir="rtl"] .footer-container {
+            direction: rtl;
+        }
+
+        html[dir="rtl"] .footer-column,
+        html[dir="rtl"] .footer-brand-column {
+            text-align: right;
+        }
+
+        html[dir="rtl"] input,
+        html[dir="rtl"] textarea,
+        html[dir="rtl"] select {
+            direction: rtl;
+            text-align: right;
+        }
+
+        html[dir="rtl"] .language-select {
+            direction: rtl;
+        }
+
+        html[dir="rtl"] .mobile-nav-account {
+            text-align: right;
+        }
+
+        /* RESPONSIVE LANGUAGE SELECTOR */
+
+        @media (max-width: 900px) {
+
+            html[dir="rtl"] .mobile-language .language-form {
+                direction: rtl;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+     ANNOUNCEMENT BAR
+========================================== -->
+
+<div class="announcement-bar">
+
+    <div class="announcement-inner">
+
+        <div class="announcement-message">
+
+            <span class="announcement-globe">✦</span>
+
+            <span>
+                {% trans "One world. Thousands of flavours. One destination." %}
+            </span>
+
+        </div>
+
+        <a href="{% url 'countries' %}" class="announcement-link">
+
+            {% trans "Explore the world" %}
+
+            <span>↗</span>
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     HEADER
+========================================== -->
+
+<header class="site-header" id="siteHeader">
+
+    <div class="header-inner">
+
+
+        <!-- LOGO -->
+
+        <a href="{% url 'home' %}"
+           class="brand-logo"
+           aria-label="{% trans 'Food Link home' %}">
+
+            <span class="brand-icon">
+                F<span class="brand-icon-dot">.</span>
+            </span>
+
+            <span class="brand-name">
+                food<span>link</span>
+            </span>
+
+        </a>
+
+
+        <!-- MOBILE MENU BUTTON -->
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="{% trans 'Open navigation menu' %}"
+            aria-expanded="false"
+            aria-controls="mainNavigation"
+        >
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+
+        <!-- MAIN NAVIGATION -->
+
+        <nav
+            class="main-navigation"
+            id="mainNavigation"
+            aria-label="{% trans 'Main navigation' %}"
+        >
+
+            <a href="{% url 'home' %}"
+               class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+
+                {% trans "Home" %}
+
+            </a>
+
+
+            <a href="{% url 'shop' %}"
+               class="{% if request.resolver_match.url_name == 'shop' or request.resolver_match.url_name == 'product_detail' %}active{% endif %}">
+
+                {% trans "Shop" %}
+
+            </a>
+
+
+            <a href="{% url 'categories' %}"
+               class="{% if request.resolver_match.url_name == 'categories' %}active{% endif %}">
+
+                {% trans "Categories" %}
+
+            </a>
+
+
+            <a href="{% url 'countries' %}"
+               class="{% if request.resolver_match.url_name == 'countries' or request.resolver_match.url_name == 'country_store' %}active{% endif %}">
+
+                {% trans "Countries" %}
+
+            </a>
+
+
+            <a href="{% url 'recipes' %}"
+               class="{% if request.resolver_match.url_name == 'recipes' or request.resolver_match.url_name == 'recipe_detail' %}active{% endif %}">
+
+                {% trans "Recipes" %}
+
+            </a>
+
+
+            <a href="{% url 'booking' %}"
+               class="{% if request.resolver_match.url_name == 'booking' %}active{% endif %}">
+
+                {% trans "Booking" %}
+
+            </a>
+
+
+            <a href="{% url 'about' %}"
+               class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">
+
+                {% trans "About" %}
+
+            </a>
+
+
+            <a href="{% url 'contact' %}"
+               class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
+
+                {% trans "Contact" %}
+
+            </a>
+
+
+            <!-- =================================
+                 MOBILE LANGUAGE SELECTOR
+            ================================== -->
+
+            <div class="mobile-language">
+
+                <form
+                    action="{% url 'set_language' %}"
+                    method="post"
+                    class="language-form"
+                >
+
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="next"
+                        value="{{ request.get_full_path }}"
+                    >
+
+                    {% get_available_languages as LANGUAGES %}
+
+                    <select
+                        name="language"
+                        class="language-select"
+                        aria-label="{% trans 'Select language' %}"
+                        onchange="this.form.submit()"
+                    >
+
+                        {% for lang_code, lang_name in LANGUAGES %}
+
+                            <option
+                                value="{{ lang_code }}"
+                                {% if lang_code == CURRENT_LANGUAGE %}selected{% endif %}
+                            >
+
+                                {% if lang_code == "en" %}🇬🇧
+                                {% elif lang_code == "ne" %}🇳🇵
+                                {% elif lang_code == "ja" %}🇯🇵
+                                {% elif lang_code == "hi" %}🇮🇳
+                                {% elif lang_code == "zh-hans" %}🇨🇳
+                                {% elif lang_code == "zh-hant" %}🇹🇼
+                                {% elif lang_code == "ko" %}🇰🇷
+                                {% elif lang_code == "fr" %}🇫🇷
+                                {% elif lang_code == "de" %}🇩🇪
+                                {% elif lang_code == "es" %}🇪🇸
+                                {% elif lang_code == "pt" %}🇧🇷
+                                {% elif lang_code == "ar" %}🇸🇦
+                                {% elif lang_code == "th" %}🇹🇭
+                                {% elif lang_code == "vi" %}🇻🇳
+                                {% elif lang_code == "id" %}🇮🇩
+                                {% elif lang_code == "it" %}🇮🇹
+                                {% elif lang_code == "ru" %}🇷🇺
+                                {% elif lang_code == "tr" %}🇹🇷
+                                {% elif lang_code == "bn" %}🇧🇩
+                                {% elif lang_code == "ur" %}🇵🇰
+                                {% endif %}
+
+                                {{ lang_name }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </form>
+
+            </div>
+
+
+            <!-- MOBILE ACCOUNT LINKS -->
+
+            <div class="mobile-nav-account">
+
+                {% if user.is_authenticated %}
+
+                    <a href="{% url 'profile' %}">
+                        {% trans "My Account" %}
+                    </a>
+
+                    <a href="{% url 'my_orders' %}">
+                        {% trans "My Orders" %}
+                    </a>
+
+                    <a href="{% url 'wishlist' %}">
+                        {% trans "Wishlist" %}
+                    </a>
+
+                    <form method="post" action="{% url 'logout' %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit">
+                            {% trans "Logout" %}
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}">
+                        {% trans "Login" %}
+                    </a>
+
+                    <a href="{% url 'register' %}">
+                        {% trans "Create Account" %}
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </nav>
+
+
+        <!-- =================================
+             HEADER ACTIONS
+        ================================== -->
+
+        <div class="header-actions">
+
+
+            <!-- DESKTOP LANGUAGE SELECTOR -->
+
+            <form
+                action="{% url 'set_language' %}"
+                method="post"
+                class="language-form desktop-language"
+            >
+
+                {% csrf_token %}
+
+                <input
+                    type="hidden"
+                    name="next"
+                    value="{{ request.get_full_path }}"
+                >
+
+                {% get_available_languages as LANGUAGES %}
+
+                <select
+                    name="language"
+                    class="language-select"
+                    aria-label="{% trans 'Select language' %}"
+                    onchange="this.form.submit()"
+                >
+
+                    {% for lang_code, lang_name in LANGUAGES %}
+
+                        <option
+                            value="{{ lang_code }}"
+                            {% if lang_code == CURRENT_LANGUAGE %}selected{% endif %}
+                        >
+
+                            {% if lang_code == "en" %}🇬🇧
+                            {% elif lang_code == "ne" %}🇳🇵
+                            {% elif lang_code == "ja" %}🇯🇵
+                            {% elif lang_code == "hi" %}🇮🇳
+                            {% elif lang_code == "zh-hans" %}🇨🇳
+                            {% elif lang_code == "zh-hant" %}🇹🇼
+                            {% elif lang_code == "ko" %}🇰🇷
+                            {% elif lang_code == "fr" %}🇫🇷
+                            {% elif lang_code == "de" %}🇩🇪
+                            {% elif lang_code == "es" %}🇪🇸
+                            {% elif lang_code == "pt" %}🇧🇷
+                            {% elif lang_code == "ar" %}🇸🇦
+                            {% elif lang_code == "th" %}🇹🇭
+                            {% elif lang_code == "vi" %}🇻🇳
+                            {% elif lang_code == "id" %}🇮🇩
+                            {% elif lang_code == "it" %}🇮🇹
+                            {% elif lang_code == "ru" %}🇷🇺
+                            {% elif lang_code == "tr" %}🇹🇷
+                            {% elif lang_code == "bn" %}🇧🇩
+                            {% elif lang_code == "ur" %}🇵🇰
+                            {% endif %}
+
+                            {{ lang_name }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </form>
+
+
+            <!-- CART -->
+
+            <a href="{% url 'cart' %}" class="cart-button">
+
+                <span class="cart-icon">🛒</span>
+
+                <span class="cart-label">
+                    {% trans "Cart" %}
+                </span>
+
+                {% if cart_count %}
+
+                    <span class="cart-count">
+                        {{ cart_count }}
+                    </span>
+
+                {% endif %}
+
+            </a>
+
+
+            <!-- ACCOUNT -->
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'profile' %}" class="account-button">
+
+                    <span class="account-avatar">👤</span>
+
+                    <span>
+                        {% trans "Account" %}
+                    </span>
+
+                </a>
+
+
+                <form
+                    method="post"
+                    action="{% url 'logout' %}"
+                    class="desktop-logout"
+                >
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="logout-button">
+
+                        {% trans "Logout" %}
+
+                    </button>
+
+                </form>
+
+
+            {% else %}
+
+                <a href="{% url 'login' %}" class="login-button">
+
+                    {% trans "Login" %}
+
+                </a>
+
+
+                <a href="{% url 'register' %}" class="signup-button">
+
+                    {% trans "Join Food Link" %}
+
+                    <span>↗</span>
+
+                </a>
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================
+     DJANGO MESSAGES
+========================================== -->
+
+{% if messages %}
+
+    <div class="messages-container" id="messagesContainer">
+
+        {% for message in messages %}
+
+            <div class="message-alert {{ message.tags }}" role="status">
+
+                <span class="message-symbol">
+
+                    {% if message.tags == 'success' %}✓
+                    {% elif message.tags == 'error' %}!
+                    {% elif message.tags == 'warning' %}⚠
+                    {% else %}i{% endif %}
+
+                </span>
+
+                <span class="message-text">
+                    {{ message }}
+                </span>
+
+                <button
+                    type="button"
+                    class="message-close"
+                    aria-label="{% trans 'Dismiss notification' %}"
+                >
+                    ×
+                </button>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+{% endif %}
+
+
+<!-- =========================================
+     MAIN CONTENT
+========================================== -->
+
+<main class="main-content">
+
+    {% block content %}{% endblock %}
+
+</main>
+
+
+<!-- =========================================
+     FOOTER
+========================================== -->
+
+<footer class="site-footer">
+
+    <div class="footer-glow"></div>
+
+    <div class="footer-container">
+
+
+        <!-- BRAND -->
+
+        <div class="footer-brand-column">
+
+            <a href="{% url 'home' %}" class="footer-brand">
+
+                <span class="footer-brand-icon">
+                    F<span>.</span>
+                </span>
+
+                <span>
+                    food<span>link</span>
+                </span>
+
+            </a>
+
+
+            <p class="footer-description">
+
+                {% trans "Bringing cultures closer through food." %}
+
+                {% trans "Discover authentic flavours, explore global recipes and enjoy products from around the world." %}
+
+            </p>
+
+
+            <!-- SOCIAL LINKS -->
+
+            <div class="footer-socials">
+
+                <a
+                    href="https://www.facebook.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook"
+                >
+
+                    <i class="fa-brands fa-facebook-f"></i>
+
+                </a>
+
+
+                <a
+                    href="https://www.instagram.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                >
+
+                    <i class="fa-brands fa-instagram"></i>
+
+                </a>
+
+
+                <a
+                    href="https://www.youtube.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="YouTube"
+                >
+
+                    <i class="fa-brands fa-youtube"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- DISCOVER -->
+
+        <div class="footer-column">
+
+            <h3>
+                {% trans "Discover" %}
+            </h3>
+
+            <a href="{% url 'home' %}">
+                {% trans "Home" %}
+            </a>
+
+            <a href="{% url 'shop' %}">
+                {% trans "Explore Shop" %}
+            </a>
+
+            <a href="{% url 'categories' %}">
+                {% trans "Food Categories" %}
+            </a>
+
+            <a href="{% url 'countries' %}">
+                {% trans "Countries" %}
+            </a>
+
+            <a href="{% url 'recipes' %}">
+                {% trans "Global Recipes" %}
+            </a>
+
+            <a href="{% url 'booking' %}">
+                {% trans "Reserve a Table" %}
+            </a>
+
+        </div>
+
+
+        <!-- ACCOUNT -->
+
+        <div class="footer-column">
+
+            <h3>
+                {% trans "Your Account" %}
+            </h3>
+
+            <a href="{% url 'profile' %}">
+                {% trans "My Account" %}
+            </a>
+
+            <a href="{% url 'cart' %}">
+                {% trans "Shopping Cart" %}
+            </a>
+
+            <a href="{% url 'my_orders' %}">
+                {% trans "My Orders" %}
+            </a>
+
+            <a href="{% url 'tracking' %}">
+                {% trans "Track an Order" %}
+            </a>
+
+            <a href="{% url 'wishlist' %}">
+                {% trans "Wishlist" %}
+            </a>
+
+        </div>
+
+
+        <!-- SUPPORT -->
+
+        <div class="footer-column">
+
+            <h3>
+                {% trans "Help & Support" %}
+            </h3>
+
+            <a href="{% url 'about' %}">
+                {% trans "About Food Link" %}
+            </a>
+
+            <a href="{% url 'contact' %}">
+                {% trans "Contact Us" %}
+            </a>
+
+            <a href="{% url 'faq' %}">
+                {% trans "Frequently Asked Questions" %}
+            </a>
+
+            <a href="{% url 'privacy_policy' %}">
+                {% trans "Privacy Policy" %}
+            </a>
+
+            <a href="{% url 'terms_conditions' %}">
+                {% trans "Terms & Conditions" %}
+            </a>
+
+            <a href="{% url 'seller_dashboard' %}">
+                {% trans "Seller Dashboard" %}
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- FOOTER BOTTOM -->
+
+    <div class="footer-bottom">
+
+        <p>
+
+            © {% now "Y" %} Food Link.
+
+            {% trans "All rights reserved." %}
+
+        </p>
+
+
+        <p>
+
+            {% trans "Made with" %}
+
+            <span class="footer-heart">♥</span>
+
+            {% trans "for food lovers worldwide." %}
+
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================================
+     BACK TO TOP
+========================================== -->
+
+<button
+    type="button"
+    class="back-to-top"
+    id="backToTop"
+    aria-label="{% trans 'Back to top' %}"
+>
+
+    ↑
+
+</button>
+
+
+<!-- =========================================
+     GLOBAL JAVASCRIPT
+========================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    const menuToggle = document.getElementById("menuToggle");
+
+    const navigation = document.getElementById("mainNavigation");
+
+    const header = document.getElementById("siteHeader");
+
+    const backToTop = document.getElementById("backToTop");
+
+
+    // =====================================
+    // TRANSLATED MOBILE MENU TEXT
+    // =====================================
+
+    const openMenuText = "{% trans 'Open navigation menu' %}";
+
+    const closeMenuText = "{% trans 'Close navigation menu' %}";
+
+
+    // =====================================
+    // MOBILE MENU
+    // =====================================
+
+    function openMenu() {
+
+        if (!menuToggle || !navigation) return;
+
+        navigation.classList.add("is-open");
+
+        menuToggle.classList.add("is-active");
+
+        menuToggle.setAttribute("aria-expanded", "true");
+
+        menuToggle.setAttribute("aria-label", closeMenuText);
+
+    }
+
+
+    function closeMenu() {
+
+        if (!menuToggle || !navigation) return;
+
+        navigation.classList.remove("is-open");
+
+        menuToggle.classList.remove("is-active");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.setAttribute("aria-label", openMenuText);
+
+    }
+
+
+    function toggleMenu() {
+
+        if (!navigation) return;
+
+        if (navigation.classList.contains("is-open")) {
+
+            closeMenu();
+
+        } else {
+
+            openMenu();
+
+        }
+
+    }
+
+
+    if (menuToggle && navigation) {
+
+        menuToggle.addEventListener("click", toggleMenu);
+
+
+        navigation.querySelectorAll("a").forEach(function (link) {
+
+            link.addEventListener("click", closeMenu);
+
+        });
+
+
+        document.addEventListener("click", function (event) {
+
+            if (
+                navigation.classList.contains("is-open") &&
+                !navigation.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+
+                closeMenu();
+
+            }
+
+        });
+
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+
+                closeMenu();
+
+            }
+
+        });
+
+
+        window.addEventListener("resize", function () {
+
+            if (window.innerWidth > 900) {
+
+                closeMenu();
+
+            }
+
+        });
+
+    }
+
+
+    // =====================================
+    // STICKY HEADER AND BACK TO TOP
+    // =====================================
+
+    function updateScrollEffects() {
+
+
+        if (header) {
+
+            header.classList.toggle(
+                "header-scrolled",
+                window.scrollY > 25
+            );
+
+        }
+
+
+        if (backToTop) {
+
+            backToTop.classList.toggle(
+                "visible",
+                window.scrollY > 450
+            );
+
+        }
+
+    }
+
+
+    window.addEventListener("scroll", updateScrollEffects, {
+
+        passive: true
+
+    });
+
+
+    updateScrollEffects();
+
+
+    // =====================================
+    // BACK TO TOP
+    // =====================================
+
+    if (backToTop) {
+
+        backToTop.addEventListener("click", function () {
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: "smooth"
+
+            });
+
+        });
+
+    }
+
+
+    // =====================================
+    // DISMISS MESSAGES
+    // =====================================
+
+    document.querySelectorAll(".message-close").forEach(function (button) {
+
+
+        button.addEventListener("click", function () {
+
+
+            const alert = button.closest(".message-alert");
+
+
+            if (alert) {
+
+                alert.classList.add("message-hiding");
+
+
+                setTimeout(function () {
+
+                    alert.remove();
+
+                }, 300);
+
+            }
+
+        });
+
+    });
+
+
+    // =====================================
+    // PAGE ENTRANCE
+    // =====================================
+
+    const mainContent = document.querySelector(".main-content");
+
+
+    if (mainContent) {
+
+        mainContent.classList.add("page-enter");
+
+    }
+
+
+});
+
+</script>
+
+
+{% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

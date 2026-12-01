@@ -1,0 +1,416 @@
+
+{% load static i18n %}
+
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% trans "Order Details" %} | Food Link</title>
+
+    <link rel="stylesheet" href="{% static 'css/order_detail.css' %}">
+</head>
+
+<body>
+
+<header class="top-header">
+
+    <a href="{% url 'home' %}" class="logo">
+        Food<span>Link</span>
+    </a>
+
+    <a href="{% if user.is_staff %}{% url 'seller_dashboard' %}{% else %}{% url 'my_orders' %}{% endif %}"
+       class="back-link">
+
+        ← {% if user.is_staff %}
+            {% trans "Seller Dashboard" %}
+        {% else %}
+            {% trans "My Orders" %}
+        {% endif %}
+
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <!-- PAGE HEADING -->
+    <section class="page-heading">
+
+        <div>
+
+            <span class="eyebrow">{% trans "YOUR PURCHASE" %}</span>
+
+            <h1>{% trans "Order Details" %}</h1>
+
+            <p>
+                {% trans "Track and manage your Food Link order." %}
+            </p>
+
+        </div>
+
+        <div class="order-id">
+
+            <span>{% trans "ORDER ID" %}</span>
+
+            <strong>#FL-{{ order.id }}</strong>
+
+        </div>
+
+    </section>
+
+
+    <!-- DELIVERY TRACKING -->
+    <section class="tracking-card">
+
+        <h2>{% trans "Delivery Progress" %}</h2>
+
+        <p class="muted">
+            {% trans "Your order journey at a glance" %}
+        </p>
+
+        <div class="timeline">
+
+            <div class="timeline-step completed">
+
+                <div class="step-circle">✓</div>
+
+                <div class="step-text">
+
+                    <strong>{% trans "Order Placed" %}</strong>
+
+                    <span>{% trans "We received your order." %}</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="timeline-step {% if order.status == 'Confirmed' or order.status == 'Shipped' or order.status == 'Delivered' %}completed{% endif %}">
+
+                <div class="step-circle">2</div>
+
+                <div class="step-text">
+
+                    <strong>{% trans "Confirmed" %}</strong>
+
+                    <span>{% trans "Your food is being prepared." %}</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="timeline-step {% if order.status == 'Shipped' or order.status == 'Delivered' %}completed{% endif %}">
+
+                <div class="step-circle">3</div>
+
+                <div class="step-text">
+
+                    <strong>{% trans "Shipped" %}</strong>
+
+                    <span>{% trans "Your order is on the way." %}</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="timeline-step {% if order.status == 'Delivered' %}completed{% endif %}">
+
+                <div class="step-circle">4</div>
+
+                <div class="step-text">
+
+                    <strong>{% trans "Delivered" %}</strong>
+
+                    <span>{% trans "Enjoy your delicious food!" %}</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ORDER DETAILS GRID -->
+    <div class="details-grid">
+
+        <!-- DELIVERY INFORMATION -->
+        <section class="detail-card">
+
+            <h2>{% trans "Delivery Information" %}</h2>
+
+            <div class="detail-row">
+
+                <span>{% trans "Customer Name" %}</span>
+
+                <strong>
+                    {{ order.full_name }}
+                </strong>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <span>{% trans "Email" %}</span>
+
+                <strong>
+                    {{ order.email }}
+                </strong>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <span>{% trans "Phone" %}</span>
+
+                <strong>
+                    {{ order.phone }}
+                </strong>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <span>{% trans "Address" %}</span>
+
+                <strong>
+                    {{ order.address }}
+                </strong>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <span>{% trans "City" %}</span>
+
+                <strong>
+                    {{ order.city }}
+                </strong>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <span>{% trans "Country" %}</span>
+
+                <strong>
+
+                    {% if order.shipping_country %}
+                        {{ order.shipping_country.name }}
+                    {% else %}
+                        —
+                    {% endif %}
+
+                </strong>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <span>{% trans "Order Date" %}</span>
+
+                <strong>
+                    {{ order.created_at|date:"M d, Y - H:i" }}
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAYMENT SUMMARY -->
+        <section class="detail-card">
+
+            <h2>{% trans "Payment Summary" %}</h2>
+
+            <div class="detail-row">
+
+                <span>{% trans "Payment Method" %}</span>
+
+                <strong>
+                    {{ order.get_payment_method_display|default:order.payment_method|default:_("Cash on Delivery") }}
+                </strong>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <span>{% trans "Order Status" %}</span>
+
+                <strong class="status">
+                    {{ order.get_status_display|default:order.status }}
+                </strong>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <span>{% trans "Payment Status" %}</span>
+
+                <strong class="status">
+                    {{ order.get_payment_status_display|default:order.payment_status|default:_("Pending") }}
+                </strong>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <span>{% trans "Reward Points Used" %}</span>
+
+                <strong>
+                    {{ order.points_redeemed|default:0 }}
+                </strong>
+
+            </div>
+
+
+            <div class="detail-row">
+
+                <span>{% trans "Reward Discount" %}</span>
+
+                <strong>
+                    -{{ order.currency }} {{ order.points_discount|default:0 }}
+                </strong>
+
+            </div>
+
+
+            <div class="grand-total">
+
+                <span>{% trans "Total Paid / Due" %}</span>
+
+                <strong>
+                    {{ order.currency }} {{ order.total }}
+                </strong>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- REWARD POINTS INFORMATION -->
+    <section class="detail-card reward-order-card">
+
+        <h2>🎁 {% trans "Food Link Reward Points" %}</h2>
+
+        <p>
+            {% trans "Earn points from successful purchases and sales. Points are credited only after the order is delivered and payment is completed." %}
+        </p>
+
+
+        <div class="reward-order-grid">
+
+            <!-- CUSTOMER REWARD -->
+            <div class="reward-order-item">
+
+                <span>{% trans "Customer Reward" %}</span>
+
+                <strong>
+                    +{{ customer_reward_points|default:0 }} {% trans "Points" %}
+                </strong>
+
+                <small>
+                    {% trans "Points earned by the customer" %}
+                </small>
+
+            </div>
+
+
+            <!-- SELLER REWARD -->
+            <div class="reward-order-item">
+
+                <span>{% trans "Seller Reward" %}</span>
+
+                <strong>
+                    +{{ seller_reward_points|default:0 }} {% trans "Points" %}
+                </strong>
+
+                <small>
+                    {% trans "Points earned by the seller" %}
+                </small>
+
+            </div>
+
+        </div>
+
+
+        {% if order.status == "Delivered" and order.payment_status == "Paid" %}
+
+            <div class="reward-order-message reward-completed">
+
+                <span>✓</span>
+
+                <p>
+                    {% trans "This order is delivered and paid. Reward points can be credited according to the Food Link reward policy." %}
+                </p>
+
+            </div>
+
+        {% else %}
+
+            <div class="reward-order-message">
+
+                <span>ℹ️</span>
+
+                <p>
+                    {% trans "Reward points will be credited after this order is both delivered and paid." %}
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- BOTTOM ACTIONS -->
+    <div class="bottom-actions">
+
+        <a href="{% if user.is_staff %}{% url 'seller_dashboard' %}{% else %}{% url 'my_orders' %}{% endif %}"
+           class="secondary-btn">
+
+            ← {% if user.is_staff %}
+                {% trans "Back to Seller Dashboard" %}
+            {% else %}
+                {% trans "Back to My Orders" %}
+            {% endif %}
+
+        </a>
+
+
+        <a href="{% url 'shop' %}" class="primary-btn">
+            {% trans "Continue Shopping" %} →
+        </a>
+
+    </div>
+
+</main>
+
+
+<footer>
+
+    © {% now "Y" %} Food Link | {% trans "Fresh Food, Global Taste." %}
+
+</footer>
+
+
+</body>
+</html>

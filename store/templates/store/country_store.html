@@ -1,0 +1,548 @@
+
+{% extends "store/base.html" %}
+{% load static i18n %}
+
+{% block title %}{{ country.name }} {% trans "Food Store" %} | Food Link{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/country_store.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- COUNTRY HERO -->
+<section class="country-hero">
+
+    <div class="country-hero-overlay"></div>
+
+    <div class="country-hero-content">
+
+        <div class="country-breadcrumb">
+
+            <a href="{% url 'home' %}">
+                {% trans "Home" %}
+            </a>
+
+            <span>/</span>
+
+            <a href="{% url 'countries' %}">
+                {% trans "Countries" %}
+            </a>
+
+            <span>/</span>
+
+            <span>{{ country.name }}</span>
+
+        </div>
+
+
+        <span class="country-tag">
+
+            <span class="country-flag" aria-hidden="true">
+                {{ country.flag|default:"🌍" }}
+            </span>
+
+            {% trans "EXPLORE GLOBAL CUISINE" %}
+
+        </span>
+
+
+        <h1>
+            {{ country.name }}
+            <span>{% trans "Food Store" %}</span>
+        </h1>
+
+
+        <p>
+            {% trans "Discover authentic flavors, traditional ingredients and delicious food from" %}
+            {{ country.name }}.
+        </p>
+
+
+        <div class="country-stats">
+
+            <div>
+                <strong>{{ product_count }}</strong>
+                <span>{% trans "Products" %}</span>
+            </div>
+
+            <div>
+                <strong>100%</strong>
+                <span>{% trans "Food Discovery" %}</span>
+            </div>
+
+            <div>
+                <strong>{% trans "Global" %}</strong>
+                <span>{% trans "Marketplace" %}</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="country-hero-image">
+
+        {% if country.image %}
+
+            <img
+                src="{{ country.image.url }}"
+                alt="{{ country.name }} {% trans 'food' %}"
+            >
+
+        {% else %}
+
+            <div class="country-image-placeholder">
+                🍲
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+
+<!-- STORE MAIN -->
+<section class="country-store-container">
+
+
+    <!-- STORE HEADING -->
+    <div class="store-heading">
+
+        <div>
+
+            <span class="section-label">
+                {% trans "DISCOVER THE TASTE" %}
+            </span>
+
+            <h2>
+                {% trans "Authentic Food from" %}
+                {{ country.name }}
+            </h2>
+
+            <p>
+                {% trans "Explore delicious products selected for food lovers." %}
+            </p>
+
+        </div>
+
+
+        <a href="{% url 'countries' %}" class="back-country">
+            ← {% trans "All Countries" %}
+        </a>
+
+    </div>
+
+
+
+    <!-- SEARCH -->
+    <form
+        method="GET"
+        action=""
+        class="store-search"
+    >
+
+        <span class="search-icon">⌕</span>
+
+
+        {% if selected_category and selected_category != 'all' %}
+
+            <input
+                type="hidden"
+                name="category"
+                value="{{ selected_category }}"
+            >
+
+        {% endif %}
+
+
+        {% if selected_sort %}
+
+            <input
+                type="hidden"
+                name="sort"
+                value="{{ selected_sort }}"
+            >
+
+        {% endif %}
+
+
+        <input
+            type="search"
+            name="q"
+            value="{{ query|default:'' }}"
+            placeholder="{% trans 'Search food, ingredients or products...' %}"
+            aria-label="{% trans 'Search food products' %}"
+        >
+
+
+        <button type="submit">
+            {% trans "Search Food" %}
+        </button>
+
+    </form>
+
+
+
+    <div class="store-layout">
+
+
+        <!-- SIDEBAR -->
+        <aside class="store-sidebar">
+
+            <h3>
+                {% trans "Shop Categories" %}
+            </h3>
+
+
+            <!-- ALL PRODUCTS -->
+            <a
+                href="?q={{ query|urlencode }}&amp;sort={{ selected_sort|urlencode }}&amp;category=all"
+                class="category-link{% if selected_category == 'all' or not selected_category %} active{% endif %}"
+            >
+
+                <span>
+                    🍽️ {% trans "All Products" %}
+                </span>
+
+                <span>→</span>
+
+            </a>
+
+
+            <!-- CATEGORY LIST -->
+            {% for category in categories %}
+
+                <a
+                    href="?q={{ query|urlencode }}&amp;sort={{ selected_sort|urlencode }}&amp;category={{ category.slug|urlencode }}"
+                    class="category-link{% if selected_category == category.slug %} active{% endif %}"
+                >
+
+                    <span>
+                        🥗 {{ category.name }}
+                    </span>
+
+                    <span>→</span>
+
+                </a>
+
+            {% empty %}
+
+                <p class="empty-small">
+                    {% trans "Categories will appear here." %}
+                </p>
+
+            {% endfor %}
+
+
+
+            <!-- SIDEBAR PROMOTION -->
+            <div class="sidebar-promo">
+
+                <span>🌍</span>
+
+                <h4>
+                    {% trans "Explore More Flavors" %}
+                </h4>
+
+                <p>
+                    {% trans "Discover food from other countries." %}
+                </p>
+
+                <a href="{% url 'countries' %}">
+                    {% trans "Explore Countries" %} →
+                </a>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- PRODUCTS AREA -->
+        <div class="store-products-area">
+
+
+            <!-- PRODUCTS TOOLBAR -->
+            <div class="products-toolbar">
+
+                <div>
+
+                    <h3>
+                        {% trans "Our Products" %}
+                    </h3>
+
+                    <p>
+                        {{ product_count }}
+                        {% trans "products available" %}
+                    </p>
+
+                </div>
+
+
+                <!-- SORT FORM -->
+                <form
+                    method="GET"
+                    action=""
+                    class="sort-form"
+                >
+
+                    {% if request.GET.q %}
+
+                        <input
+                            type="hidden"
+                            name="q"
+                            value="{{ request.GET.q }}"
+                        >
+
+                    {% endif %}
+
+
+                    {% if request.GET.category %}
+
+                        <input
+                            type="hidden"
+                            name="category"
+                            value="{{ request.GET.category }}"
+                        >
+
+                    {% endif %}
+
+
+                    <select
+                        name="sort"
+                        onchange="this.form.submit()"
+                        aria-label="{% trans 'Sort products' %}"
+                    >
+
+                        <option
+                            value=""
+                            {% if not selected_sort %}selected{% endif %}
+                        >
+                            {% trans "Sort By" %}
+                        </option>
+
+
+                        <option
+                            value="price_low"
+                            {% if selected_sort == 'price_low' %}selected{% endif %}
+                        >
+                            {% trans "Price: Low to High" %}
+                        </option>
+
+
+                        <option
+                            value="price_high"
+                            {% if selected_sort == 'price_high' %}selected{% endif %}
+                        >
+                            {% trans "Price: High to Low" %}
+                        </option>
+
+
+                        <option
+                            value="name"
+                            {% if selected_sort == 'name' %}selected{% endif %}
+                        >
+                            {% trans "Name: A to Z" %}
+                        </option>
+
+                    </select>
+
+                </form>
+
+            </div>
+
+
+
+            <!-- PRODUCT GRID -->
+            <div class="product-grid">
+
+
+                {% for product in products %}
+
+
+                    <article class="food-card">
+
+
+                        <!-- PRODUCT IMAGE -->
+                        <a
+                            href="{% url 'product_detail' product.slug %}"
+                            class="food-image"
+                        >
+
+                            {% if product.image %}
+
+                                <img
+                                    src="{{ product.image.url }}"
+                                    alt="{{ product.name }}"
+                                    loading="lazy"
+                                >
+
+                            {% else %}
+
+                                <div class="food-placeholder">
+                                    🍲
+                                </div>
+
+                            {% endif %}
+
+
+                            <span class="food-badge">
+                                {% trans "GLOBAL TASTE" %}
+                            </span>
+
+                        </a>
+
+
+
+                        <!-- PRODUCT DETAILS -->
+                        <div class="food-card-body">
+
+
+                            <span class="food-category">
+
+                                {{ product.category.name|default:_("Traditional Food") }}
+
+                            </span>
+
+
+                            <h3>
+
+                                <a href="{% url 'product_detail' product.slug %}">
+                                    {{ product.name }}
+                                </a>
+
+                            </h3>
+
+
+                            <p>
+                                {{ product.description|truncatewords:12 }}
+                            </p>
+
+
+
+                            <!-- PRICE AND CART -->
+                            <div class="food-card-bottom">
+
+
+                                <div class="food-price">
+
+                                    <strong>
+                                        {{ product.price }}
+                                    </strong>
+
+                                    <span>
+                                        {{ product.currency }}
+                                    </span>
+
+                                </div>
+
+
+
+                                <!-- ADD TO CART -->
+                                <form
+                                    method="POST"
+                                    action="{% url 'cart' %}"
+                                >
+
+                                    {% csrf_token %}
+
+                                    <input
+                                        type="hidden"
+                                        name="product_id"
+                                        value="{{ product.id }}"
+                                    >
+
+                                    <input
+                                        type="hidden"
+                                        name="quantity"
+                                        value="1"
+                                    >
+
+
+                                    <button
+                                        type="submit"
+                                        class="add-cart-btn"
+                                        aria-label="{% trans 'Add product to cart' %}: {{ product.name }}"
+                                    >
+                                        +
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                {% empty %}
+
+
+                    <!-- EMPTY PRODUCTS -->
+                    <div class="empty-products">
+
+                        <span>🍽️</span>
+
+                        <h3>
+                            {% trans "No Products Found" %}
+                        </h3>
+
+                        <p>
+                            {% trans "There are currently no products matching your selection." %}
+                        </p>
+
+                        <a href="?">
+                            {% trans "View All Products" %}
+                        </a>
+
+                    </div>
+
+
+                {% endfor %}
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- BOTTOM BANNER -->
+<section class="country-bottom-banner">
+
+    <div>
+
+        <span>
+            {% trans "YOUR NEXT FOOD ADVENTURE" %}
+        </span>
+
+        <h2>
+            {% trans "One World. Endless Flavors." %}
+        </h2>
+
+        <p>
+            {% trans "Discover more authentic food from around the globe." %}
+        </p>
+
+        <a href="{% url 'countries' %}">
+            {% trans "Explore All Countries" %} →
+        </a>
+
+    </div>
+
+
+    <div class="banner-emoji">
+        🌎🍜🥘
+    </div>
+
+</section>
+
+{% endblock %}

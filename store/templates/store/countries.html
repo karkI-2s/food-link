@@ -1,0 +1,641 @@
+
+{% extends "store/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Explore Countries" %} | Food Link{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/countries.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="countries-hero">
+    <div class="countries-hero-bg"></div>
+
+    <div class="container countries-hero-inner">
+
+        <div class="countries-hero-content">
+
+            <span class="hero-eyebrow">
+                <span class="eyebrow-line"></span>
+                {% trans "FOOD LINK • GLOBAL FOOD MARKETPLACE" %}
+            </span>
+
+            <h1>
+                {% trans "One world." %}<br>
+                <em>{% trans "Infinite flavors." %}</em>
+            </h1>
+
+            <p>
+                {% trans "Travel the world through food. Discover authentic cuisines, traditional dishes, local ingredients and the stories behind every country's food culture." %}
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="#country-collection" class="countries-main-btn">
+                    {% trans "Find your country" %} <span>↘</span>
+                </a>
+
+                <span class="hero-note">
+                    <span class="hero-note-dot"></span>
+                    {% trans "Discover food from around the world" %}
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="countries-hero-visual">
+
+            <div class="globe-orbit orbit-one"></div>
+            <div class="globe-orbit orbit-two"></div>
+
+            <div class="globe-main">🌍</div>
+
+            <span class="floating-food food-one">🍣</span>
+            <span class="floating-food food-two">🍕</span>
+            <span class="floating-food food-three">🥟</span>
+            <span class="floating-food food-four">🍜</span>
+
+            <span class="floating-star star-one">✦</span>
+            <span class="floating-star star-two">✧</span>
+
+            <div class="globe-caption">
+                <strong>195+</strong>
+                <span>{% trans "Countries to discover" %}</span>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- BREADCRUMB -->
+<div class="container countries-breadcrumb">
+
+    <a href="{% url 'home' %}">{% trans "Home" %}</a>
+    <span>/</span>
+    <strong>{% trans "Countries" %}</strong>
+
+</div>
+
+
+<!-- INTRODUCTION -->
+<section class="container countries-intro" id="country-collection">
+
+    <div class="section-kicker">
+        <span></span>
+        {% trans "THE WORLD ON YOUR PLATE" %}
+        <span></span>
+    </div>
+
+    <h2>
+        {% trans "Explore the world," %}
+        <em>{% trans "one country at a time." %}</em>
+    </h2>
+
+    <p>
+        {% trans "Every destination has a unique taste. Search for a country and discover its food traditions, signature dishes and local specialties." %}
+    </p>
+
+</section>
+
+
+<!-- SEARCH SECTION -->
+<section class="container country-tools">
+
+    <form
+        method="get"
+        action="{% url 'countries' %}"
+        class="country-search"
+        id="countrySearchForm"
+        autocomplete="off"
+    >
+
+        <span class="search-icon">⌕</span>
+
+        <input
+            type="search"
+            name="q"
+            id="countrySearchInput"
+            value="{{ request.GET.q|default:'' }}"
+            placeholder='{% trans "Search country... Japan, Nepal, India, Italy..." %}'
+            autocomplete="off"
+            aria-label="{% trans 'Search countries' %}"
+        >
+
+        <button type="submit">
+            {% trans "Search" %} <span>→</span>
+        </button>
+
+    </form>
+
+    <div class="country-tool-bottom">
+
+        <span class="tool-hint">
+            <span class="hint-icon">🌎</span>
+            {% trans "Find your next food destination" %}
+        </span>
+
+        <button
+            type="button"
+            class="clear-search"
+            id="clearCountrySearch"
+        >
+            {% trans "Clear search" %} ×
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- COUNTRY SEARCH RESULTS -->
+<section class="container country-collection">
+
+    <div class="country-section-heading">
+
+        <div>
+
+            <span class="section-kicker left-kicker">
+                <span></span>
+                {% trans "GLOBAL FOOD DIRECTORY" %}
+            </span>
+
+            <h2>
+                {% trans "Discover" %} <em>{% trans "destinations." %}</em>
+            </h2>
+
+            <p class="collection-description">
+                {% trans "Search any country to explore its culinary identity." %}
+            </p>
+
+        </div>
+
+        <div class="country-total">
+            <strong id="countryResultCount">0</strong>
+            <span>{% trans "RESULTS FOUND" %}</span>
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH EMPTY MESSAGE -->
+    <div class="country-search-message" id="countrySearchMessage">
+
+        <div class="search-message-icon">🌍</div>
+
+        <h3>{% trans "Where would you like to explore?" %}</h3>
+
+        <p>
+            {% trans "Start typing a country name above. Your matching destinations will appear here." %}
+        </p>
+
+        <div class="popular-searches">
+
+            <span>{% trans "Popular searches:" %}</span>
+
+            <button type="button" data-search="Japan">
+                🇯🇵 {% trans "Japan" %}
+            </button>
+
+            <button type="button" data-search="Nepal">
+                🇳🇵 {% trans "Nepal" %}
+            </button>
+
+            <button type="button" data-search="India">
+                🇮🇳 {% trans "India" %}
+            </button>
+
+            <button type="button" data-search="Italy">
+                🇮🇹 {% trans "Italy" %}
+            </button>
+
+            <button type="button" data-search="Thailand">
+                🇹🇭 {% trans "Thailand" %}
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- COUNTRY RESULTS -->
+    <div class="country-search-results" id="countrySearchResults">
+
+        {% for country in countries %}
+
+        <a
+            href="{% url 'country_store' country.slug %}"
+            class="country-result-item"
+            data-country="{{ country.name|lower }}"
+            data-name="{{ country.name }}"
+            style="display:none;"
+        >
+
+            <span class="country-result-flag">
+                {{ country.flag|default:"🌍" }}
+            </span>
+
+            <span class="country-result-name">
+                {{ country.name }}
+            </span>
+
+            <span class="country-result-description">
+                {% trans "Explore local cuisine and traditional food" %}
+            </span>
+
+            <span class="country-result-arrow">
+                ↗
+            </span>
+
+        </a>
+
+        {% empty %}
+
+        <div class="country-empty">
+
+            <div class="empty-globe">🌍</div>
+
+            <h3>{% trans "No countries available yet." %}</h3>
+
+            <p>
+                {% trans "Add countries through your Django admin panel. Once countries are saved, they will appear here." %}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- NO RESULTS -->
+    <div class="country-no-results" id="countryNoResults">
+
+        <div>🔎</div>
+
+        <h3>{% trans "No matching country found." %}</h3>
+
+        <p>
+            {% trans "Try another country name, or check your spelling." %}
+        </p>
+
+        <button type="button" id="tryAgainButton">
+            {% trans "Try another search" %}
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- GLOBAL FOOD STORY -->
+<section class="world-food-section">
+
+    <div class="container world-food-content">
+
+        <div class="world-food-image-wrap">
+
+            <img
+                src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=90"
+                alt="{% trans 'International food collection' %}"
+                loading="lazy"
+            >
+
+            <div class="image-floating-card">
+
+                <span>🍽️</span>
+
+                <div>
+                    <strong>{% trans "Food connects us" %}</strong>
+                    <small>{% trans "Different cultures, one table" %}</small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="world-food-text">
+
+            <span class="section-kicker left-kicker">
+                <span></span>
+                {% trans "MORE THAN JUST FOOD" %}
+            </span>
+
+            <h2>
+                {% trans "Every country has" %}
+                <em>{% trans "a story to serve." %}</em>
+            </h2>
+
+            <p>
+                {% trans "From Nepalese momos to Japanese sushi, Indian biryani and Italian pasta, food tells the story of people, history, traditions and everyday life." %}
+            </p>
+
+            <p>
+                {% trans "Food Link brings these culinary experiences together in one global destination." %}
+            </p>
+
+            <a href="{% url 'shop' %}" class="countries-main-btn">
+                {% trans "Visit global food market" %} <span>→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOD LINK EXPERIENCE -->
+<section class="container country-highlights">
+
+    <div class="country-highlight-heading">
+
+        <span class="section-kicker">
+            <span></span>
+            {% trans "THE FOOD LINK EXPERIENCE" %}
+            <span></span>
+        </span>
+
+        <h2>
+            {% trans "Discover more than" %}
+            <em>{% trans "a destination." %}</em>
+        </h2>
+
+        <p>
+            {% trans "Your journey into global food culture starts here." %}
+        </p>
+
+    </div>
+
+    <div class="country-highlight-grid">
+
+        <div class="country-highlight-card">
+
+            <div class="highlight-icon">🌏</div>
+
+            <h3>{% trans "Global Discovery" %}</h3>
+
+            <p>
+                {% trans "Explore cuisines and food traditions from countries around the world." %}
+            </p>
+
+        </div>
+
+
+        <div class="country-highlight-card">
+
+            <div class="highlight-icon">🍜</div>
+
+            <h3>{% trans "Authentic Cuisine" %}</h3>
+
+            <p>
+                {% trans "Discover traditional dishes, local specialties and popular recipes." %}
+            </p>
+
+        </div>
+
+
+        <div class="country-highlight-card">
+
+            <div class="highlight-icon">🛍️</div>
+
+            <h3>{% trans "Food Marketplace" %}</h3>
+
+            <p>
+                {% trans "Explore available food products from your favorite destinations." %}
+            </p>
+
+        </div>
+
+
+        <div class="country-highlight-card">
+
+            <div class="highlight-icon">❤️</div>
+
+            <h3>{% trans "Culture & Stories" %}</h3>
+
+            <p>
+                {% trans "Learn how food connects families, communities and cultures." %}
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+<section class="countries-final">
+
+    <div class="countries-final-decoration">✦</div>
+
+    <div class="container countries-final-content">
+
+        <span>{% trans "YOUR TABLE HAS NO BORDERS" %}</span>
+
+        <h2>
+            {% trans "The world is full of" %}<br>
+            <em>{% trans "delicious possibilities." %}</em>
+        </h2>
+
+        <p>
+            {% trans "Find your next favorite dish. Discover a new culture. Start your journey with Food Link." %}
+        </p>
+
+        <a href="{% url 'shop' %}">
+            {% trans "Explore the Food Market" %} <span>→</span>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- SEARCH SCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("countrySearchInput");
+    const searchForm = document.getElementById("countrySearchForm");
+
+    const countryItems = document.querySelectorAll(".country-result-item");
+
+    const searchMessage = document.getElementById("countrySearchMessage");
+    const noResults = document.getElementById("countryNoResults");
+
+    const resultCount = document.getElementById("countryResultCount");
+
+    const clearButton = document.getElementById("clearCountrySearch");
+    const tryAgainButton = document.getElementById("tryAgainButton");
+
+    const popularButtons = document.querySelectorAll("[data-search]");
+
+
+    function searchCountries(value) {
+
+        const query = value.trim().toLowerCase();
+
+        let found = 0;
+
+        countryItems.forEach(function (item) {
+
+            const countryName = item.dataset.country || "";
+
+            const matched =
+                query.length > 0 &&
+                countryName.includes(query);
+
+            item.style.display = matched ? "flex" : "none";
+
+            if (matched) {
+                found++;
+            }
+
+        });
+
+        resultCount.textContent = found;
+
+        searchMessage.style.display =
+            query.length === 0 ? "block" : "none";
+
+        noResults.style.display =
+            query.length > 0 && found === 0 ? "block" : "none";
+
+    }
+
+
+    // INSTANT SEARCH
+    if (searchInput) {
+
+        searchInput.addEventListener("input", function () {
+
+            searchCountries(this.value);
+
+        });
+
+    }
+
+
+    // PREVENT PAGE RELOAD
+    if (searchForm) {
+
+        searchForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            searchCountries(searchInput.value);
+
+        });
+
+    }
+
+
+    // CLEAR SEARCH
+    if (clearButton) {
+
+        clearButton.addEventListener("click", function () {
+
+            searchInput.value = "";
+
+            searchCountries("");
+
+            searchInput.focus();
+
+        });
+
+    }
+
+
+    // TRY AGAIN
+    if (tryAgainButton) {
+
+        tryAgainButton.addEventListener("click", function () {
+
+            searchInput.value = "";
+
+            searchCountries("");
+
+            searchInput.focus();
+
+        });
+
+    }
+
+
+    // POPULAR COUNTRY SHORTCUTS
+    popularButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const country = this.dataset.search;
+
+            searchInput.value = country;
+
+            searchCountries(country);
+
+            searchInput.focus();
+
+        });
+
+    });
+
+
+    // INITIAL STATE
+    searchCountries(searchInput ? searchInput.value : "");
+
+
+    // SCROLL REVEAL ANIMATION
+    const animatedItems = document.querySelectorAll(
+        ".country-result-item, " +
+        ".country-highlight-card, " +
+        ".world-food-content"
+    );
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(function (entries) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("is-visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.12
+        });
+
+        animatedItems.forEach(function (item) {
+
+            item.classList.add("reveal-item");
+
+            observer.observe(item);
+
+        });
+
+    } else {
+
+        animatedItems.forEach(function (item) {
+
+            item.classList.add("is-visible");
+
+        });
+
+    }
+
+});
+</script>
+
+{% endblock %}

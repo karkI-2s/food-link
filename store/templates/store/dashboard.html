@@ -1,0 +1,636 @@
+
+{% extends "store/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "My Dashboard" %} | Food Link{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-layout">
+
+    <aside class="dashboard-sidebar">
+
+        <a href="{% url 'home' %}" class="dashboard-logo">
+            FOOD <span>LINK.</span>
+        </a>
+
+
+        <!-- USER INFORMATION -->
+        <div class="dashboard-user">
+
+            <div class="user-avatar">
+                {{ request.user.username|first|upper }}
+            </div>
+
+            <div>
+                <strong>{{ request.user.username }}</strong>
+                <small>{% trans "Food Link Member" %}</small>
+            </div>
+
+        </div>
+
+
+        <!-- SIDEBAR NAVIGATION -->
+        <nav class="dashboard-nav">
+
+            <a href="{% url 'dashboard' %}" class="active">
+                ▦ {% trans "Dashboard" %}
+            </a>
+
+            <a href="{% url 'profile' %}">
+                ♙ {% trans "My Profile" %}
+            </a>
+
+            <a href="{% url 'my_orders' %}">
+                ▤ {% trans "My Orders" %}
+            </a>
+
+            <a href="{% url 'shop' %}">
+                ⌕ {% trans "Explore Food" %}
+            </a>
+
+            <a href="{% url 'cart' %}">
+                🛒 {% trans "Shopping Cart" %}
+            </a>
+
+        </nav>
+
+
+        <!-- LOGOUT -->
+        <form
+            method="POST"
+            action="{% url 'logout' %}"
+            class="dashboard-logout"
+        >
+
+            {% csrf_token %}
+
+            <button type="submit">
+                ↪ {% trans "Logout" %}
+            </button>
+
+        </form>
+
+    </aside>
+
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard-main">
+
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+
+            <div>
+
+                <span class="dashboard-eyebrow">
+                    {% trans "CUSTOMER CENTER" %}
+                </span>
+
+                <h1>
+                    {% trans "My Dashboard" %}
+                </h1>
+
+                <p>
+                    {% trans "Manage your Food Link account and discover more." %}
+                </p>
+
+            </div>
+
+
+            <a href="{% url 'shop' %}" class="dashboard-shop-btn">
+                {% trans "Explore Food" %} →
+            </a>
+
+        </header>
+
+
+
+        <!-- WELCOME -->
+        <section class="dashboard-welcome">
+
+            <div>
+
+                <span>
+                    {% trans "WELCOME BACK" %} 👋
+                </span>
+
+                <h2>
+                    {% trans "Hello," %}
+                    {{ request.user.first_name|default:request.user.username }}!
+                </h2>
+
+                <p>
+                    {% trans "Ready to discover something delicious today?" %}
+                </p>
+
+                <a href="{% url 'shop' %}">
+                    {% trans "Start Shopping" %} →
+                </a>
+
+            </div>
+
+
+            <div class="welcome-emoji">
+                🍱
+            </div>
+
+        </section>
+
+
+
+        <!-- REWARD POINTS -->
+        <section class="dashboard-content-card reward-dashboard-card">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span>
+                        {% trans "FOOD LINK REWARDS" %}
+                    </span>
+
+                    <h2>
+                        {% trans "My Reward Points" %} 🎁
+                    </h2>
+
+                </div>
+
+
+                <span class="reward-member-label">
+                    {% trans "Member Rewards" %}
+                </span>
+
+            </div>
+
+
+
+            <!-- REWARD BALANCE -->
+            <div class="reward-balance-main">
+
+                <div class="reward-balance-icon">
+                    🎁
+                </div>
+
+                <div>
+
+                    <small>
+                        {% trans "AVAILABLE POINTS" %}
+                    </small>
+
+                    <strong>
+                        {{ available_points|default:0 }}
+                    </strong>
+
+                    <span>
+                        {% trans "Points available for your next order" %}
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- REWARD STATISTICS -->
+            <div class="reward-stats-grid">
+
+
+                <div class="reward-stat-box">
+
+                    <span>⭐</span>
+
+                    <small>
+                        {% trans "Total Earned" %}
+                    </small>
+
+                    <strong>
+                        {{ total_earned_points|default:0 }}
+                    </strong>
+
+                    <p>
+                        {% trans "Points earned from orders" %}
+                    </p>
+
+                </div>
+
+
+
+                <div class="reward-stat-box">
+
+                    <span>🎟️</span>
+
+                    <small>
+                        {% trans "Points Redeemed" %}
+                    </small>
+
+                    <strong>
+                        {{ total_redeemed_points|default:0 }}
+                    </strong>
+
+                    <p>
+                        {% trans "Points used for discounts" %}
+                    </p>
+
+                </div>
+
+
+
+                <div class="reward-stat-box">
+
+                    <span>💰</span>
+
+                    <small>
+                        {% trans "Discount Value" %}
+                    </small>
+
+                    <strong>
+                        ¥{{ total_points_discount|default:0 }}
+                    </strong>
+
+                    <p>
+                        {% trans "Total savings from rewards" %}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- REWARD INFORMATION -->
+            <div class="reward-information">
+
+                <span>💡</span>
+
+                <p>
+                    {% trans "Earn reward points when your order is both delivered and paid. Use your points on future orders." %}
+
+                    <strong>
+                        {% trans "1 Point = ¥1 Discount." %}
+                    </strong>
+                </p>
+
+            </div>
+
+
+            <a href="{% url 'shop' %}" class="reward-shop-link">
+                {% trans "Continue Shopping and Earn Points" %} →
+            </a>
+
+        </section>
+
+
+
+        <!-- DASHBOARD STATISTICS -->
+        <section class="dashboard-stats">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">
+                    🛍️
+                </div>
+
+                <span>
+                    {% trans "Total Orders" %}
+                </span>
+
+                <strong>
+                    {{ total_orders|default:"0" }}
+                </strong>
+
+                <small>
+                    {% trans "Your order history" %}
+                </small>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    👤
+                </div>
+
+                <span>
+                    {% trans "Account Status" %}
+                </span>
+
+                <strong>
+                    {% trans "Active" %}
+                </strong>
+
+                <small>
+                    {% trans "Your account is ready" %}
+                </small>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+                    🌍
+                </div>
+
+                <span>
+                    {% trans "Food Discovery" %}
+                </span>
+
+                <strong>
+                    {% trans "Global" %}
+                </strong>
+
+                <small>
+                    {% trans "Explore world cuisines" %}
+                </small>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- REWARD HISTORY -->
+        <section class="dashboard-content-card reward-history-card">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span>
+                        {% trans "YOUR REWARD ACTIVITY" %}
+                    </span>
+
+                    <h2>
+                        {% trans "Points History" %}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="reward-history-table-wrapper">
+
+                <table class="reward-history-table">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>{% trans "Date" %}</th>
+
+                            <th>{% trans "Activity" %}</th>
+
+                            <th>{% trans "Order" %}</th>
+
+                            <th>{% trans "Points" %}</th>
+
+                            <th>{% trans "Status" %}</th>
+
+                        </tr>
+
+                    </thead>
+
+
+
+                    <tbody>
+
+                        {% for transaction in reward_transactions %}
+
+
+                            <tr>
+
+
+                                <td>
+                                    {{ transaction.created_at|date:"M d, Y" }}
+                                </td>
+
+
+
+                                <td>
+                                    {{ transaction.description|default:transaction.get_transaction_type_display }}
+                                </td>
+
+
+
+                                <td>
+
+                                    {% if transaction.order %}
+
+                                        #{{ transaction.order.id }}
+
+                                    {% else %}
+
+                                        —
+
+                                    {% endif %}
+
+                                </td>
+
+
+
+                                <td>
+
+                                    {% if transaction.points > 0 %}
+
+                                        <strong class="reward-points-earned">
+                                            +{{ transaction.points }}
+                                        </strong>
+
+                                    {% else %}
+
+                                        <strong class="reward-points-used">
+                                            {{ transaction.points }}
+                                        </strong>
+
+                                    {% endif %}
+
+                                </td>
+
+
+
+                                <td>
+
+                                    <span class="reward-history-status">
+                                        {% trans "Completed" %}
+                                    </span>
+
+                                </td>
+
+
+                            </tr>
+
+
+                        {% empty %}
+
+
+                            <tr>
+
+                                <td colspan="5" class="reward-empty">
+
+                                    🎁
+
+                                    <strong>
+                                        {% trans "No reward activity yet" %}
+                                    </strong>
+
+                                    <span>
+                                        {% trans "Complete your first order to start earning Food Link points." %}
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- PERSONAL INFORMATION -->
+        <section class="dashboard-content-card">
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span>
+                        {% trans "ACCOUNT OVERVIEW" %}
+                    </span>
+
+                    <h2>
+                        {% trans "Personal Information" %}
+                    </h2>
+
+                </div>
+
+
+                <a href="{% url 'profile' %}">
+                    {% trans "Edit Profile" %} →
+                </a>
+
+            </div>
+
+
+
+            <div class="profile-overview">
+
+
+                <div>
+
+                    <small>
+                        {% trans "USERNAME" %}
+                    </small>
+
+                    <strong>
+                        {{ request.user.username }}
+                    </strong>
+
+                </div>
+
+
+
+                <div>
+
+                    <small>
+                        {% trans "EMAIL ADDRESS" %}
+                    </small>
+
+                    <strong>
+                        {{ request.user.email|default:_("Not provided") }}
+                    </strong>
+
+                </div>
+
+
+
+                <div>
+
+                    <small>
+                        {% trans "FIRST NAME" %}
+                    </small>
+
+                    <strong>
+                        {{ request.user.first_name|default:_("Not provided") }}
+                    </strong>
+
+                </div>
+
+
+
+                <div>
+
+                    <small>
+                        {% trans "LAST NAME" %}
+                    </small>
+
+                    <strong>
+                        {{ request.user.last_name|default:_("Not provided") }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- DISCOVER COUNTRIES -->
+        <section class="dashboard-discover">
+
+
+            <div>
+
+                <span>
+                    {% trans "EXPLORE THE WORLD" %}
+                </span>
+
+                <h2>
+                    {% trans "Every country has a delicious story." %}
+                </h2>
+
+                <p>
+                    {% trans "Find your favourite meals from different cultures." %}
+                </p>
+
+                <a href="{% url 'countries' %}">
+                    {% trans "Discover Countries" %} →
+                </a>
+
+            </div>
+
+
+            <div class="discover-food">
+                🌎 🍜 🍕 🍣
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+{% endblock %}

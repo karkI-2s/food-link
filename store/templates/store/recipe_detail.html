@@ -1,0 +1,485 @@
+
+{% extends 'store/base.html' %}
+{% load static i18n %}
+
+{% block title %}{{ recipe.name }} | Food Link {% trans "Recipes" %}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/recipe_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- RECIPE HERO -->
+<section class="recipe-hero">
+
+    <div class="recipe-hero-content">
+
+        <div class="recipe-breadcrumb">
+
+            <a href="{% url 'home' %}">
+                {% trans "Home" %}
+            </a>
+
+            <span>/</span>
+
+            <a href="{% url 'recipes' %}">
+                {% trans "Recipes" %}
+            </a>
+
+            <span>/</span>
+
+            <span>{{ recipe.name }}</span>
+
+        </div>
+
+
+        <span class="recipe-label">
+            {% trans "FOOD LINK RECIPE COLLECTION" %}
+        </span>
+
+
+        <h1>{{ recipe.name }}</h1>
+
+
+        <p>
+
+            {% if recipe.description %}
+
+                {{ recipe.description }}
+
+            {% else %}
+
+                {% trans "Discover this delicious recipe and learn how to prepare it at home." %}
+
+            {% endif %}
+
+        </p>
+
+
+        <!-- RECIPE META -->
+        <div class="recipe-meta">
+
+            <div>
+
+                <span>⏱️</span>
+
+                <div>
+
+                    <strong>
+                        {{ recipe.preparation_time|default:"15" }} {% trans "min" %}
+                    </strong>
+
+                    <small>
+                        {% trans "Prep Time" %}
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <span>🍳</span>
+
+                <div>
+
+                    <strong>
+                        {{ recipe.cooking_time|default:"30" }} {% trans "min" %}
+                    </strong>
+
+                    <small>
+                        {% trans "Cook Time" %}
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <span>👨‍🍳</span>
+
+                <div>
+
+                    <strong>
+                        {{ recipe.difficulty|default:_("Easy") }}
+                    </strong>
+
+                    <small>
+                        {% trans "Difficulty" %}
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="recipe-hero-image">
+
+        {% if recipe.image %}
+
+            <img
+                src="{{ recipe.image.url }}"
+                alt="{{ recipe.name }}"
+            >
+
+        {% else %}
+
+            <div class="recipe-placeholder">🍲</div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- RECIPE MAIN CONTENT -->
+<section class="recipe-container">
+
+    <div class="recipe-main">
+
+
+        <!-- INTRODUCTION -->
+        <div class="recipe-intro">
+
+            <span class="section-label">
+                {% trans "COOK SOMETHING AMAZING" %}
+            </span>
+
+            <h2>
+                {% trans "About This Recipe" %}
+            </h2>
+
+            <p>
+
+                {% if recipe.description %}
+
+                    {{ recipe.description }}
+
+                {% else %}
+
+                    {% trans "Explore the ingredients and follow the cooking instructions below to prepare this delicious dish." %}
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+
+        <!-- INGREDIENTS -->
+        <section class="ingredients-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        {% trans "WHAT YOU NEED" %}
+                    </span>
+
+                    <h2>
+                        {% trans "Ingredients" %}
+                    </h2>
+
+                </div>
+
+                <span class="ingredient-icon">🥕</span>
+
+            </div>
+
+
+            <div class="ingredients-list">
+
+                {% if recipe.ingredients %}
+
+                    <p>
+                        {{ recipe.ingredients|linebreaksbr }}
+                    </p>
+
+                {% else %}
+
+                    <p class="empty-recipe">
+                        {% trans "Ingredients will be displayed here when available." %}
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- COOKING INSTRUCTIONS -->
+        <section class="instructions-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        {% trans "STEP BY STEP" %}
+                    </span>
+
+                    <h2>
+                        {% trans "Cooking Instructions" %}
+                    </h2>
+
+                </div>
+
+                <span class="instruction-icon">👨‍🍳</span>
+
+            </div>
+
+
+            <div class="instruction-card">
+
+                <div class="step-content">
+
+                    {% if recipe.instructions %}
+
+                        <p>
+                            {{ recipe.instructions|linebreaksbr }}
+                        </p>
+
+                    {% else %}
+
+                        <p>
+                            {% trans "Cooking instructions will be available soon." %}
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- COOKING TIPS -->
+        <section class="cooking-tips">
+
+            <span>💡</span>
+
+            <div>
+
+                <h3>
+                    {% trans "Chef's Tip" %}
+                </h3>
+
+                <p>
+                    {% trans "Prepare all ingredients before starting. Follow each cooking step carefully and adjust seasoning according to your taste." %}
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- RECIPE SIDEBAR -->
+    <aside class="recipe-sidebar">
+
+
+        <!-- RECIPE SUMMARY -->
+        <div class="recipe-summary-card">
+
+            <span class="section-label">
+                {% trans "RECIPE OVERVIEW" %}
+            </span>
+
+            <h3>
+                {% trans "Quick Details" %}
+            </h3>
+
+
+            <div class="summary-row">
+
+                <span>
+                    ⏱️ {% trans "Total Time" %}
+                </span>
+
+                <strong>
+                    {{ recipe.preparation_time|default:15|add:recipe.cooking_time|default:30 }} {% trans "min" %}
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    🍽️ {% trans "Servings" %}
+                </span>
+
+                <strong>
+                    {{ recipe.servings|default:"2" }} {% trans "People" %}
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    🔥 {% trans "Difficulty" %}
+                </span>
+
+                <strong>
+                    {{ recipe.difficulty|default:_("Easy") }}
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    🌎 {% trans "Cuisine" %}
+                </span>
+
+                <strong>
+                    {% if recipe.country %}
+                        {{ recipe.country.name }}
+                    {% else %}
+                        {% trans "International" %}
+                    {% endif %}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOD STORE PROMO -->
+        <div class="recipe-promo-card">
+
+            <span>🛒</span>
+
+            <h3>
+                {% trans "Find Your Ingredients" %}
+            </h3>
+
+            <p>
+                {% trans "Explore delicious ingredients and food products in our marketplace." %}
+            </p>
+
+            <a href="{% url 'shop' %}">
+                {% trans "Visit Food Store" %} →
+            </a>
+
+        </div>
+
+
+        <!-- MORE RECIPES PROMO -->
+        <div class="recipe-promo-card green-card">
+
+            <span>🌍</span>
+
+            <h3>
+                {% trans "Explore More Recipes" %}
+            </h3>
+
+            <p>
+                {% trans "Discover traditional dishes and cooking ideas from around the world." %}
+            </p>
+
+            <a href="{% url 'recipes' %}">
+                {% trans "Browse Recipes" %} →
+            </a>
+
+        </div>
+
+    </aside>
+
+</section>
+
+
+<!-- RELATED RECIPES -->
+{% if related_recipes %}
+
+<section class="related-section">
+
+    <div class="related-heading">
+
+        <div>
+
+            <span class="section-label">
+                {% trans "KEEP EXPLORING" %}
+            </span>
+
+            <h2>
+                {% trans "You May Also Like" %}
+            </h2>
+
+        </div>
+
+
+        <a href="{% url 'recipes' %}">
+            {% trans "View All Recipes" %} →
+        </a>
+
+    </div>
+
+
+    <div class="related-grid">
+
+        {% for item in related_recipes %}
+
+            <a href="{% url 'recipe_detail' item.slug %}" class="related-card">
+
+
+                <div class="related-image">
+
+                    {% if item.image %}
+
+                        <img
+                            src="{{ item.image.url }}"
+                            alt="{{ item.name }}"
+                            loading="lazy"
+                        >
+
+                    {% else %}
+
+                        <span>🍜</span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="related-info">
+
+                    <h3>{{ item.name }}</h3>
+
+                    <p>
+                        {{ item.description|truncatewords:10 }}
+                    </p>
+
+                    <span>
+                        {% trans "Discover Recipe" %} →
+                    </span>
+
+                </div>
+
+            </a>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endif %}
+
+{% endblock %}

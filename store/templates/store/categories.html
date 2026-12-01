@@ -1,0 +1,296 @@
+
+{% extends "store/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Food Categories" %} | Food Link{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/categories.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- CATEGORY HERO -->
+
+<section class="category-hero">
+
+    <div class="container category-hero-content">
+
+        <span>✦ {% trans "EXPLORE THE WORLD OF FOOD" %}</span>
+
+        <h1>
+            {% trans "Find your kind" %}
+            <br>
+            {% trans "of" %}
+            <em>{% trans "delicious." %}</em>
+        </h1>
+
+        <p>
+            {% trans "From traditional comfort food to exciting international dishes, discover something delicious for every craving." %}
+        </p>
+
+        <a href="{% url 'shop' %}" class="category-hero-btn">
+            {% trans "Explore All Food" %} →
+        </a>
+
+    </div>
+
+    <div class="category-hero-decoration">🍜</div>
+
+</section>
+
+
+<!-- BREADCRUMB -->
+
+<div class="container category-breadcrumb">
+
+    <a href="{% url 'home' %}">
+        {% trans "Home" %}
+    </a>
+
+    /
+
+    <span>{% trans "Categories" %}</span>
+
+</div>
+
+
+<!-- INTRO -->
+
+<section class="container category-intro">
+
+    <span class="category-label">
+        {% trans "CURATED FOOD COLLECTIONS" %}
+    </span>
+
+    <h2>
+        {% trans "Explore by" %}
+        <em>{% trans "category." %}</em>
+    </h2>
+
+    <p>
+        {% trans "Choose your favorite food collection and discover flavors from around the world." %}
+    </p>
+
+</section>
+
+
+<!-- CATEGORY COLLECTIONS -->
+
+<section class="container category-main">
+
+    <div class="category-feature-grid">
+
+
+        <!-- JAPANESE FOOD -->
+
+        <a
+            href="{% url 'shop' %}?q=sushi"
+            class="category-feature-card"
+        >
+
+            <img
+                src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=85"
+                alt="{% trans 'Japanese sushi' %}"
+            >
+
+            <div class="category-feature-overlay">
+
+                <span>
+                    {% trans "JAPANESE FAVORITES" %}
+                </span>
+
+                <h3>
+                    {% trans "Sushi Collection" %}
+                </h3>
+
+                <small>
+                    {% trans "Explore Japanese flavors" %} →
+                </small>
+
+            </div>
+
+        </a>
+
+
+        <!-- ITALIAN FOOD -->
+
+        <a
+            href="{% url 'shop' %}?q=pizza"
+            class="category-feature-card"
+        >
+
+            <img
+                src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=900&q=85"
+                alt="{% trans 'Italian pizza' %}"
+            >
+
+            <div class="category-feature-overlay">
+
+                <span>
+                    {% trans "ITALIAN CLASSICS" %}
+                </span>
+
+                <h3>
+                    {% trans "Pizza Collection" %}
+                </h3>
+
+                <small>
+                    {% trans "Discover Italian favorites" %} →
+                </small>
+
+            </div>
+
+        </a>
+
+
+    </div>
+
+
+    <!-- DYNAMIC CATEGORIES -->
+
+    <div class="category-section-heading">
+
+        <div>
+
+            <span class="category-label">
+                {% trans "ALL COLLECTIONS" %}
+            </span>
+
+            <h2>
+                {% trans "Browse" %}
+                <em>{% trans "categories." %}</em>
+            </h2>
+
+        </div>
+
+        <a href="{% url 'shop' %}" class="category-view-all">
+            {% trans "View All Products" %} →
+        </a>
+
+    </div>
+
+
+    <!-- CATEGORY GRID -->
+
+    <div class="category-grid">
+
+        {% for category in categories %}
+
+        <a
+            href="{% url 'shop' %}?category={{ category.slug|urlencode }}"
+            class="category-card"
+        >
+
+            <div class="category-card-image">
+
+                {% if category.image %}
+
+                    <img
+                        src="{{ category.image.url }}"
+                        alt="{{ category.name }}"
+                    >
+
+                {% else %}
+
+                    <div class="category-placeholder">
+                        🍽️
+                    </div>
+
+                {% endif %}
+
+                <span class="category-arrow">↗</span>
+
+            </div>
+
+
+            <div class="category-card-info">
+
+                <h3>
+                    {{ category.name }}
+                </h3>
+
+                <span>
+                    {% trans "Explore Collection" %} →
+                </span>
+
+            </div>
+
+        </a>
+
+
+        {% empty %}
+
+
+        <!-- EMPTY CATEGORY -->
+
+        <div class="category-empty">
+
+            <span>🍱</span>
+
+            <h3>
+                {% trans "Your food collections are waiting!" %}
+            </h3>
+
+            <p>
+                {% trans "Add categories from the Django admin panel to display them here." %}
+            </p>
+
+            <a href="{% url 'shop' %}" class="category-hero-btn">
+                {% trans "Explore Shop" %} →
+            </a>
+
+        </div>
+
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- FOOD DISCOVERY BANNER -->
+
+<section class="category-discovery">
+
+    <div class="container category-discovery-content">
+
+        <div>
+
+            <span>
+                ✦ {% trans "YOUR NEXT FAVORITE DISH" %}
+            </span>
+
+            <h2>
+                {% trans "Life is too short" %}
+                <br>
+                {% trans "for boring food." %}
+            </h2>
+
+            <p>
+                {% trans "Step outside your usual choices. Discover new tastes and celebrate food cultures." %}
+            </p>
+
+            <a href="{% url 'countries' %}">
+                {% trans "Discover Food by Country" %} →
+            </a>
+
+        </div>
+
+
+        <div class="category-discovery-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"
+                alt="{% trans 'Colorful food collection' %}"
+            >
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock %}

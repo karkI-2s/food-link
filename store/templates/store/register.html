@@ -1,0 +1,367 @@
+
+{% extends 'store/base.html' %}
+{% load static i18n %}
+
+{% block title %}{% trans "Explore Recipes" %} | Food Link{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/recipes.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="recipes-hero">
+
+    <div class="recipes-hero-content">
+
+        <span class="hero-label">
+            🌍 {% trans "TASTE THE WORLD" %}
+        </span>
+
+        <h1>
+            {% trans "Discover Amazing" %}<br>
+            <span>{% trans "Recipes Around You." %}</span>
+        </h1>
+
+        <p>
+            {% trans "Explore delicious traditional dishes, discover new flavors and learn how to cook food from different countries." %}
+        </p>
+
+        <a href="#recipe-collection" class="hero-button">
+            {% trans "Explore Recipes" %} <span>→</span>
+        </a>
+
+        <div class="hero-features">
+
+            <div>
+                <strong>🌎</strong>
+                <span>{% trans "Global Cuisine" %}</span>
+            </div>
+
+            <div>
+                <strong>👨‍🍳</strong>
+                <span>{% trans "Easy Cooking" %}</span>
+            </div>
+
+            <div>
+                <strong>🍽️</strong>
+                <span>{% trans "Food Discovery" %}</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="recipes-hero-visual">
+
+        <div class="hero-food-circle">
+
+            <img
+                src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900"
+                alt="{% trans 'Delicious international food' %}"
+            >
+
+        </div>
+
+
+        <div class="floating-food-card">
+
+            <span>⭐</span>
+
+            <div>
+
+                <strong>
+                    {% trans "Explore New Taste" %}
+                </strong>
+
+                <small>
+                    {% trans "Recipes from around the world" %}
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COLLECTION -->
+<section class="recipes-container" id="recipe-collection">
+
+    <div class="recipes-heading">
+
+        <div>
+
+            <span class="section-label">
+                {% trans "OUR FOOD COLLECTION" %}
+            </span>
+
+            <h2>
+                {% trans "Explore Delicious Recipes" %}
+            </h2>
+
+            <p>
+                {% trans "Find your next favorite dish and start cooking today." %}
+            </p>
+
+        </div>
+
+
+        <div class="recipe-count">
+            🍳 {{ recipes|length }}
+            {% trans "Recipes" %}
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH AND FILTER -->
+    <form
+        method="get"
+        action="{% url 'recipes' %}"
+        class="recipe-filter-form"
+    >
+
+        <div class="recipe-search">
+
+            <span>⌕</span>
+
+            <input
+                type="search"
+                name="q"
+                value="{{ query }}"
+                aria-label="{% trans 'Search recipes, dishes, or ingredients' %}"
+                placeholder="{% trans 'Search recipes, dishes or ingredients...' %}"
+            >
+
+        </div>
+
+
+        <select name="country" aria-label="{% trans 'Filter by country' %}">
+
+            <option value="">
+                {% trans "All Countries" %}
+            </option>
+
+            {% for country in countries %}
+
+                <option
+                    value="{{ country.slug }}"
+                    {% if selected_country == country.slug %}selected{% endif %}
+                >
+                    {{ country.name }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <select name="difficulty" aria-label="{% trans 'Filter by difficulty' %}">
+
+            <option value="">
+                {% trans "All Difficulty" %}
+            </option>
+
+            <option
+                value="Easy"
+                {% if selected_difficulty == "Easy" %}selected{% endif %}
+            >
+                {% trans "Easy" %}
+            </option>
+
+            <option
+                value="Medium"
+                {% if selected_difficulty == "Medium" %}selected{% endif %}
+            >
+                {% trans "Medium" %}
+            </option>
+
+            <option
+                value="Hard"
+                {% if selected_difficulty == "Hard" %}selected{% endif %}
+            >
+                {% trans "Hard" %}
+            </option>
+
+        </select>
+
+
+        <button type="submit">
+            {% trans "Find Recipes" %} →
+        </button>
+
+    </form>
+
+
+    <!-- RECIPE GRID -->
+    <div class="recipe-grid">
+
+        {% for recipe in recipes %}
+
+            <article class="recipe-card">
+
+                <a
+                    href="{% url 'recipe_detail' recipe.slug %}"
+                    class="recipe-card-image"
+                >
+
+                    {% if recipe.image %}
+
+                        <img
+                            src="{{ recipe.image.url }}"
+                            alt="{{ recipe.name }}"
+                            loading="lazy"
+                        >
+
+                    {% else %}
+
+                        <div class="recipe-image-placeholder">
+                            🍲
+                        </div>
+
+                    {% endif %}
+
+                    <span class="recipe-card-badge">
+                        {% trans "FOOD LINK" %}
+                    </span>
+
+                </a>
+
+
+                <div class="recipe-card-content">
+
+
+                    <div class="recipe-card-top">
+
+                        <span>
+
+                            🌍
+
+                            {% if recipe.country %}
+
+                                {{ recipe.country.name }}
+
+                            {% else %}
+
+                                {% trans "International" %}
+
+                            {% endif %}
+
+                        </span>
+
+
+                        <span class="difficulty">
+
+                            {{ recipe.difficulty|default:_("Easy") }}
+
+                        </span>
+
+                    </div>
+
+
+                    <h3>
+
+                        <a href="{% url 'recipe_detail' recipe.slug %}">
+                            {{ recipe.name }}
+                        </a>
+
+                    </h3>
+
+
+                    <p>
+                        {{ recipe.description|truncatewords:15 }}
+                    </p>
+
+
+                    <div class="recipe-card-meta">
+
+                        <span>
+                            ⏱️ {{ recipe.cooking_time|default:"30" }}
+                            {% trans "min" %}
+                        </span>
+
+                        <span>
+                            🍽️ {{ recipe.servings|default:"2" }}
+                            {% trans "servings" %}
+                        </span>
+
+                    </div>
+
+
+                    <a
+                        href="{% url 'recipe_detail' recipe.slug %}"
+                        class="view-recipe-btn"
+                    >
+                        {% trans "View Full Recipe" %}
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+
+            <!-- EMPTY STATE -->
+            <div class="recipe-empty">
+
+                <span>🍽️</span>
+
+                <h3>
+                    {% trans "No Recipes Found" %}
+                </h3>
+
+                <p>
+                    {% trans "Try another search or explore all available recipes." %}
+                </p>
+
+                <a href="{% url 'recipes' %}">
+                    {% trans "View All Recipes" %}
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- COOKING BANNER -->
+<section class="cooking-banner">
+
+    <div class="cooking-banner-text">
+
+        <span>
+            {% trans "YOUR KITCHEN, YOUR ADVENTURE" %}
+        </span>
+
+        <h2>
+            {% trans "Every Country Has a Story. Every Dish Has a Taste." %}
+        </h2>
+
+        <p>
+            {% trans "Discover traditional recipes and bring the flavors of the world into your kitchen." %}
+        </p>
+
+        <a href="{% url 'countries' %}">
+            {% trans "Explore World Cuisine" %} →
+        </a>
+
+    </div>
+
+
+    <div class="cooking-banner-visual">
+        🥘 🍜 🍛 🍣
+    </div>
+
+</section>
+
+{% endblock %}

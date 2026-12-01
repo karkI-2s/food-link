@@ -1,0 +1,185 @@
+
+{% extends "store/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "My Profile" %} | Food Link{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="profile-page">
+
+    <!-- PROFILE HEADING -->
+    <div class="profile-heading">
+
+        <span>{% trans "MY ACCOUNT" %}</span>
+
+        <h1>{% trans "Personal Profile" %}</h1>
+
+        <p>
+            {% trans "Manage your personal information and account details." %}
+        </p>
+
+    </div>
+
+
+    <!-- SUCCESS / ERROR MESSAGES -->
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="profile-message">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <!-- PROFILE CARD -->
+    <div class="profile-card">
+
+        <div class="profile-card-header">
+
+            <div class="profile-avatar">
+                {{ request.user.username|first|upper }}
+            </div>
+
+            <div>
+
+                <h2>{{ request.user.username }}</h2>
+
+                <p>{{ request.user.email }}</p>
+
+                <span class="profile-status">
+                    ● {% trans "Active Member" %}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROFILE FORM -->
+        <form method="POST" action="{% url 'profile' %}">
+
+            {% csrf_token %}
+
+
+            <div class="profile-form-title">
+
+                <h3>{% trans "Personal Information" %}</h3>
+
+                <p>
+                    {% trans "Update your account details below." %}
+                </p>
+
+            </div>
+
+
+            <div class="profile-fields">
+
+
+                <!-- USERNAME -->
+                <div class="profile-field">
+
+                    <label for="profile_username">
+                        {% trans "Username" %}
+                    </label>
+
+                    <input
+                        type="text"
+                        id="profile_username"
+                        value="{{ request.user.username }}"
+                        disabled
+                    >
+
+                    <small>
+                        {% trans "Username cannot be changed here." %}
+                    </small>
+
+                </div>
+
+
+                <!-- EMAIL ADDRESS -->
+                <div class="profile-field">
+
+                    <label for="profile_email">
+                        {% trans "Email Address" %}
+                    </label>
+
+                    <input
+                        type="email"
+                        id="profile_email"
+                        name="email"
+                        value="{{ request.user.email }}"
+                        placeholder='{% trans "Enter your email address" %}'
+                        required
+                    >
+
+                </div>
+
+
+                <!-- FIRST NAME -->
+                <div class="profile-field">
+
+                    <label for="profile_first_name">
+                        {% trans "First Name" %}
+                    </label>
+
+                    <input
+                        type="text"
+                        id="profile_first_name"
+                        name="first_name"
+                        value="{{ request.user.first_name }}"
+                        placeholder='{% trans "Enter your first name" %}'
+                    >
+
+                </div>
+
+
+                <!-- LAST NAME -->
+                <div class="profile-field">
+
+                    <label for="profile_last_name">
+                        {% trans "Last Name" %}
+                    </label>
+
+                    <input
+                        type="text"
+                        id="profile_last_name"
+                        name="last_name"
+                        value="{{ request.user.last_name }}"
+                        placeholder='{% trans "Enter your last name" %}'
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <!-- PROFILE ACTIONS -->
+            <div class="profile-actions">
+
+                <a href="{% url 'dashboard' %}">
+                    {% trans "Cancel" %}
+                </a>
+
+                <button type="submit">
+                    {% trans "Save Changes" %} →
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

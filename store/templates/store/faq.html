@@ -1,0 +1,1396 @@
+
+{% load static i18n %}
+
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% trans "Help Center" %} | Food Link</title>
+
+    <meta name="description" content="{% trans 'Food Link Help Center. Find answers about orders, payments, delivery, refunds and your account.' %}">
+
+    <link rel="stylesheet" href="{% static 'css/faq.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+{% url 'home' as home_url %}
+{% url 'shop' as shop_url %}
+{% url 'categories' as categories_url %}
+{% url 'countries' as countries_url %}
+{% url 'recipes' as recipes_url %}
+{% url 'cart' as cart_url %}
+{% url 'tracking' as tracking_url %}
+{% url 'seller_dashboard' as seller_url %}
+{% url 'about' as about_url %}
+{% url 'contact' as contact_url %}
+{% url 'faq' as faq_url %}
+{% url 'login' as login_url %}
+{% url 'register' as register_url %}
+
+<!-- BACKGROUND DECORATIONS -->
+
+<div class="bg-decoration bg-decoration-one"></div>
+<div class="bg-decoration bg-decoration-two"></div>
+
+
+<!-- PREMIUM HEADER -->
+
+<header class="header" id="mainHeader">
+
+    <div class="header-inner">
+
+        <!-- LOGO -->
+
+        <a href="{% if home_url %}{{ home_url }}{% else %}/{% endif %}" class="logo">
+
+            <span class="logo-symbol">🍃</span>
+
+            <span>
+                Food<span class="logo-accent">Link</span>
+            </span>
+
+            <span class="logo-dot">.</span>
+
+        </a>
+
+
+        <!-- DESKTOP NAVIGATION -->
+
+        <nav
+            class="main-nav"
+            id="mainNav"
+            aria-label="{% trans 'Main navigation' %}"
+        >
+
+            {% if home_url %}
+            <a href="{{ home_url }}" class="nav-link">
+                <span class="nav-icon">🏠</span>
+                <span>{% trans "Home" %}</span>
+            </a>
+            {% endif %}
+
+
+            {% if shop_url %}
+            <a href="{{ shop_url }}" class="nav-link">
+                <span class="nav-icon">🛍️</span>
+                <span>{% trans "Shop" %}</span>
+            </a>
+            {% endif %}
+
+
+            {% if categories_url %}
+            <a href="{{ categories_url }}" class="nav-link">
+                <span class="nav-icon">🧩</span>
+                <span>{% trans "Categories" %}</span>
+            </a>
+            {% endif %}
+
+
+            {% if countries_url %}
+            <a href="{{ countries_url }}" class="nav-link">
+                <span class="nav-icon">🌍</span>
+                <span>{% trans "Countries" %}</span>
+            </a>
+            {% endif %}
+
+
+            {% if recipes_url %}
+            <a href="{{ recipes_url }}" class="nav-link">
+                <span class="nav-icon">👨‍🍳</span>
+                <span>{% trans "Recipes" %}</span>
+            </a>
+            {% endif %}
+
+
+            {% if cart_url %}
+            <a href="{{ cart_url }}" class="nav-link">
+                <span class="nav-icon">🛒</span>
+                <span>{% trans "Cart" %}</span>
+            </a>
+            {% endif %}
+
+
+            {% if tracking_url %}
+            <a href="{{ tracking_url }}" class="nav-link">
+                <span class="nav-icon">🚚</span>
+                <span>{% trans "Tracking" %}</span>
+            </a>
+            {% endif %}
+
+
+            {% if seller_url %}
+            <a href="{{ seller_url }}" class="nav-link">
+                <span class="nav-icon">🏪</span>
+                <span>{% trans "Seller" %}</span>
+            </a>
+            {% endif %}
+
+
+            {% if about_url %}
+            <a href="{{ about_url }}" class="nav-link">
+                <span class="nav-icon">✨</span>
+                <span>{% trans "About" %}</span>
+            </a>
+            {% endif %}
+
+
+            {% if contact_url %}
+            <a href="{{ contact_url }}" class="nav-link">
+                <span class="nav-icon">💬</span>
+                <span>{% trans "Contact" %}</span>
+            </a>
+            {% endif %}
+
+
+            {% if faq_url %}
+            <a href="{{ faq_url }}" class="nav-link active">
+                <span class="nav-icon">❓</span>
+                <span>{% trans "Help" %}</span>
+            </a>
+            {% endif %}
+
+
+            <!-- MOBILE ACCOUNT LINKS -->
+
+            <div class="mobile-account-links">
+
+                {% if login_url %}
+                <a href="{{ login_url }}">
+                    🔐 {% trans "Login" %}
+                </a>
+                {% endif %}
+
+                {% if register_url %}
+                <a href="{{ register_url }}">
+                    👤 {% trans "Register" %}
+                </a>
+                {% endif %}
+
+            </div>
+
+        </nav>
+
+
+        <!-- RIGHT ACTIONS -->
+
+        <div class="header-actions">
+
+            {% if login_url %}
+            <a href="{{ login_url }}" class="login-link">
+                {% trans "Login" %}
+            </a>
+            {% endif %}
+
+
+            {% if register_url %}
+            <a href="{{ register_url }}" class="header-btn">
+                {% trans "Join Food Link" %} <span>↗</span>
+            </a>
+            {% endif %}
+
+
+            <!-- HAMBURGER BUTTON -->
+
+            <button
+                class="hamburger"
+                id="hamburger"
+                type="button"
+                aria-label="{% trans 'Open navigation menu' %}"
+                aria-expanded="false"
+                aria-controls="mainNav"
+            >
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- MOBILE OVERLAY -->
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+
+<main>
+
+
+<!-- FAQ HERO -->
+
+<section class="faq-hero">
+
+    <div class="hero-glow hero-glow-one"></div>
+    <div class="hero-glow hero-glow-two"></div>
+
+
+    <div class="hero-particles">
+        <span>🍃</span>
+        <span>🥑</span>
+        <span>🍓</span>
+        <span>🥕</span>
+        <span>🥬</span>
+        <span>🍋</span>
+    </div>
+
+
+    <div class="hero-content">
+
+
+        <div class="hero-badge">
+
+            <span class="online-dot"></span>
+
+            {% trans "FOOD LINK SUPPORT CENTER" %}
+
+            <span>✦</span>
+
+        </div>
+
+
+        <h1>
+            {% trans "How Can We" %}
+            <span>{% trans "Help You?" %}</span>
+        </h1>
+
+
+        <p>
+            {% trans "Everything you need to know about Food Link. Find answers, solve problems and enjoy a smarter international food shopping experience." %}
+        </p>
+
+
+        <!-- SEARCH FORM -->
+
+        <form
+            method="GET"
+            action="{% if faq_url %}{{ faq_url }}{% else %}#{% endif %}"
+            class="search-box"
+        >
+
+            <span class="search-icon">⌕</span>
+
+
+            <input
+                type="search"
+                name="q"
+                value="{{ search_query|default:'' }}"
+                placeholder='{% trans "Search orders, payments, delivery..." %}'
+                aria-label="{% trans 'Search frequently asked questions' %}"
+            >
+
+
+            <button type="submit">
+                {% trans "Search" %} <span>→</span>
+            </button>
+
+        </form>
+
+
+
+        <!-- POPULAR SEARCHES -->
+
+        <div class="popular-searches">
+
+            <span>{% trans "Popular:" %}</span>
+
+            <a href="?q=orders">
+                {% trans "Orders" %}
+            </a>
+
+            <a href="?q=delivery">
+                {% trans "Delivery" %}
+            </a>
+
+            <a href="?q=refunds">
+                {% trans "Refunds" %}
+            </a>
+
+            <a href="?q=payments">
+                {% trans "Payments" %}
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="hero-bottom">
+
+        <span>{% trans "GLOBAL FOOD EXPERIENCE" %}</span>
+
+        <span class="hero-bottom-line"></span>
+
+        <span>{% trans "WE ARE HERE TO HELP" %}</span>
+
+    </div>
+
+</section>
+
+
+
+<!-- FAQ CONTENT -->
+
+<section class="faq-content">
+
+
+    <div class="category-heading">
+
+        <span class="eyebrow">
+            {% trans "HELP & INFORMATION" %}
+        </span>
+
+        <h2>
+            {% trans "Frequently Asked" %}
+            <span>{% trans "Questions" %}</span>
+        </h2>
+
+        <p>
+            {% trans "Quick answers to make your Food Link journey easier." %}
+        </p>
+
+    </div>
+
+
+
+    {% if search_query %}
+
+    <div class="search-result">
+
+        <span>🔎</span>
+
+        {% trans "Search results for:" %}
+
+        <strong>{{ search_query }}</strong>
+
+        <a href="{% if faq_url %}{{ faq_url }}{% else %}#{% endif %}">
+            {% trans "Clear Search" %} ✕
+        </a>
+
+    </div>
+
+    {% endif %}
+
+
+
+    <div class="faq-layout">
+
+
+        <!-- SIDEBAR -->
+
+        <aside class="faq-sidebar">
+
+
+            <div class="sidebar-title">
+
+                <span>📚</span>
+
+                <h3>
+                    {% trans "Help Categories" %}
+                </h3>
+
+            </div>
+
+
+
+            <a href="#orders">
+                <span>🛒</span>
+                {% trans "Orders" %}
+                <span class="side-arrow">→</span>
+            </a>
+
+
+            <a href="#payments">
+                <span>💳</span>
+                {% trans "Payments" %}
+                <span class="side-arrow">→</span>
+            </a>
+
+
+            <a href="#delivery">
+                <span>🚚</span>
+                {% trans "Delivery" %}
+                <span class="side-arrow">→</span>
+            </a>
+
+
+            <a href="#refunds">
+                <span>↩️</span>
+                {% trans "Refunds" %}
+                <span class="side-arrow">→</span>
+            </a>
+
+
+            <a href="#account">
+                <span>👤</span>
+                {% trans "Account" %}
+                <span class="side-arrow">→</span>
+            </a>
+
+
+            <a href="#products">
+                <span>🍜</span>
+                {% trans "Products" %}
+                <span class="side-arrow">→</span>
+            </a>
+
+
+
+            <!-- SIDEBAR HELP -->
+
+            <div class="sidebar-help">
+
+                <div>💚</div>
+
+                <strong>
+                    {% trans "Need more help?" %}
+                </strong>
+
+                <p>
+                    {% trans "Our team is ready to support you." %}
+                </p>
+
+                {% if contact_url %}
+                <a href="{{ contact_url }}">
+                    {% trans "Talk to Us" %} ↗
+                </a>
+                {% endif %}
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- FAQ QUESTIONS -->
+
+        <div class="faq-main">
+
+
+            <!-- ORDERS -->
+
+            <section class="faq-group" id="orders">
+
+                <div class="faq-group-heading">
+
+                    <div class="group-icon">🛒</div>
+
+                    <div>
+
+                        <h3>
+                            {% trans "Orders & Shopping" %}
+                        </h3>
+
+                        <p>
+                            {% trans "Everything about shopping and placing orders." %}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <details>
+                    <summary>
+                        {% trans "How can I place an order?" %}
+                    </summary>
+
+                    <p>
+                        {% trans "Visit the Shop page, choose your favourite food, add it to your cart and proceed to checkout." %}
+                    </p>
+                </details>
+
+
+                <details>
+                    <summary>
+                        {% trans "Can I change my order after placing it?" %}
+                    </summary>
+
+                    <p>
+                        {% trans "Contact our support team as soon as possible. Changes depend on the order's preparation status." %}
+                    </p>
+                </details>
+
+
+                <details>
+                    <summary>
+                        {% trans "Where can I see my previous orders?" %}
+                    </summary>
+
+                    <p>
+                        {% trans "Sign in to your account and open the My Orders page to view your order history." %}
+                    </p>
+                </details>
+
+
+                <details>
+                    <summary>
+                        {% trans "Can I order multiple products together?" %}
+                    </summary>
+
+                    <p>
+                        {% trans "Yes. Add multiple products to your shopping cart before proceeding to checkout." %}
+                    </p>
+                </details>
+
+            </section>
+
+
+
+            <!-- PAYMENTS -->
+
+            <section class="faq-group" id="payments">
+
+                <div class="faq-group-heading">
+
+                    <div class="group-icon">💳</div>
+
+                    <div>
+
+                        <h3>
+                            {% trans "Payments" %}
+                        </h3>
+
+                        <p>
+                            {% trans "Payment methods and transaction questions." %}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <details>
+                    <summary>
+                        {% trans "Which payment methods are available?" %}
+                    </summary>
+
+                    <p>
+                        {% trans "Available methods depend on the payment options enabled by Food Link. Check the checkout page for current options." %}
+                    </p>
+                </details>
+
+
+                <details>
+                    <summary>
+                        {% trans "Is online payment secure?" %}
+                    </summary>
+
+                    <p>
+                        {% trans "Payments should be processed through trusted payment providers. Never share your password or payment PIN." %}
+                    </p>
+                </details>
+
+
+                <details>
+                    <summary>
+                        {% trans "What should I do if my payment fails?" %}
+                    </summary>
+
+                    <p>
+                        {% trans "Check your payment details and try again. If money was deducted, contact our support team with the transaction information." %}
+                    </p>
+                </details>
+
+            </section>
+
+
+
+            <!-- DELIVERY -->
+
+            <section class="faq-group" id="delivery">
+
+                <div class="faq-group-heading">
+
+                    <div class="group-icon">🚚</div>
+
+                    <div>
+
+                        <h3>
+                            {% trans "Delivery" %}
+                        </h3>
+
+                        <p>
+                            {% trans "Delivery, shipping and tracking information." %}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <details>
+                    <summary>
+                        {% trans "How can I track my order?" %}
+                    </summary>
+
+                    <p>
+                        {% trans "Open My Orders and select the order you want to check. Tracking information depends on the order status updates." %}
+                    </p>
+                </details>
+
+
+                <details>
+                    <summary>
+                        {% trans "Can I change my delivery address?" %}
+                    </summary>
+
+                    <p>
+                        {% trans "Contact customer support quickly. Address changes may not be possible after dispatch." %}
+                    </p>
+                </details>
+
+
+                <details>
+                    <summary>
+                        {% trans "Do you deliver internationally?" %}
+                    </summary>
+
+                    <p>
+                        {% trans "Delivery availability depends on the countries and regions supported by the Food Link service." %}
+                    </p>
+                </details>
+
+            </section>
+
+
+
+            <!-- REFUNDS -->
+
+            <section class="faq-group" id="refunds">
+
+                <div class="faq-group-heading">
+
+                    <div class="group-icon">↩️</div>
+
+                    <div>
+
+                        <h3>
+                            {% trans "Refunds & Cancellations" %}
+                        </h3>
+
+                        <p>
+                            {% trans "Information about cancellations and refunds." %}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <details>
+                    <summary>
+                        {% trans "Can I cancel my order?" %}
+                    </summary>
+
+                    <p>
+                        {% trans "Cancellation depends on the order's current status and the applicable cancellation policy." %}
+                    </p>
+                </details>
+
+
+                <details>
+                    <summary>
+                        {% trans "How can I request a refund?" %}
+                    </summary>
+
+                    <p>
+                        {% trans "Contact our support team with your order number and explain the reason for your refund request." %}
+                    </p>
+                </details>
+
+
+                <details>
+                    <summary>
+                        {% trans "What if I receive the wrong product?" %}
+                    </summary>
+
+                    <p>
+                        {% trans "Contact support and provide your order details and relevant photos so the issue can be reviewed." %}
+                    </p>
+                </details>
+
+            </section>
+
+
+
+            <!-- ACCOUNT -->
+
+            <section class="faq-group" id="account">
+
+                <div class="faq-group-heading">
+
+                    <div class="group-icon">👤</div>
+
+                    <div>
+
+                        <h3>
+                            {% trans "Account & Security" %}
+                        </h3>
+
+                        <p>
+                            {% trans "Your account, profile and security." %}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <details>
+                    <summary>
+                        {% trans "How can I create an account?" %}
+                    </summary>
+
+                    <p>
+                        {% trans "Click Register, enter your information and create your Food Link account." %}
+                    </p>
+                </details>
+
+
+                <details>
+                    <summary>
+                        {% trans "I forgot my password. What should I do?" %}
+                    </summary>
+
+                    <p>
+                        {% trans "Use the password reset option on the Login page, if password recovery has been configured." %}
+                    </p>
+                </details>
+
+
+                <details>
+                    <summary>
+                        {% trans "Can I update my profile?" %}
+                    </summary>
+
+                    <p>
+                        {% trans "Yes. Sign in and open your Profile page to update your personal information." %}
+                    </p>
+                </details>
+
+            </section>
+
+
+
+            <!-- PRODUCTS -->
+
+            <section class="faq-group" id="products">
+
+                <div class="faq-group-heading">
+
+                    <div class="group-icon">🍜</div>
+
+                    <div>
+
+                        <h3>
+                            {% trans "Products & Food" %}
+                        </h3>
+
+                        <p>
+                            {% trans "Explore international food and ingredients." %}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <details>
+                    <summary>
+                        {% trans "Can I explore food from different countries?" %}
+                    </summary>
+
+                    <p>
+                        {% trans "Yes. Visit Countries to discover international cuisines available in the Food Link catalogue." %}
+                    </p>
+                </details>
+
+
+                <details>
+                    <summary>
+                        {% trans "How can I find a specific food?" %}
+                    </summary>
+
+                    <p>
+                        {% trans "Use the Shop page search and category filters to find products more easily." %}
+                    </p>
+                </details>
+
+
+                <details>
+                    <summary>
+                        {% trans "Where can I ask about food ingredients?" %}
+                    </summary>
+
+                    <p>
+                        {% trans "Use our Contact page to send your ingredient or product-related questions." %}
+                    </p>
+                </details>
+
+            </section>
+
+
+
+            <!-- NO SEARCH RESULTS -->
+
+            {% if search_query and not has_results %}
+
+            <div class="no-results">
+
+                <div>🔎</div>
+
+                <h3>
+                    {% trans "No matching questions found" %}
+                </h3>
+
+                <p>
+                    {% trans "Try another keyword or contact our support team." %}
+                </p>
+
+                {% if contact_url %}
+                <a href="{{ contact_url }}">
+                    {% trans "Contact Support" %} →
+                </a>
+                {% endif %}
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- WHY FOOD LINK SUPPORT -->
+
+<section class="support-features">
+
+
+    <div class="feature-heading">
+
+        <span class="eyebrow">
+            {% trans "THE FOOD LINK PROMISE" %}
+        </span>
+
+        <h2>
+            {% trans "Support That Makes a" %}
+            <span>{% trans "Difference." %}</span>
+        </h2>
+
+        <p>
+            {% trans "We believe great food deserves great service." %}
+        </p>
+
+    </div>
+
+
+
+    <div class="feature-grid">
+
+
+        <article class="feature-card">
+
+            <div class="feature-icon">⚡</div>
+
+            <h3>
+                {% trans "Quick Assistance" %}
+            </h3>
+
+            <p>
+                {% trans "Get clear guidance when you need help with your food shopping experience." %}
+            </p>
+
+            <span class="feature-line"></span>
+
+        </article>
+
+
+
+        <article class="feature-card">
+
+            <div class="feature-icon">🌍</div>
+
+            <h3>
+                {% trans "Global Experience" %}
+            </h3>
+
+            <p>
+                {% trans "Discover food and culinary experiences from different parts of the world." %}
+            </p>
+
+            <span class="feature-line"></span>
+
+        </article>
+
+
+
+        <article class="feature-card">
+
+            <div class="feature-icon">💚</div>
+
+            <h3>
+                {% trans "Customer First" %}
+            </h3>
+
+            <p>
+                {% trans "Your questions and feedback help us improve the Food Link experience." %}
+            </p>
+
+            <span class="feature-line"></span>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+
+<!-- SUPPORT BANNER -->
+
+<section class="support-banner">
+
+    <div class="banner-decoration">✦</div>
+
+
+    <div class="banner-content">
+
+        <span class="eyebrow">
+            {% trans "STILL NEED HELP?" %}
+        </span>
+
+        <h2>
+            {% trans "We're Always Here" %}
+            <span>{% trans "for You." %}</span>
+        </h2>
+
+        <p>
+            {% trans "Have a question that isn't covered here? Send us a message. We'd love to help." %}
+        </p>
+
+    </div>
+
+
+    {% if contact_url %}
+    <a href="{{ contact_url }}" class="banner-button">
+        {% trans "Contact Our Team" %} <span>↗</span>
+    </a>
+    {% endif %}
+
+</section>
+
+
+</main>
+
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+
+    <div class="footer-main">
+
+
+        <!-- FOOTER BRAND -->
+
+        <div class="footer-brand">
+
+            <a
+                href="{% if home_url %}{{ home_url }}{% else %}/{% endif %}"
+                class="logo footer-logo"
+            >
+                🍃 Food<span class="logo-accent">Link</span>.
+            </a>
+
+
+            <p>
+                {% trans "Fresh Food. Global Taste. One Connection." %}
+            </p>
+
+
+            <div class="footer-socials">
+
+                <a href="#" aria-label="{% trans 'Facebook' %}">
+                    f
+                </a>
+
+                <a href="#" aria-label="{% trans 'Instagram' %}">
+                    ◎
+                </a>
+
+                <a href="#" aria-label="{% trans 'YouTube' %}">
+                    ▶
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- EXPLORE -->
+
+        <div class="footer-column">
+
+            <h4>
+                {% trans "Explore" %}
+            </h4>
+
+            {% if home_url %}
+            <a href="{{ home_url }}">
+                {% trans "Home" %}
+            </a>
+            {% endif %}
+
+            {% if shop_url %}
+            <a href="{{ shop_url }}">
+                {% trans "Shop" %}
+            </a>
+            {% endif %}
+
+            {% if categories_url %}
+            <a href="{{ categories_url }}">
+                {% trans "Categories" %}
+            </a>
+            {% endif %}
+
+            {% if countries_url %}
+            <a href="{{ countries_url }}">
+                {% trans "Countries" %}
+            </a>
+            {% endif %}
+
+            {% if recipes_url %}
+            <a href="{{ recipes_url }}">
+                {% trans "Recipes" %}
+            </a>
+            {% endif %}
+
+        </div>
+
+
+
+        <!-- COMPANY -->
+
+        <div class="footer-column">
+
+            <h4>
+                {% trans "Company" %}
+            </h4>
+
+            {% if about_url %}
+            <a href="{{ about_url }}">
+                {% trans "About Us" %}
+            </a>
+            {% endif %}
+
+            {% if contact_url %}
+            <a href="{{ contact_url }}">
+                {% trans "Contact" %}
+            </a>
+            {% endif %}
+
+            {% if faq_url %}
+            <a href="{{ faq_url }}">
+                {% trans "Help Center" %}
+            </a>
+            {% endif %}
+
+            {% if seller_url %}
+            <a href="{{ seller_url }}">
+                {% trans "Become a Seller" %}
+            </a>
+            {% endif %}
+
+        </div>
+
+
+
+        <!-- MY ACCOUNT -->
+
+        <div class="footer-column">
+
+            <h4>
+                {% trans "My Account" %}
+            </h4>
+
+            {% if login_url %}
+            <a href="{{ login_url }}">
+                {% trans "Login" %}
+            </a>
+            {% endif %}
+
+            {% if register_url %}
+            <a href="{{ register_url }}">
+                {% trans "Register" %}
+            </a>
+            {% endif %}
+
+            {% if cart_url %}
+            <a href="{{ cart_url }}">
+                {% trans "Shopping Cart" %}
+            </a>
+            {% endif %}
+
+            {% if tracking_url %}
+            <a href="{{ tracking_url }}">
+                {% trans "Track Order" %}
+            </a>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FOOTER BOTTOM -->
+
+    <div class="footer-bottom">
+
+        <p>
+            © {% now "Y" %} Food Link.
+            {% trans "All rights reserved." %}
+        </p>
+
+        <p>
+            {% trans "Made with" %}
+            <span>♥</span>
+            {% trans "for food lovers worldwide." %}
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- HAMBURGER + INTERACTION JAVASCRIPT -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const hamburger = document.getElementById("hamburger");
+    const nav = document.getElementById("mainNav");
+    const overlay = document.getElementById("menuOverlay");
+    const header = document.getElementById("mainHeader");
+
+
+    function openMenu() {
+
+        nav.classList.add("nav-open");
+
+        hamburger.classList.add("hamburger-active");
+
+        overlay.classList.add("overlay-active");
+
+        hamburger.setAttribute("aria-expanded", "true");
+
+        hamburger.setAttribute(
+            "aria-label",
+            "{% trans 'Close navigation menu' %}"
+        );
+
+        document.body.classList.add("menu-open");
+
+    }
+
+
+    function closeMenu() {
+
+        nav.classList.remove("nav-open");
+
+        hamburger.classList.remove("hamburger-active");
+
+        overlay.classList.remove("overlay-active");
+
+        hamburger.setAttribute("aria-expanded", "false");
+
+        hamburger.setAttribute(
+            "aria-label",
+            "{% trans 'Open navigation menu' %}"
+        );
+
+        document.body.classList.remove("menu-open");
+
+    }
+
+
+    // HAMBURGER CLICK
+
+    hamburger.addEventListener("click", function () {
+
+        if (nav.classList.contains("nav-open")) {
+
+            closeMenu();
+
+        } else {
+
+            openMenu();
+
+        }
+
+    });
+
+
+    // CLOSE MENU WHEN OVERLAY IS CLICKED
+
+    overlay.addEventListener("click", closeMenu);
+
+
+    // CLOSE MENU WHEN NAVIGATION LINK IS CLICKED
+
+    nav.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", closeMenu);
+
+    });
+
+
+    // CLOSE MENU WITH ESCAPE KEY
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            closeMenu();
+
+        }
+
+    });
+
+
+    // CLOSE MENU ON DESKTOP SCREEN
+
+    window.addEventListener("resize", function () {
+
+        if (window.innerWidth > 1050) {
+
+            closeMenu();
+
+        }
+
+    });
+
+
+    // HEADER SCROLL EFFECT
+
+    window.addEventListener("scroll", function () {
+
+        if (window.scrollY > 30) {
+
+            header.classList.add("header-scrolled");
+
+        } else {
+
+            header.classList.remove("header-scrolled");
+
+        }
+
+    });
+
+
+
+    // FAQ: ONLY ONE QUESTION OPEN AT A TIME
+
+    document.querySelectorAll(".faq-group").forEach(function (group) {
+
+        group.querySelectorAll("details").forEach(function (item) {
+
+            item.addEventListener("toggle", function () {
+
+                if (item.open) {
+
+                    group.querySelectorAll("details").forEach(function (other) {
+
+                        if (other !== item) {
+
+                            other.open = false;
+
+                        }
+
+                    });
+
+                }
+
+            });
+
+        });
+
+    });
+
+
+
+    // REVEAL ANIMATION
+
+    const animatedItems = document.querySelectorAll(
+        ".faq-group, .feature-card, .faq-sidebar, .support-banner"
+    );
+
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(function (entries) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("reveal-visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.12
+        });
+
+
+        animatedItems.forEach(function (item) {
+
+            item.classList.add("reveal-item");
+
+            observer.observe(item);
+
+        });
+
+    } else {
+
+        animatedItems.forEach(function (item) {
+
+            item.classList.add("reveal-visible");
+
+        });
+
+    }
+
+});
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,381 @@
+
+{% extends "store/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Shopping Cart" %} | Food Link{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/cart.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="cart-page">
+
+    <!-- CART HERO -->
+    <div class="cart-hero">
+        <div>
+            <span class="cart-eyebrow">
+                {% trans "YOUR FOOD JOURNEY" %}
+            </span>
+
+            <h1>
+                {% trans "Shopping" %}
+                <span>{% trans "Cart" %}</span>
+            </h1>
+
+            <p>
+                {% trans "Your favourite flavours are waiting for you." %}
+            </p>
+        </div>
+
+        <div class="cart-hero-icon">🛒</div>
+    </div>
+
+
+    <!-- BREADCRUMB -->
+    <div class="cart-breadcrumb">
+        <a href="{% url 'home' %}">
+            {% trans "Home" %}
+        </a>
+
+        <span>/</span>
+
+        <span>
+            {% trans "Shopping Cart" %}
+        </span>
+    </div>
+
+
+    {% if cart_items %}
+
+    <div class="cart-layout">
+
+
+        <!-- CART ITEMS -->
+        <div class="cart-items-section">
+
+            <div class="cart-section-heading">
+
+                <h2>
+                    {% trans "Your Items" %}
+                </h2>
+
+                <span>
+                    {% blocktrans with count=cart_items|length %}
+                        {{ count }} item(s)
+                    {% endblocktrans %}
+                </span>
+
+            </div>
+
+
+            <!-- CART ITEM LOOP -->
+            {% for item in cart_items %}
+
+            <article class="cart-item">
+
+
+                <!-- PRODUCT IMAGE -->
+                <div class="cart-product-image">
+
+                    {% if item.product.image %}
+
+                        <img
+                            src="{{ item.product.image.url }}"
+                            alt="{{ item.product.name }}"
+                        >
+
+                    {% else %}
+
+                        <span>🍽️</span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- PRODUCT INFORMATION -->
+                <div class="cart-product-info">
+
+                    <span class="cart-product-category">
+                        {% trans "FOOD LINK COLLECTION" %}
+                    </span>
+
+                    <h3>
+                        {{ item.product.name }}
+                    </h3>
+
+
+                    <p class="cart-unit-price">
+
+                        ¥{{ item.product.price }}
+
+                        /
+
+                        {% trans "item" %}
+
+                    </p>
+
+
+                    <!-- QUANTITY AND REMOVE -->
+                    <div class="cart-item-actions">
+
+
+                        <!-- UPDATE QUANTITY -->
+                        <form
+                            method="POST"
+                            action="{% url 'update_cart' item.product.id %}"
+                            class="cart-quantity-form"
+                        >
+
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                name="action"
+                                value="decrease"
+                                aria-label="{% trans 'Decrease quantity' %}"
+                            >
+                                −
+                            </button>
+
+                            <span>
+                                {{ item.quantity }}
+                            </span>
+
+                            <button
+                                type="submit"
+                                name="action"
+                                value="increase"
+                                aria-label="{% trans 'Increase quantity' %}"
+                            >
+                                +
+                            </button>
+
+                        </form>
+
+
+                        <!-- REMOVE PRODUCT -->
+                        <form
+                            method="POST"
+                            action="{% url 'remove_from_cart' item.product.id %}"
+                        >
+
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="remove-item"
+                            >
+                                ✕ {% trans "Remove" %}
+                            </button>
+
+                        </form>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- ITEM TOTAL -->
+                <div class="cart-item-total">
+
+                    <span>
+                        {% trans "Item Total" %}
+                    </span>
+
+                    <strong>
+                        ¥{{ item.total }}
+                    </strong>
+
+                </div>
+
+
+            </article>
+
+            {% endfor %}
+
+
+            <!-- CONTINUE SHOPPING -->
+            <div class="continue-shopping">
+
+                <a href="{% url 'shop' %}">
+                    ← {% trans "Continue Shopping" %}
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- ORDER SUMMARY -->
+        <aside class="cart-summary">
+
+
+            <!-- SUMMARY HEADING -->
+            <div class="summary-heading">
+
+                <span>
+                    {% trans "ORDER OVERVIEW" %}
+                </span>
+
+                <h2>
+                    {% trans "Order Summary" %}
+                </h2>
+
+            </div>
+
+
+            <!-- SUBTOTAL -->
+            <div class="summary-line">
+
+                <span>
+                    {% trans "Subtotal" %}
+                </span>
+
+                <strong>
+                    ¥{{ subtotal }}
+                </strong>
+
+            </div>
+
+
+            <!-- DELIVERY -->
+            <div class="summary-line">
+
+                <span>
+                    {% trans "Delivery" %}
+                </span>
+
+                <strong>
+
+                    {% if delivery_fee == 0 %}
+
+                        {% trans "Free" %}
+
+                    {% else %}
+
+                        ¥{{ delivery_fee }}
+
+                    {% endif %}
+
+                </strong>
+
+            </div>
+
+
+            <!-- TAX -->
+            <div class="summary-line">
+
+                <span>
+                    {% trans "Tax" %}
+                </span>
+
+                <strong>
+                    ¥{{ tax }}
+                </strong>
+
+            </div>
+
+
+            <div class="summary-divider"></div>
+
+
+            <!-- GRAND TOTAL -->
+            <div class="summary-total">
+
+                <span>
+                    {% trans "Total" %}
+                </span>
+
+                <strong>
+                    ¥{{ grand_total }}
+                </strong>
+
+            </div>
+
+
+            <!-- CHECKOUT -->
+            <a
+                href="{% url 'checkout' %}"
+                class="checkout-button"
+            >
+
+                {% trans "Proceed to Checkout" %}
+
+                <span>→</span>
+
+            </a>
+
+
+            <!-- SECURITY -->
+            <div class="secure-checkout">
+
+                <span>🔒</span>
+
+                {% trans "Secure checkout experience" %}
+
+            </div>
+
+
+            <!-- BENEFITS -->
+            <div class="summary-benefits">
+
+                <div>
+                    🚚 {% trans "Delivery options at checkout" %}
+                </div>
+
+                <div>
+                    🌏 {% trans "International food collection" %}
+                </div>
+
+                <div>
+                    💚 {% trans "Thank you for shopping with us" %}
+                </div>
+
+            </div>
+
+
+        </aside>
+
+
+    </div>
+
+
+    {% else %}
+
+
+    <!-- EMPTY CART -->
+    <div class="empty-cart">
+
+        <div class="empty-cart-icon">
+            🛍️
+        </div>
+
+        <span>
+            {% trans "YOUR CART IS WAITING" %}
+        </span>
+
+        <h2>
+            {% trans "Your cart is currently empty." %}
+        </h2>
+
+        <p>
+            {% trans "Discover delicious food from around the world and add your favourites here." %}
+        </p>
+
+        <a href="{% url 'shop' %}">
+            {% trans "Explore Food Collection" %} →
+        </a>
+
+    </div>
+
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

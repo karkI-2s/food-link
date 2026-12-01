@@ -1,0 +1,626 @@
+
+{% extends "store/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Food Link | Discover The Taste Of The World" %}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="home-hero">
+    <div class="container hero-layout">
+        <div class="hero-content">
+
+            <span class="hero-label">
+                {% trans "✦ THE WORLD IS YOUR KITCHEN" %}
+            </span>
+
+            <h1>
+                {% trans "Discover the" %}
+                <span>{% trans "World's Best" %}</span>
+                {% trans "Flavors." %}
+            </h1>
+
+            <p>
+                {% blocktrans %}From Japanese sushi to Italian pizza, Nepalese momo to Mexican tacos. Explore delicious food from every corner of the world in one place.{% endblocktrans %}
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{% url 'shop' %}" class="home-btn">
+                    {% trans "Explore Food" %} <span>→</span>
+                </a>
+
+                <a href="{% url 'countries' %}" class="hero-secondary">
+                    {% trans "Explore Countries" %} ↗
+                </a>
+            </div>
+
+            <div class="hero-numbers">
+                <div>
+                    <strong>50+</strong>
+                    <small>{% trans "Food Cultures" %}</small>
+                </div>
+
+                <div>
+                    <strong>1000+</strong>
+                    <small>{% trans "Food Choices" %}</small>
+                </div>
+
+                <div>
+                    <strong>100%</strong>
+                    <small>{% trans "Food Discovery" %}</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-picture">
+            <img
+                src="https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=100&q=90"
+                alt="{% trans 'Beautiful international food collection' %}"
+                loading="eager"
+            >
+
+            <div class="floating-card">
+                <span>🍽️</span>
+                <div>
+                    <strong>{% trans "Discover More" %}</strong>
+                    <small>{% trans "One world, endless flavors" %}</small>
+                </div>
+            </div>
+
+            <div class="floating-rating">
+                {% trans "✦ GLOBAL FOOD ✦" %}
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- PREMIUM FEATURE CARDS -->
+<section class="trust-section">
+    <div class="container">
+
+        <div class="trust-heading">
+            <span class="section-label">
+                {% trans "WHY CHOOSE FOOD LINK" %}
+            </span>
+
+            <h2>
+                {% trans "More Than Food." %}
+                <em>{% trans "A World of Experiences." %}</em>
+            </h2>
+
+            <p>
+                {% blocktrans %}Discover, explore and enjoy amazing food experiences from different cultures around the world.{% endblocktrans %}
+            </p>
+        </div>
+
+        <div class="trust-grid">
+
+            <!-- CARD 1 -->
+            <div class="trust-card trust-card-world">
+                <div class="trust-card-top">
+                    <div class="trust-icon">🌍</div>
+                    <span class="trust-number">01</span>
+                </div>
+
+                <div class="trust-card-content">
+                    <span class="trust-mini-label">
+                        {% trans "EXPLORE THE WORLD" %}
+                    </span>
+
+                    <h3>
+                        {% trans "Worldwide" %}
+                        <span>{% trans "Flavors" %}</span>
+                    </h3>
+
+                    <p>
+                        {% blocktrans %}Travel through taste and discover delicious traditional dishes, unique ingredients and unforgettable flavors from countries around the world.{% endblocktrans %}
+                    </p>
+
+                    <a href="{% url 'countries' %}" class="trust-link">
+                        {% trans "Discover Countries" %} <span>↗</span>
+                    </a>
+                </div>
+
+                <div class="trust-decoration">🌐</div>
+            </div>
+
+
+            <!-- CARD 2 -->
+            <div class="trust-card trust-card-collection">
+                <div class="trust-card-top">
+                    <div class="trust-icon">🍱</div>
+                    <span class="trust-number">02</span>
+                </div>
+
+                <div class="trust-card-content">
+                    <span class="trust-mini-label">
+                        {% trans "DISCOVER SOMETHING NEW" %}
+                    </span>
+
+                    <h3>
+                        {% trans "Food" %}
+                        <span>{% trans "Collections" %}</span>
+                    </h3>
+
+                    <p>
+                        {% blocktrans %}Explore carefully organized food collections. From sushi and pizza to momo and desserts, find exciting dishes for every craving.{% endblocktrans %}
+                    </p>
+
+                    <a href="{% url 'categories' %}" class="trust-link">
+                        {% trans "Explore Collections" %} <span>↗</span>
+                    </a>
+                </div>
+
+                <div class="trust-decoration">🥢</div>
+            </div>
+
+
+            <!-- CARD 3 -->
+            <div class="trust-card trust-card-shopping">
+                <div class="trust-card-top">
+                    <div class="trust-icon">🛒</div>
+                    <span class="trust-number">03</span>
+                </div>
+
+                <div class="trust-card-content">
+                    <span class="trust-mini-label">
+                        {% trans "SIMPLE AND CONVENIENT" %}
+                    </span>
+
+                    <h3>
+                        {% trans "Easy" %}
+                        <span>{% trans "Shopping" %}</span>
+                    </h3>
+
+                    <p>
+                        {% blocktrans %}Find your favorite food, explore product details and enjoy a simple shopping journey with an easy-to-use online experience.{% endblocktrans %}
+                    </p>
+
+                    <a href="{% url 'shop' %}" class="trust-link">
+                        {% trans "Start Shopping" %} <span>↗</span>
+                    </a>
+                </div>
+
+                <div class="trust-decoration">🛍️</div>
+            </div>
+
+
+            <!-- CARD 4 -->
+            <div class="trust-card trust-card-love">
+                <div class="trust-card-top">
+                    <div class="trust-icon">❤️</div>
+                    <span class="trust-number">04</span>
+                </div>
+
+                <div class="trust-card-content">
+                    <span class="trust-mini-label">
+                        {% trans "MADE WITH PASSION" %}
+                    </span>
+
+                    <h3>
+                        {% trans "Made For" %}
+                        <span>{% trans "Food Lovers" %}</span>
+                    </h3>
+
+                    <p>
+                        {% blocktrans %}Whether you love traditional recipes or discovering new tastes, Food Link brings your passion for food closer together.{% endblocktrans %}
+                    </p>
+
+                    <a href="{% url 'recipes' %}" class="trust-link">
+                        {% trans "Discover Recipes" %} <span>↗</span>
+                    </a>
+                </div>
+
+                <div class="trust-decoration">💚</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- FOOD CATEGORY SECTION -->
+<section class="home-section container">
+
+    <div class="home-heading">
+        <div>
+            <span class="section-label">
+                {% trans "EXPLORE YOUR CRAVINGS" %}
+            </span>
+
+            <h2>
+                {% trans "What are you" %}
+                <em>{% trans "craving?" %}</em>
+            </h2>
+
+            <p>{% trans "Find something delicious for every mood." %}</p>
+        </div>
+
+        <a href="{% url 'categories' %}" class="view-link">
+            {% trans "View All Categories" %} <span>↗</span>
+        </a>
+    </div>
+
+    <div class="home-category-grid">
+
+        <!-- SUSHI -->
+        <a href="{% url 'shop' %}" class="home-category">
+            <img
+                src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=700&q=90"
+                alt="{% trans 'Japanese sushi' %}"
+                loading="lazy"
+            >
+
+            <div class="category-overlay"></div>
+            <div class="category-number">01</div>
+
+            <div class="category-content">
+                <small>{% trans "🇯🇵 JAPANESE FOOD" %}</small>
+
+                <div class="category-name-box">
+                    <h3>Sushi</h3>
+                    <span>{% trans "Discover Collection" %} ↗</span>
+                </div>
+            </div>
+        </a>
+
+
+        <!-- PIZZA -->
+        <a href="{% url 'shop' %}" class="home-category">
+            <img
+                src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=90"
+                alt="{% trans 'Italian pizza' %}"
+                loading="lazy"
+            >
+
+            <div class="category-overlay"></div>
+            <div class="category-number">02</div>
+
+            <div class="category-content">
+                <small>{% trans "🇮🇹 ITALIAN FOOD" %}</small>
+
+                <div class="category-name-box">
+                    <h3>Pizza</h3>
+                    <span>{% trans "Discover Collection" %} ↗</span>
+                </div>
+            </div>
+        </a>
+
+
+        <!-- MOMO -->
+        <a href="{% url 'shop' %}" class="home-category">
+            <img
+                src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=90"
+                alt="{% trans 'Nepalese dumplings' %}"
+                loading="lazy"
+            >
+
+            <div class="category-overlay"></div>
+            <div class="category-number">03</div>
+
+            <div class="category-content">
+                <small>{% trans "🇳🇵 NEPALESE FOOD" %}</small>
+
+                <div class="category-name-box">
+                    <h3>Momo</h3>
+                    <span>{% trans "Discover Collection" %} ↗</span>
+                </div>
+            </div>
+        </a>
+
+
+        <!-- BURGER -->
+        <a href="{% url 'shop' %}" class="home-category">
+            <img
+                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=90"
+                alt="{% trans 'American burger' %}"
+                loading="lazy"
+            >
+
+            <div class="category-overlay"></div>
+            <div class="category-number">04</div>
+
+            <div class="category-content">
+                <small>{% trans "🇺🇸 AMERICAN FOOD" %}</small>
+
+                <div class="category-name-box">
+                    <h3>Burger</h3>
+                    <span>{% trans "Discover Collection" %} ↗</span>
+                </div>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured-section">
+    <div class="container">
+
+        <div class="home-heading">
+            <div>
+                <span class="section-label">
+                    {% trans "HANDPICKED FOR YOU" %}
+                </span>
+
+                <h2>
+                    {% trans "Popular" %}
+                    <em>{% trans "food picks." %}</em>
+                </h2>
+
+                <p>
+                    {% trans "Discover some of the most loved dishes." %}
+                </p>
+            </div>
+
+            <a href="{% url 'shop' %}" class="view-link">
+                {% trans "Explore All Food" %} →
+            </a>
+        </div>
+
+
+        <div class="home-product-grid">
+
+            {% for product in products %}
+
+            <article class="home-product-card">
+
+                <a
+                    href="{% url 'product_detail' product.slug %}"
+                    class="home-product-image"
+                >
+
+                    {% if product.image %}
+                    <img
+                        src="{{ product.image.url }}"
+                        alt="{{ product.name }}"
+                        loading="lazy"
+                    >
+                    {% else %}
+                    <div class="product-no-image">🍽️</div>
+                    {% endif %}
+
+                    <span class="product-badge">
+                        {% trans "FOOD LINK PICK" %}
+                    </span>
+                </a>
+
+
+                <div class="home-product-info">
+
+                    <span class="product-category">
+                        {% if product.category %}
+                            {{ product.category.name }}
+                        {% else %}
+                            {% trans "SPECIAL FOOD" %}
+                        {% endif %}
+                    </span>
+
+                    <h3>{{ product.name }}</h3>
+
+                    <p>
+                        {{ product.description|truncatewords:12 }}
+                    </p>
+
+                    <div class="home-product-bottom">
+                        <strong>¥{{ product.price }}</strong>
+
+                        <a href="{% url 'product_detail' product.slug %}">
+                            {% trans "View Details" %} →
+                        </a>
+                    </div>
+
+                </div>
+            </article>
+
+            {% empty %}
+
+            <div class="home-empty">
+                <span>🍽️</span>
+
+                <h3>{% trans "Delicious food is coming!" %}</h3>
+
+                <p>
+                    {% blocktrans %}Add your first products from the Django admin panel to display them here.{% endblocktrans %}
+                </p>
+
+                <a href="{% url 'shop' %}" class="home-btn">
+                    {% trans "Explore Shop" %} →
+                </a>
+            </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+
+<!-- COUNTRY FEATURE -->
+<section class="country-feature container">
+
+    <div class="country-feature-image">
+        <img
+            src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=85"
+            alt="{% trans 'Colorful international food' %}"
+            loading="lazy"
+        >
+    </div>
+
+    <div class="country-feature-content">
+
+        <span class="section-label">
+            {% trans "TRAVEL THROUGH TASTE" %}
+        </span>
+
+        <h2>
+            {% trans "One planet." %}
+            <em>{% trans "Thousands of flavors." %}</em>
+        </h2>
+
+        <p>
+            {% blocktrans %}Every country has a unique food story. Explore traditional recipes, famous dishes and exciting flavors from around the world.{% endblocktrans %}
+        </p>
+
+        <a href="{% url 'countries' %}" class="home-btn">
+            {% trans "Explore The Countries" %} →
+        </a>
+
+    </div>
+</section>
+
+
+<!-- PROMOTIONAL BANNER -->
+<section class="home-banner">
+    <div class="container banner-content">
+
+        <span>
+            {% trans "YOUR NEXT FOOD ADVENTURE STARTS HERE" %}
+        </span>
+
+        <h2>
+            {% trans "Taste something" %}
+            <em>{% trans "extraordinary." %}</em>
+        </h2>
+
+        <p>
+            {% blocktrans %}Discover new flavors. Explore new cultures. Make every meal an adventure.{% endblocktrans %}
+        </p>
+
+        <a href="{% url 'shop' %}" class="banner-btn">
+            {% trans "Start Exploring" %} →
+        </a>
+
+    </div>
+</section>
+
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section container">
+
+    <div>
+        <span class="section-label">
+            {% trans "STAY HUNGRY FOR DISCOVERY" %}
+        </span>
+
+        <h2>
+            {% trans "Get delicious" %}
+            <em>{% trans "updates." %}</em>
+        </h2>
+
+        <p>
+            {% trans "Discover new dishes and exciting food collections." %}
+        </p>
+    </div>
+
+
+    <form method="post" class="newsletter-form">
+        {% csrf_token %}
+
+        <input
+            type="email"
+            name="email"
+            placeholder="{% trans 'Enter your email address' %}"
+            aria-label="{% trans 'Email address' %}"
+            required
+        >
+
+        <button type="submit">
+            {% trans "Subscribe" %} →
+        </button>
+    </form>
+
+</section>
+
+
+<!-- SCROLL REVEAL ANIMATION -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const animatedItems = document.querySelectorAll(
+        ".trust-card > div, " +
+        ".home-category, " +
+        ".home-product-card, " +
+        ".country-feature-image, " +
+        ".country-feature-content, " +
+        ".home-banner .banner-content, " +
+        ".newsletter-section"
+    );
+
+    animatedItems.forEach((item, index) => {
+
+        item.classList.add("scroll-reveal");
+
+        if (item.classList.contains("home-category")) {
+
+            item.style.setProperty(
+                "--reveal-delay",
+                (index % 4) * 100 + "ms"
+            );
+
+        } else if (item.classList.contains("home-product-card")) {
+
+            item.style.setProperty(
+                "--reveal-delay",
+                (index % 3) * 120 + "ms"
+            );
+
+        } else {
+
+            item.style.setProperty(
+                "--reveal-delay",
+                (index % 4) * 80 + "ms"
+            );
+
+        }
+
+    });
+
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(
+            (entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("is-visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.12,
+                rootMargin: "0px 0px -40px 0px"
+            }
+        );
+
+        animatedItems.forEach(item => {
+            observer.observe(item);
+        });
+
+    } else {
+
+        animatedItems.forEach(item => {
+            item.classList.add("is-visible");
+        });
+
+    }
+
+});
+</script>
+
+{% endblock %}

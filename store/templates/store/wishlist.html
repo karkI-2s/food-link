@@ -1,0 +1,207 @@
+
+{% extends "store/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "My Wishlist" %} | Food Link{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/wishlist.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="wishlist-page">
+
+    <div class="wishlist-container">
+
+
+        <!-- WISHLIST HERO -->
+        <section class="wishlist-hero">
+
+            <div>
+
+                <span class="eyebrow">
+                    {% trans "YOUR PERSONAL COLLECTION" %}
+                </span>
+
+                <h1>
+                    {% trans "My Wishlist" %}
+                    <span aria-hidden="true">♥</span>
+                </h1>
+
+                <p>
+                    {% trans "Save your favourite flavours and enjoy them whenever you want." %}
+                </p>
+
+            </div>
+
+            <div class="heart-art" aria-hidden="true">
+                ♥
+            </div>
+
+        </section>
+
+
+        <!-- WISHLIST PRODUCTS -->
+        <section class="wishlist-section">
+
+
+            <!-- SECTION HEADING -->
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>
+                        {% trans "Favourite Foods" %}
+                    </h2>
+
+                    <p>
+                        {% trans "Your saved delicious selections" %}
+                    </p>
+
+                </div>
+
+
+                <a href="{% url 'shop' %}" class="browse-btn">
+                    + {% trans "Discover More" %}
+                </a>
+
+            </div>
+
+
+            <!-- PRODUCT GRID -->
+            <div class="product-grid">
+
+
+                {% for product in products %}
+
+                    <article class="product-card">
+
+
+                        <!-- PRODUCT IMAGE -->
+                        <div class="product-image">
+
+                            {% if product.image %}
+
+                                <img
+                                    src="{{ product.image.url }}"
+                                    alt="{{ product.name }}"
+                                    loading="lazy"
+                                >
+
+                            {% else %}
+
+                                <div class="no-image" aria-hidden="true">
+                                    🍽️
+                                </div>
+
+                            {% endif %}
+
+
+                            <!-- REMOVE FROM WISHLIST -->
+                            <form
+                                method="POST"
+                                action="{% url 'toggle_wishlist' product.id %}"
+                            >
+
+                                {% csrf_token %}
+
+                                <button
+                                    type="submit"
+                                    class="heart-btn"
+                                    title="{% trans 'Remove from wishlist' %}"
+                                    aria-label="{% blocktrans with name=product.name %}Remove {{ name }} from wishlist{% endblocktrans %}"
+                                >
+                                    ♥
+                                </button>
+
+                            </form>
+
+                        </div>
+
+
+                        <!-- PRODUCT INFORMATION -->
+                        <div class="product-info">
+
+
+                            <span class="category">
+
+                                {% if product.category %}
+                                    {{ product.category.name }}
+                                {% else %}
+                                    {% trans "International Food" %}
+                                {% endif %}
+
+                            </span>
+
+
+                            <h3>
+                                {{ product.name }}
+                            </h3>
+
+
+                            <p>
+                                {{ product.description|truncatechars:85 }}
+                            </p>
+
+
+                            <!-- PRODUCT PRICE -->
+                            <div class="product-bottom">
+
+                                <strong>
+                                    {{ product.currency }} {{ product.price }}
+                                </strong>
+
+                                <a
+                                    href="{% url 'product_detail' product.slug %}"
+                                    class="view-btn"
+                                >
+                                    {% trans "View Food" %} →
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                {% empty %}
+
+
+                    <!-- EMPTY WISHLIST -->
+                    <div class="empty-state">
+
+                        <div class="empty-heart" aria-hidden="true">
+                            ♡
+                        </div>
+
+
+                        <h2>
+                            {% trans "Your Wishlist is Empty" %}
+                        </h2>
+
+
+                        <p>
+                            {% trans "You haven't saved any favourite foods yet." %}
+                        </p>
+
+
+                        <a href="{% url 'shop' %}" class="browse-btn">
+                            {% trans "Explore Delicious Foods" %} →
+                        </a>
+
+                    </div>
+
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}

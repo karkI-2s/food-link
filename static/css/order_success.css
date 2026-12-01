@@ -1,0 +1,238 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f3f6f9;
+    color: #172033;
+}
+
+.success-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.success-nav {
+    height: 76px;
+    padding: 0 8%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 3px 20px rgba(0,0,0,.04);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 900;
+    text-decoration: none;
+    color: #14213d;
+}
+
+.logo span {
+    color: #ff8a00;
+}
+
+.continue-link {
+    color: #1c8b63;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.success-container {
+    flex: 1;
+    padding: 65px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.success-card {
+    background: #fff;
+    width: 100%;
+    max-width: 680px;
+    padding: 50px;
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 20px 70px rgba(30,50,80,.09);
+    animation: appear .7s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.success-icon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 25px;
+    background: #e2f8ed;
+    color: #159b64;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 48px;
+    font-weight: 900;
+    box-shadow: 0 0 0 12px #f0fbf5;
+}
+
+.success-label {
+    display: inline-block;
+    color: #159b64;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.success-card h1 {
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 14px;
+}
+
+.success-message {
+    color: #758096;
+    line-height: 1.8;
+    font-size: 14px;
+    max-width: 440px;
+    margin: auto;
+}
+
+.order-number {
+    background: #f5f8fb;
+    border: 1px dashed #b8c9dc;
+    border-radius: 15px;
+    padding: 18px;
+    margin: 30px 0;
+}
+
+.order-number span,
+.order-info span {
+    display: block;
+    color: #8490a2;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.order-number strong {
+    color: #1c8b63;
+    font-size: 24px;
+}
+
+.order-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    text-align: left;
+    padding: 25px 0;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.order-info strong {
+    font-size: 14px;
+    word-break: break-word;
+}
+
+.order-info .status {
+    color: #159b64;
+}
+
+.total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 0;
+}
+
+.total-box span {
+    color: #758096;
+    font-weight: 600;
+}
+
+.total-box strong {
+    font-size: 25px;
+    color: #1c8b63;
+}
+
+.success-actions {
+    display: grid;
+    gap: 13px;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.primary-btn {
+    background: linear-gradient(120deg, #159b64, #087e57);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(21,155,100,.2);
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(21,155,100,.3);
+}
+
+.secondary-btn {
+    background: #f2f5f8;
+    color: #27364a;
+}
+
+.secondary-btn:hover {
+    background: #e6edf2;
+}
+
+.support-text {
+    margin-top: 25px;
+    color: #929cac;
+    font-size: 12px;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #fff;
+    color: #8994a4;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    .success-nav {
+        padding: 0 5%;
+    }
+
+    .success-card {
+        padding: 30px 20px;
+    }
+
+    .success-card h1 {
+        font-size: 25px;
+    }
+
+    .order-info {
+        gap: 18px 10px;
+    }
+}

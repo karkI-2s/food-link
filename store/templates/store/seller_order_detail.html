@@ -1,0 +1,660 @@
+
+{% extends "store/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Seller Order Details" %} | Food Link{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/seller_order_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="seller-order-page">
+
+    <div class="seller-order-container">
+
+
+        <!-- HEADER -->
+        <div class="seller-order-header">
+
+            <div class="seller-order-heading">
+
+                <h1>
+                    {% trans "Order Details" %}
+                </h1>
+
+                <p>
+                    {% trans "Manage and review your customer order information." %}
+                </p>
+
+            </div>
+
+            <a href="{% url 'seller_dashboard' %}" class="seller-order-back">
+                ← {% trans "Back to Dashboard" %}
+            </a>
+
+        </div>
+
+
+        <!-- ORDER HERO -->
+        <div class="seller-order-hero">
+
+            <div class="seller-order-hero-content">
+
+                <small>
+                    {% trans "FOOD LINK SELLER CENTER" %}
+                </small>
+
+                <h2>
+                    {% trans "Order" %} #{{ order.order_number }}
+                </h2>
+
+                <p>
+                    {% trans "Placed on" %}
+                    {{ order.created_at|date:"M d, Y - H:i" }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ORDER INFORMATION -->
+        <div class="seller-order-card">
+
+            <div class="seller-order-card-title">
+
+                <h3>
+                    📋 {% trans "Order Information" %}
+                </h3>
+
+                <span>
+                    {% trans "Order Overview" %}
+                </span>
+
+            </div>
+
+
+            <div class="seller-order-info-grid">
+
+
+                <div class="seller-order-info-item">
+
+                    <small>
+                        {% trans "Order Date" %}
+                    </small>
+
+                    <strong>
+                        {{ order.created_at|date:"M d, Y - H:i" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="seller-order-info-item">
+
+                    <small>
+                        {% trans "Order Status" %}
+                    </small>
+
+                    <strong>
+
+                        <span class="seller-order-status
+                            {% if order.status == 'Delivered' %}status-delivered
+                            {% elif order.status == 'Cancelled' %}status-cancelled
+                            {% elif order.status == 'Shipped' %}status-shipped
+                            {% elif order.status == 'Confirmed' %}status-confirmed
+                            {% else %}status-pending{% endif %}">
+
+                            {% if order.status == "Delivered" %}
+                                {% trans "Delivered" %}
+                            {% elif order.status == "Cancelled" %}
+                                {% trans "Cancelled" %}
+                            {% elif order.status == "Shipped" %}
+                                {% trans "Shipped" %}
+                            {% elif order.status == "Confirmed" %}
+                                {% trans "Confirmed" %}
+                            {% elif order.status == "Pending" %}
+                                {% trans "Pending" %}
+                            {% else %}
+                                {{ order.status }}
+                            {% endif %}
+
+                        </span>
+
+                    </strong>
+
+                </div>
+
+
+                <div class="seller-order-info-item">
+
+                    <small>
+                        {% trans "Payment Method" %}
+                    </small>
+
+                    <strong>
+                        {{ order.get_payment_method_display|default:order.payment_method|default:"COD" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="seller-order-info-item">
+
+                    <small>
+                        {% trans "Payment Status" %}
+                    </small>
+
+                    <strong>
+
+                        <span class="seller-order-status
+                            {% if order.payment_status == 'Paid' %}status-paid
+                            {% elif order.payment_status == 'Refunded' %}status-refunded
+                            {% else %}status-pending{% endif %}">
+
+                            {% if order.payment_status == "Paid" %}
+                                {% trans "Paid" %}
+                            {% elif order.payment_status == "Refunded" %}
+                                {% trans "Refunded" %}
+                            {% elif order.payment_status == "Pending" %}
+                                {% trans "Pending" %}
+                            {% else %}
+                                {{ order.payment_status|default:_("Pending") }}
+                            {% endif %}
+
+                        </span>
+
+                    </strong>
+
+                </div>
+
+
+                <div class="seller-order-info-item">
+
+                    <small>
+                        {% trans "Currency" %}
+                    </small>
+
+                    <strong>
+                        {{ order.currency }}
+                    </strong>
+
+                </div>
+
+
+                <div class="seller-order-info-item">
+
+                    <small>
+                        {% trans "Postal Code" %}
+                    </small>
+
+                    <strong>
+                        {{ order.postal_code|default:"-" }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CUSTOMER INFORMATION -->
+        <div class="seller-order-card">
+
+            <div class="seller-order-card-title">
+
+                <h3>
+                    👤 {% trans "Customer Information" %}
+                </h3>
+
+            </div>
+
+
+            <div class="seller-order-customer-grid">
+
+
+                <div class="seller-order-customer-item">
+
+                    <small>
+                        {% trans "Customer Name" %}
+                    </small>
+
+                    <strong>
+                        {{ order.full_name }}
+                    </strong>
+
+                </div>
+
+
+                <div class="seller-order-customer-item">
+
+                    <small>
+                        {% trans "Email Address" %}
+                    </small>
+
+                    <strong>
+                        {{ order.email }}
+                    </strong>
+
+                </div>
+
+
+                <div class="seller-order-customer-item">
+
+                    <small>
+                        {% trans "Phone Number" %}
+                    </small>
+
+                    <strong>
+                        {{ order.phone }}
+                    </strong>
+
+                </div>
+
+
+                <div class="seller-order-customer-item">
+
+                    <small>
+                        {% trans "City" %}
+                    </small>
+
+                    <strong>
+                        {{ order.city }}
+                    </strong>
+
+                </div>
+
+
+                <div class="seller-order-customer-item">
+
+                    <small>
+                        {% trans "Country" %}
+                    </small>
+
+                    <strong>
+                        {{ order.shipping_country }}
+                    </strong>
+
+                </div>
+
+
+                <div class="seller-order-customer-item">
+
+                    <small>
+                        {% trans "Postal Code" %}
+                    </small>
+
+                    <strong>
+                        {{ order.postal_code|default:"-" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="seller-order-customer-item">
+
+                    <small>
+                        {% trans "Delivery Address" %}
+                    </small>
+
+                    <strong>
+                        {{ order.address }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PURCHASED PRODUCTS -->
+        <div class="seller-order-card">
+
+            <div class="seller-order-card-title">
+
+                <h3>
+                    📦 {% trans "Purchased Products" %}
+                </h3>
+
+                <span>
+
+                    {% blocktrans count item_count=seller_order_items|length %}
+                        {{ item_count }} item
+                    {% plural %}
+                        {{ item_count }} items
+                    {% endblocktrans %}
+
+                </span>
+
+            </div>
+
+
+            <div class="seller-order-table-wrapper">
+
+                <table class="seller-order-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>{% trans "Product" %}</th>
+                            <th>{% trans "Quantity" %}</th>
+                            <th>{% trans "Unit Price" %}</th>
+                            <th>{% trans "Subtotal" %}</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for item in seller_order_items %}
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="seller-order-product">
+
+                                        {% if item.product.image %}
+
+                                            <img
+                                                src="{{ item.product.image.url }}"
+                                                alt="{{ item.product.name }}"
+                                                loading="lazy"
+                                            >
+
+                                        {% endif %}
+
+
+                                        <div>
+
+                                            <strong>
+                                                {{ item.product.name }}
+                                            </strong>
+
+                                            <small>
+                                                {% trans "Product" %} #{{ item.product.id }}
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="seller-order-quantity">
+                                        {{ item.quantity }}
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+                                    {{ order.currency }}
+                                    {{ item.unit_price|floatformat:2 }}
+                                </td>
+
+
+                                <td>
+
+                                    <strong>
+                                        {{ order.currency }}
+                                        {{ item.line_total|floatformat:2 }}
+                                    </strong>
+
+                                </td>
+
+                            </tr>
+
+
+                        {% empty %}
+
+                            <tr>
+
+                                <td colspan="4">
+
+                                    <div class="seller-order-empty">
+
+                                        <h3>
+                                            {% trans "No products found" %}
+                                        </h3>
+
+                                        <p>
+                                            {% trans "There are no products in this order." %}
+                                        </p>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- PAYMENT SUMMARY -->
+        <div class="seller-order-card">
+
+            <div class="seller-order-card-title">
+
+                <h3>
+                    💰 {% trans "Payment Summary" %}
+                </h3>
+
+            </div>
+
+
+            <div class="seller-order-total">
+
+
+                <div class="seller-order-total-row">
+
+                    <span>
+                        {% trans "Order Amount" %}
+                    </span>
+
+                    <strong>
+                        {{ order.currency }}
+                        {{ order.total|add:order.points_discount|floatformat:2 }}
+                    </strong>
+
+                </div>
+
+
+                <div class="seller-order-total-row">
+
+                    <span>
+                        {% trans "Points Redeemed" %}
+                    </span>
+
+                    <strong>
+                        {{ order.points_redeemed|default:0 }}
+                    </strong>
+
+                </div>
+
+
+                <div class="seller-order-total-row">
+
+                    <span>
+                        {% trans "Points Discount" %}
+                    </span>
+
+                    <strong>
+                        -{{ order.currency }}
+                        {{ order.points_discount|default:0|floatformat:2 }}
+                    </strong>
+
+                </div>
+
+
+                <div class="seller-order-total-row seller-order-total-final">
+
+                    <span>
+                        {% trans "Final Order Amount" %}
+                    </span>
+
+                    <strong>
+                        {{ order.currency }}
+                        {{ order.total|floatformat:2 }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SELLER REWARD -->
+        <div class="seller-order-card">
+
+            <div class="seller-order-reward">
+
+                <div>
+
+                    <h3>
+                        ⭐ {% trans "Seller Reward Points" %}
+                    </h3>
+
+                    <p>
+                        {% trans "Your reward points from this order." %}
+                    </p>
+
+                </div>
+
+
+                <strong>
+                    {{ seller_reward_points|default:0 }}
+                    {% trans "PTS" %}
+                </strong>
+
+            </div>
+
+
+            {% if order.status == "Delivered" and order.payment_status == "Paid" %}
+
+                <p style="color:#168653; margin-top:15px;">
+
+                    ✓ {% trans "This order is delivered and paid. Eligible seller reward points have been credited." %}
+
+                </p>
+
+            {% else %}
+
+                <p style="color:#718096; margin-top:15px;">
+
+                    {% trans "Reward points will be credited after the order is delivered and payment is marked as paid." %}
+
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ADMIN STATUS UPDATE -->
+        {% if request.user.is_staff %}
+
+            <div class="seller-order-card">
+
+                <div class="seller-order-card-title">
+
+                    <h3>
+                        ⚙️ {% trans "Update Order Status" %}
+                    </h3>
+
+                    <span>
+                        {% trans "Admin Only" %}
+                    </span>
+
+                </div>
+
+
+                <form method="POST" class="seller-order-status-form">
+
+                    {% csrf_token %}
+
+
+                    <div class="seller-order-form-group">
+
+                        <label for="order-status">
+                            {% trans "Order Status" %}
+                        </label>
+
+                        <select name="status" id="order-status" required>
+
+                            {% for value, label in order.STATUS %}
+
+                                <option
+                                    value="{{ value }}"
+                                    {% if order.status == value %}selected{% endif %}
+                                >
+                                    {{ label }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="seller-order-form-group">
+
+                        <label for="payment-status">
+                            {% trans "Payment Status" %}
+                        </label>
+
+                        <select name="payment_status" id="payment-status" required>
+
+                            {% for value, label in order.PAYMENT_STATUS %}
+
+                                <option
+                                    value="{{ value }}"
+                                    {% if order.payment_status == value %}selected{% endif %}
+                                >
+                                    {{ label }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <button type="submit" class="seller-order-submit">
+
+                        {% trans "Save Order Changes" %} →
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

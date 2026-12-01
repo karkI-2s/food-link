@@ -1,0 +1,217 @@
+
+/* =================================
+   FOOD LINK - PROFILE PAGE
+================================= */
+
+.profile-page {
+    min-height: 750px;
+    padding: 55px 25px 80px;
+    background: #f5f8f4;
+}
+
+.profile-heading {
+    max-width: 900px;
+    margin: 0 auto 30px;
+}
+
+.profile-heading span {
+    color: #df8146;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.profile-heading h1 {
+    margin: 10px 0;
+    color: #183c2a;
+    font-size: 34px;
+    font-weight: 900;
+}
+
+.profile-heading p {
+    color: #89948b;
+    font-size: 13px;
+}
+
+.profile-card {
+    max-width: 900px;
+    padding: 35px;
+    margin: auto;
+    border: 1px solid #e9eee8;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 15px 45px rgba(25,60,35,.04);
+}
+
+.profile-card-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #edf0eb;
+}
+
+.profile-avatar {
+    display: grid;
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #1e5838, #47865b);
+    color: white;
+    font-size: 28px;
+    font-weight: 900;
+}
+
+.profile-card-header h2 {
+    margin: 0 0 6px;
+    color: #183c2a;
+    font-size: 20px;
+}
+
+.profile-card-header p {
+    margin: 0 0 9px;
+    color: #89948b;
+    font-size: 12px;
+}
+
+.profile-status {
+    color: #398451;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.profile-form-title {
+    margin: 30px 0 25px;
+}
+
+.profile-form-title h3 {
+    margin: 0 0 8px;
+    color: #183c2a;
+    font-size: 18px;
+}
+
+.profile-form-title p {
+    color: #929b92;
+    font-size: 11px;
+}
+
+.profile-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.profile-field label {
+    display: block;
+    margin-bottom: 9px;
+    color: #435548;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.profile-field input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 50px;
+    padding: 0 14px;
+    border: 1px solid #e0e8e0;
+    border-radius: 10px;
+    outline: none;
+    background: #fbfdfb;
+    color: #344c3b;
+    font-size: 12px;
+}
+
+.profile-field input:focus {
+    border-color: #36804d;
+    box-shadow: 0 0 0 3px rgba(54,128,77,.1);
+}
+
+.profile-field input:disabled {
+    background: #f0f3ef;
+    color: #89948b;
+    cursor: not-allowed;
+}
+
+.profile-field small {
+    display: block;
+    margin-top: 7px;
+    color: #a2aaa3;
+    font-size: 9px;
+}
+
+.profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #edf0eb;
+}
+
+.profile-actions a {
+    color: #788579;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.profile-actions button {
+    padding: 15px 23px;
+    border: none;
+    border-radius: 10px;
+    background: #e9783d;
+    color: white;
+    font-size: 12px;
+    font-weight: 850;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.profile-actions button:hover {
+    transform: translateY(-2px);
+    background: #cf6128;
+}
+
+.profile-message {
+    max-width: 900px;
+    padding: 13px 17px;
+    margin: 0 auto 20px;
+    border-radius: 9px;
+    background: #e8f5eb;
+    color: #28603e;
+    font-size: 12px;
+}
+
+@media(max-width: 600px) {
+    .profile-page {
+        padding: 35px 15px 55px;
+    }
+
+    .profile-card {
+        padding: 22px;
+    }
+
+    .profile-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-heading h1 {
+        font-size: 27px;
+    }
+
+    .profile-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .profile-actions button {
+        width: 100%;
+    }
+
+    .profile-actions a {
+        text-align: center;
+    }
+}

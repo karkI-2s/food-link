@@ -1,0 +1,754 @@
+
+{% extends "store/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Contact Us" %} | Food Link{% endblock %}
+
+{% block extra_css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- BACKGROUND EFFECTS -->
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+<div class="ambient ambient-three"></div>
+
+<main>
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="hero-image"></div>
+        <div class="hero-grid"></div>
+
+        <div class="hero-content">
+
+            <div class="hero-tag">
+                <span class="live-dot"></span>
+                {% trans "YOUR VOICE MATTERS TO US" %}
+            </div>
+
+            <h1>
+                {% trans "Great Food." %}<br>
+                {% trans "Great People." %}<br>
+                <span>{% trans "Let's Connect." %}</span>
+            </h1>
+
+            <p>
+                {% trans "Every great connection begins with a conversation. Tell us what's on your mind. We're always ready to make your Food Link experience better." %}
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="#contact-form" class="primary-btn">
+                    {% trans "Start a Conversation" %} <span>↗</span>
+                </a>
+
+                <a href="#faq" class="text-btn">
+                    {% trans "Explore FAQs" %} ↓
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-badge badge-top">
+            <span>✦</span>
+            {% trans "Global Food Community" %}
+        </div>
+
+        <div class="hero-badge badge-bottom">
+            <span class="badge-heart">♥</span>
+            {% trans "Made with passion for food" %}
+        </div>
+
+        <div class="hero-scroll">
+            <span></span>
+            {% trans "SCROLL TO EXPLORE" %}
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT INTRO -->
+    <section class="contact-wrapper" id="contact">
+
+        <div class="section-heading">
+
+            <span class="section-kicker">
+                {% trans "LET'S TALK" %}
+            </span>
+
+            <h2>
+                {% trans "We're Just a Message" %}
+                <span>{% trans "Away." %}</span>
+            </h2>
+
+            <p>
+                {% trans "Whether you need help, have an idea or want to work with us, we'd love to hear from you." %}
+            </p>
+
+        </div>
+
+
+        <div class="contact-layout">
+
+            <!-- LEFT SIDE -->
+            <aside class="contact-sidebar">
+
+                <div class="sidebar-heading">
+
+                    <span class="mini-label">
+                        {% trans "CONTACT INFORMATION" %}
+                    </span>
+
+                    <h3>
+                        {% trans "Let's make" %}<br>
+                        {% trans "something" %} <span>{% trans "delicious." %}</span>
+                    </h3>
+
+                    <p>
+                        {% trans "Reach out to the Food Link team. We're here to help you every step of the way." %}
+                    </p>
+
+                </div>
+
+
+                <a href="mailto:support@foodlink.com"
+                   class="contact-card">
+
+                    <div class="contact-icon">✉</div>
+
+                    <div class="contact-card-text">
+                        <span>{% trans "Email us anytime" %}</span>
+                        <strong>support@foodlink.com</strong>
+                    </div>
+
+                    <span class="card-arrow">↗</span>
+
+                </a>
+
+
+                <a href="tel:+810000000000"
+                   class="contact-card">
+
+                    <div class="contact-icon">⌕</div>
+
+                    <div class="contact-card-text">
+                        <span>{% trans "Call our team" %}</span>
+                        <strong>+81 00-0000-0000</strong>
+                    </div>
+
+                    <span class="card-arrow">↗</span>
+
+                </a>
+
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">⌖</div>
+
+                    <div class="contact-card-text">
+                        <span>{% trans "Our home" %}</span>
+                        <strong>{% trans "Japan" %}</strong>
+                    </div>
+
+                    <span class="card-arrow">✦</span>
+
+                </div>
+
+
+                <div class="sidebar-bottom">
+
+                    <div class="support-avatar">FL</div>
+
+                    <div>
+                        <strong>{% trans "We're here for you." %}</strong>
+                        <span>{% trans "Customer support team" %}</span>
+                    </div>
+
+                    <span class="online-dot"></span>
+
+                </div>
+
+                <div class="sidebar-decoration">
+                    FOODLINK
+                </div>
+
+            </aside>
+
+
+            <!-- RIGHT SIDE FORM -->
+            <section class="form-card" id="contact-form">
+
+                <div class="form-top">
+
+                    <div>
+
+                        <span class="section-kicker">
+                            {% trans "SEND US A MESSAGE" %}
+                        </span>
+
+                        <h3>
+                            {% trans "Let's start a conversation." %}
+                        </h3>
+
+                        <p>
+                            {% trans "Fill out the details below. We look forward to hearing from you." %}
+                        </p>
+
+                    </div>
+
+                    <div class="form-symbol">✳</div>
+
+                </div>
+
+
+                <!-- DJANGO MESSAGES -->
+                {% if messages %}
+                    {% for message in messages %}
+
+                        <div class="message-alert {{ message.tags }}" role="status">
+                            <span>✓</span>
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+                {% endif %}
+
+
+                <!-- CONTACT FORM -->
+                <form method="POST" action="{% url 'contact' %}">
+
+                    {% csrf_token %}
+
+                    <div class="input-grid">
+
+                        <!-- NAME -->
+                        <div class="form-group">
+
+                            <label for="name">
+                                {% trans "YOUR NAME" %} <span>*</span>
+                            </label>
+
+                            <div class="input-wrap">
+
+                                <span class="input-icon">♙</span>
+
+                                <input
+                                    type="text"
+                                    id="name"
+                                    name="name"
+                                    value="{{ form_data.name|default:'' }}"
+                                    placeholder="{% trans 'Enter your full name' %}"
+                                    autocomplete="name"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- EMAIL -->
+                        <div class="form-group">
+
+                            <label for="email">
+                                {% trans "EMAIL ADDRESS" %} <span>*</span>
+                            </label>
+
+                            <div class="input-wrap">
+
+                                <span class="input-icon">✉</span>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    value="{{ form_data.email|default:'' }}"
+                                    placeholder="{% trans 'you@example.com' %}"
+                                    autocomplete="email"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUBJECT -->
+                    <div class="form-group">
+
+                        <label for="subject">
+                            {% trans "WHAT CAN WE HELP YOU WITH?" %} <span>*</span>
+                        </label>
+
+                        <div class="input-wrap select-wrap">
+
+                            <span class="input-icon">✧</span>
+
+                            <select id="subject" name="subject" required>
+
+                                <option value="">
+                                    {% trans "Choose a topic" %}
+                                </option>
+
+                                <option value="Order Support"
+                                    {% if form_data.subject == "Order Support" %}selected{% endif %}>
+                                    {% trans "Order Support" %}
+                                </option>
+
+                                <option value="Payment Issue"
+                                    {% if form_data.subject == "Payment Issue" %}selected{% endif %}>
+                                    {% trans "Payment Issue" %}
+                                </option>
+
+                                <option value="Product Question"
+                                    {% if form_data.subject == "Product Question" %}selected{% endif %}>
+                                    {% trans "Product Question" %}
+                                </option>
+
+                                <option value="Partnership"
+                                    {% if form_data.subject == "Partnership" %}selected{% endif %}>
+                                    {% trans "Business Partnership" %}
+                                </option>
+
+                                <option value="Feedback"
+                                    {% if form_data.subject == "Feedback" %}selected{% endif %}>
+                                    {% trans "Feedback & Suggestions" %}
+                                </option>
+
+                                <option value="Other"
+                                    {% if form_data.subject == "Other" %}selected{% endif %}>
+                                    {% trans "Something Else" %}
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ORDER NUMBER -->
+                    <div class="form-group">
+
+                        <label for="order_number">
+
+                            {% trans "ORDER NUMBER" %}
+
+                            <span class="optional">
+                                ({% trans "OPTIONAL" %})
+                            </span>
+
+                        </label>
+
+                        <div class="input-wrap">
+
+                            <span class="input-icon">#</span>
+
+                            <input
+                                type="text"
+                                id="order_number"
+                                name="order_number"
+                                value="{{ form_data.order_number|default:'' }}"
+                                placeholder="{% trans 'e.g. FL-1001' %}"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MESSAGE -->
+                    <div class="form-group">
+
+                        <label for="message">
+                            {% trans "YOUR MESSAGE" %} <span>*</span>
+                        </label>
+
+                        <div class="input-wrap textarea-wrap">
+
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="5"
+                                maxlength="3000"
+                                placeholder="{% trans "Tell us what's on your mind..." %}"
+                                required
+                            >{{ form_data.message|default:'' }}</textarea>
+
+                        </div>
+
+                        <div class="textarea-footer">
+
+                            <span>
+                                {% trans "We appreciate every message." %}
+                            </span>
+
+                            <span id="char-count">0 / 3000</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PRIVACY CHECKBOX -->
+                    <label class="privacy-check">
+
+                        <input
+                            type="checkbox"
+                            name="agree_terms"
+                            value="yes"
+                            required
+                        >
+
+                        <span class="custom-check"></span>
+
+                        <span>
+                            {% trans "I agree to the processing of my information according to the privacy policy." %}
+                        </span>
+
+                    </label>
+
+
+                    <!-- SUBMIT BUTTON -->
+                    <button type="submit" class="submit-btn">
+
+                        <span>{% trans "Send My Message" %}</span>
+
+                        <span class="submit-arrow">↗</span>
+
+                    </button>
+
+
+                    <div class="secure-note">
+
+                        <span>♢</span>
+
+                        {% trans "Your information is treated with care." %}
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </section>
+
+
+    <!-- WHY CONTACT US -->
+    <section class="reason-section">
+
+        <div class="reason-heading">
+
+            <span class="section-kicker">
+                {% trans "MORE THAN CUSTOMER SUPPORT" %}
+            </span>
+
+            <h2>
+                {% trans "We're Building Connections," %}
+                <span>{% trans "Not Just Orders." %}</span>
+            </h2>
+
+        </div>
+
+
+        <div class="reason-grid">
+
+            <!-- REASON 1 -->
+            <article class="reason-card">
+
+                <div class="reason-number">01</div>
+                <div class="reason-icon">♡</div>
+
+                <h3>{% trans "Customer First" %}</h3>
+
+                <p>
+                    {% trans "Your experience matters. We listen, understand and work to make every interaction better." %}
+                </p>
+
+                <span class="reason-line"></span>
+
+            </article>
+
+
+            <!-- REASON 2 -->
+            <article class="reason-card">
+
+                <div class="reason-number">02</div>
+                <div class="reason-icon">✦</div>
+
+                <h3>{% trans "Global Partnerships" %}</h3>
+
+                <p>
+                    {% trans "Have a food business? Let's connect cultures, people and delicious opportunities." %}
+                </p>
+
+                <span class="reason-line"></span>
+
+            </article>
+
+
+            <!-- REASON 3 -->
+            <article class="reason-card">
+
+                <div class="reason-number">03</div>
+                <div class="reason-icon">↗</div>
+
+                <h3>{% trans "Always Improving" %}</h3>
+
+                <p>
+                    {% trans "Your ideas and feedback help us build a smarter and more enjoyable food experience." %}
+                </p>
+
+                <span class="reason-line"></span>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+
+        <div class="faq-intro">
+
+            <span class="section-kicker">
+                {% trans "NEED A QUICK ANSWER?" %}
+            </span>
+
+            <h2>
+                {% trans "Frequently Asked" %}
+                <span>{% trans "Questions." %}</span>
+            </h2>
+
+            <p>
+                {% trans "Everything you need to know about getting in touch with Food Link." %}
+            </p>
+
+            <a href="#contact-form" class="faq-contact-link">
+                {% trans "Still have questions? Contact us" %} ↗
+            </a>
+
+        </div>
+
+
+        <div class="faq-list">
+
+            <details class="faq-item">
+
+                <summary>
+                    <span>{% trans "How can I place an order?" %}</span>
+                    <span class="faq-plus">+</span>
+                </summary>
+
+                <p>
+                    {% trans "Visit our Shop page, choose your favourite food, add it to your cart and continue to checkout." %}
+                </p>
+
+            </details>
+
+
+            <details class="faq-item">
+
+                <summary>
+                    <span>{% trans "Can I track my order?" %}</span>
+                    <span class="faq-plus">+</span>
+                </summary>
+
+                <p>
+                    {% trans "After placing an order, visit My Orders to check your order details and current status." %}
+                </p>
+
+            </details>
+
+
+            <details class="faq-item">
+
+                <summary>
+                    <span>{% trans "What should I do if my payment fails?" %}</span>
+                    <span class="faq-plus">+</span>
+                </summary>
+
+                <p>
+                    {% trans "Select Payment Issue in the contact form and explain what happened. Our team can review your inquiry." %}
+                </p>
+
+            </details>
+
+
+            <details class="faq-item">
+
+                <summary>
+                    <span>{% trans "How can I become a Food Link partner?" %}</span>
+                    <span class="faq-plus">+</span>
+                </summary>
+
+                <p>
+                    {% trans "Select Business Partnership in the contact form and introduce your food business and partnership idea." %}
+                </p>
+
+            </details>
+
+
+            <details class="faq-item">
+
+                <summary>
+                    <span>{% trans "Can I share suggestions or feedback?" %}</span>
+                    <span class="faq-plus">+</span>
+                </summary>
+
+                <p>
+                    {% trans "Absolutely! Choose Feedback & Suggestions and tell us how we can improve Food Link." %}
+                </p>
+
+            </details>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL CTA -->
+    <section class="final-cta">
+
+        <div class="cta-glow"></div>
+
+        <span class="section-kicker">
+            {% trans "GOOD THINGS START WITH A HELLO" %}
+        </span>
+
+        <h2>
+            {% trans "Have Something" %}<br>
+            {% trans "Delicious in Mind?" %}
+        </h2>
+
+        <p>
+            {% trans "Let's make your next great idea happen together." %}
+        </p>
+
+        <a href="#contact-form" class="cta-button">
+            {% trans "Let's Talk Together" %} <span>↗</span>
+        </a>
+
+    </section>
+
+</main>
+
+
+<!-- CONTACT PAGE FOOTER -->
+<footer class="footer">
+
+    <div class="footer-main">
+
+        <div class="footer-brand">
+
+            <a href="{% url 'home' %}" class="logo footer-logo">
+
+                <span class="logo-icon">F</span>
+
+                Food<span class="logo-accent">Link</span>.
+
+            </a>
+
+            <p>
+                {% trans "Fresh Food. Global Taste. One Connection." %}
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <a href="{% url 'home' %}">{% trans "Home" %}</a>
+
+            <a href="{% url 'shop' %}">{% trans "Shop" %}</a>
+
+            <a href="{% url 'booking' %}">{% trans "Booking" %}</a>
+
+            <a href="{% url 'about' %}">{% trans "About" %}</a>
+
+            <a href="{% url 'contact' %}">{% trans "Contact" %}</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © {% now "Y" %} Food Link.
+            {% trans "All rights reserved." %}
+        </p>
+
+        <p>
+            {% trans "Made with" %}
+            <span>♥</span>
+            {% trans "for food lovers around the world." %}
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- CONTACT PAGE JAVASCRIPT -->
+<script>
+
+    // MESSAGE CHARACTER COUNTER
+    const messageField = document.getElementById("message");
+    const charCount = document.getElementById("char-count");
+
+    if (messageField && charCount) {
+
+        const updateCharCount = () => {
+
+            charCount.textContent =
+                messageField.value.length + " / 3000";
+
+        };
+
+        updateCharCount();
+
+        messageField.addEventListener("input", updateCharCount);
+
+    }
+
+
+    // FAQ: Keep only one answer open at a time
+    document.querySelectorAll(".faq-item").forEach(item => {
+
+        item.addEventListener("toggle", function () {
+
+            if (this.open) {
+
+                document.querySelectorAll(".faq-item").forEach(other => {
+
+                    if (other !== this) {
+                        other.open = false;
+                    }
+
+                });
+
+            }
+
+        });
+
+    });
+
+</script>
+
+{% endblock %}

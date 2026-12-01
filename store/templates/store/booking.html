@@ -1,0 +1,252 @@
+
+{% extends "store/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Restaurant Booking" %} | Food Link{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/booking.css' %}?v=4">
+{% endblock %}
+
+{% block content %}
+<section class="booking-page">
+
+    <!-- HERO -->
+    <div class="booking-hero">
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <span class="hero-label">{% trans "FOOD LINK EXPERIENCE" %}</span>
+
+            <h1>{% trans "Reserve Your Table" %}</h1>
+
+            <p>
+                {% trans "Good food, great moments. Your perfect dining experience starts here." %}
+            </p>
+
+            <a href="#reservation-form" class="hero-button">
+                {% trans "Book Your Experience" %} <span>↓</span>
+            </a>
+        </div>
+
+        <div class="hero-decoration hero-decoration-one"></div>
+        <div class="hero-decoration hero-decoration-two"></div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="booking-container">
+
+        <!-- LEFT SIDE -->
+        <div class="booking-info">
+
+            <span class="section-tag">
+                {% trans "WELCOME TO FOOD LINK" %}
+            </span>
+
+            <h2>
+                {% trans "Make Every Meal" %}
+                <span>{% trans "Special." %}</span>
+            </h2>
+
+            <p class="info-description">
+                {% trans "Reserve your table in just a few simple steps. Choose your restaurant, select your date and enjoy an unforgettable dining experience." %}
+            </p>
+
+            <div class="info-feature">
+                <div class="feature-icon">🍽️</div>
+                <div>
+                    <h3>{% trans "Perfect Dining" %}</h3>
+                    <p>{% trans "Enjoy your favorite restaurant." %}</p>
+                </div>
+            </div>
+
+            <div class="info-feature">
+                <div class="feature-icon">📅</div>
+                <div>
+                    <h3>{% trans "Easy Reservation" %}</h3>
+                    <p>{% trans "Book your table anytime, anywhere." %}</p>
+                </div>
+            </div>
+
+            <div class="info-feature">
+                <div class="feature-icon">✨</div>
+                <div>
+                    <h3>{% trans "Special Moments" %}</h3>
+                    <p>{% trans "Make memories with family and friends." %}</p>
+                </div>
+            </div>
+
+            <div class="booking-note">
+                <span>💡</span>
+                <p>{% trans "Please arrive on time for your reservation." %}</p>
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE BOOKING CARD -->
+        <div class="booking-card" id="reservation-form">
+
+            <div class="form-heading">
+                <span class="section-tag">
+                    {% trans "YOUR RESERVATION" %}
+                </span>
+
+                <h2>{% trans "Book a Table" %}</h2>
+
+                <p>
+                    {% trans "Complete the form below to reserve your perfect dining experience." %}
+                </p>
+            </div>
+
+            {% if success %}
+
+                <div class="booking-success">
+                    <div class="success-icon">✓</div>
+
+                    <h3>{% trans "Booking Submitted!" %}</h3>
+
+                    <p>
+                        {% trans "Your reservation request has been received successfully. We look forward to seeing you!" %}
+                    </p>
+
+                    {% if booking %}
+                        <div class="success-details">
+
+                            <p>
+                                <strong>{% trans "Restaurant:" %}</strong>
+                                {{ booking.restaurant_name }}
+                            </p>
+
+                            <p>
+                                <strong>{% trans "Date:" %}</strong>
+                                {{ booking.booking_date }}
+                            </p>
+
+                            <p>
+                                <strong>{% trans "Time:" %}</strong>
+                                {{ booking.booking_time }}
+                            </p>
+
+                            <p>
+                                <strong>{% trans "Guests:" %}</strong>
+                                {{ booking.guests }}
+                            </p>
+
+                            <p>
+                                <strong>{% trans "Status:" %}</strong>
+                                {{ booking.get_status_display }}
+                            </p>
+
+                        </div>
+                    {% endif %}
+
+                    <a href="{% url 'my_bookings' %}" class="booking-submit">
+                        {% trans "View My Bookings" %} <span>→</span>
+                    </a>
+                </div>
+
+            {% else %}
+
+                <form method="POST" class="booking-form">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="form-errors">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="{{ form.customer_name.id_for_label }}">
+                                {% trans "Full Name" %} *
+                            </label>
+                            {{ form.customer_name }}
+                            {{ form.customer_name.errors }}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.email.id_for_label }}">
+                                {% trans "Email Address" %} *
+                            </label>
+                            {{ form.email }}
+                            {{ form.email.errors }}
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="{{ form.phone.id_for_label }}">
+                                {% trans "Phone Number" %} *
+                            </label>
+                            {{ form.phone }}
+                            {{ form.phone.errors }}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.restaurant_name.id_for_label }}">
+                                {% trans "Restaurant Name" %} *
+                            </label>
+                            {{ form.restaurant_name }}
+                            {{ form.restaurant_name.errors }}
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="{{ form.booking_date.id_for_label }}">
+                                {% trans "Booking Date" %} *
+                            </label>
+                            {{ form.booking_date }}
+                            {{ form.booking_date.errors }}
+                        </div>
+
+                        <div class="form-group">
+                            <label for="{{ form.booking_time.id_for_label }}">
+                                {% trans "Booking Time" %} *
+                            </label>
+                            {{ form.booking_time }}
+                            {{ form.booking_time.errors }}
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.guests.id_for_label }}">
+                            {% trans "Number of Guests" %} *
+                        </label>
+                        {{ form.guests }}
+                        {{ form.guests.errors }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.special_request.id_for_label }}">
+                            {% trans "Special Requests" %}
+                        </label>
+                        {{ form.special_request }}
+                        {{ form.special_request.errors }}
+                    </div>
+
+                    <button type="submit" class="booking-submit">
+                        {% trans "Confirm Reservation" %} <span>→</span>
+                    </button>
+
+                    <p class="form-footer">
+                        🔒 {% trans "Your information is used only for your reservation." %}
+                    </p>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+{% endblock %}

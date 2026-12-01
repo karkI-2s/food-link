@@ -1,0 +1,272 @@
+
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% trans "Privacy Policy" %} | Food Link</title>
+
+    <link rel="stylesheet" href="{% static 'css/privacy_policy.css' %}">
+</head>
+
+<body>
+
+<header class="header">
+
+    <a href="{% url 'home' %}" class="logo">
+        Food<span>Link</span>
+    </a>
+
+    <nav>
+        <a href="{% url 'home' %}">{% trans "Home" %}</a>
+        <a href="{% url 'shop' %}">{% trans "Shop" %}</a>
+        <a href="{% url 'about' %}">{% trans "About" %}</a>
+        <a href="{% url 'contact' %}">{% trans "Contact" %}</a>
+    </nav>
+
+    <a href="{% url 'shop' %}" class="header-btn">
+        {% trans "Explore Food" %} →
+    </a>
+
+</header>
+
+
+<section class="hero">
+
+    <span>{% trans "YOUR PRIVACY MATTERS" %}</span>
+
+    <h1>
+        {% trans "Privacy" %} <strong>{% trans "Policy" %}</strong>
+    </h1>
+
+    <p>
+        {% trans "We value your trust and are committed to protecting your personal information." %}
+    </p>
+
+    <div class="updated">
+        {% trans "Last Updated:" %} November 9, 2026
+    </div>
+
+</section>
+
+
+<main class="container">
+
+    <aside class="policy-sidebar">
+
+        <h3>{% trans "On This Page" %}</h3>
+
+        <a href="#introduction">{% trans "01. Introduction" %}</a>
+        <a href="#information">{% trans "02. Information We Collect" %}</a>
+        <a href="#usage">{% trans "03. How We Use Information" %}</a>
+        <a href="#cookies">{% trans "04. Cookies" %}</a>
+        <a href="#payments">{% trans "05. Payment Security" %}</a>
+        <a href="#sharing">{% trans "06. Information Sharing" %}</a>
+        <a href="#security">{% trans "07. Data Security" %}</a>
+        <a href="#rights">{% trans "08. Your Privacy Rights" %}</a>
+        <a href="#contact">{% trans "09. Contact Us" %}</a>
+
+    </aside>
+
+
+    <article class="policy-content">
+
+
+        <!-- INTRODUCTION -->
+        <section id="introduction">
+
+            <h2>{% trans "01. Introduction" %}</h2>
+
+            <p>
+                {% trans "Welcome to Food Link. This Privacy Policy explains how our website may collect, use, store and protect information when you use our services." %}
+            </p>
+
+            <p>
+                {% trans "By using Food Link, you acknowledge that you have read this policy. The actual handling of personal information depends on the services and features we operate." %}
+            </p>
+
+        </section>
+
+
+        <!-- INFORMATION WE COLLECT -->
+        <section id="information">
+
+            <h2>{% trans "02. Information We Collect" %}</h2>
+
+            <p>
+                {% trans "Depending on how you use our platform, information may include:" %}
+            </p>
+
+            <ul>
+                <li>{% trans "Name and account details." %}</li>
+                <li>{% trans "Email address and phone number." %}</li>
+                <li>{% trans "Delivery address and order information." %}</li>
+                <li>{% trans "Messages sent through our Contact Form." %}</li>
+                <li>{% trans "Basic website usage and device information." %}</li>
+            </ul>
+
+        </section>
+
+
+        <!-- HOW WE USE INFORMATION -->
+        <section id="usage">
+
+            <h2>{% trans "03. How We Use Your Information" %}</h2>
+
+            <p>{% trans "Information may be used to:" %}</p>
+
+            <ul>
+                <li>{% trans "Create and manage customer accounts." %}</li>
+                <li>{% trans "Process and manage food orders." %}</li>
+                <li>{% trans "Provide customer support." %}</li>
+                <li>{% trans "Improve website performance and usability." %}</li>
+                <li>{% trans "Communicate important service updates." %}</li>
+                <li>{% trans "Protect our platform against misuse." %}</li>
+            </ul>
+
+        </section>
+
+
+        <!-- COOKIES -->
+        <section id="cookies">
+
+            <h2>{% trans "04. Cookies & Website Technologies" %}</h2>
+
+            <p>
+                {% trans "Our website may use cookies and similar technologies to support login sessions, remember preferences and improve the browsing experience." %}
+            </p>
+
+            <p>
+                {% trans "You can manage cookies through your browser settings. Disabling some cookies may affect website functionality." %}
+            </p>
+
+        </section>
+
+
+        <!-- PAYMENT SECURITY -->
+        <section id="payments">
+
+            <h2>{% trans "05. Payment Security" %}</h2>
+
+            <p>
+                {% trans "Payment information should be handled by secure payment providers when online payment services are integrated. Food Link should not store full payment card details unless a compliant payment arrangement is in place." %}
+            </p>
+
+        </section>
+
+
+        <!-- INFORMATION SHARING -->
+        <section id="sharing">
+
+            <h2>{% trans "06. Information Sharing" %}</h2>
+
+            <p>
+                {% trans "Personal information may be shared with service providers when necessary to operate requested services, process orders or meet legal obligations." %}
+            </p>
+
+            <p>
+                {% trans "We do not promise that information is never shared. Any sharing should be limited to legitimate purposes and handled according to applicable law." %}
+            </p>
+
+        </section>
+
+
+        <!-- DATA SECURITY -->
+        <section id="security">
+
+            <h2>{% trans "07. Data Security" %}</h2>
+
+            <p>
+                {% trans "We aim to protect information using appropriate technical and organizational measures. However, no online system can guarantee absolute security." %}
+            </p>
+
+        </section>
+
+
+        <!-- PRIVACY RIGHTS -->
+        <section id="rights">
+
+            <h2>{% trans "08. Your Privacy Rights" %}</h2>
+
+            <p>
+                {% trans "Depending on applicable laws, you may have rights to access, correct, delete or request information about how your personal data is handled." %}
+            </p>
+
+            <p>
+                {% trans "Contact our team to ask about a privacy-related request." %}
+            </p>
+
+        </section>
+
+
+        <!-- CONTACT US -->
+        <section id="contact">
+
+            <h2>{% trans "09. Contact Us" %}</h2>
+
+            <p>
+                {% trans "For privacy questions or requests, please contact the Food Link support team." %}
+            </p>
+
+            <div class="contact-box">
+
+                <strong>{% trans "Food Link Privacy Support" %}</strong>
+
+                <p>
+                    {% trans "Email:" %} support@foodlink.com
+                </p>
+
+                <a href="{% url 'contact' %}">
+                    {% trans "Contact Our Team" %} →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- IMPORTANT NOTICE -->
+        <div class="notice">
+
+            <strong>{% trans "Important:" %}</strong>
+
+            {% trans "This is a starter policy template for the Food Link project. Review and adapt it to your actual data practices and applicable privacy laws before publishing." %}
+
+        </div>
+
+    </article>
+
+</main>
+
+
+<footer>
+
+    <div class="footer-logo">
+        Food<span>Link</span>
+    </div>
+
+    <p>
+        {% trans "Fresh Food. Global Taste. One Connection." %}
+    </p>
+
+    <div class="footer-links">
+
+        <a href="{% url 'about' %}">{% trans "About" %}</a>
+
+        <a href="{% url 'contact' %}">{% trans "Contact" %}</a>
+
+        <a href="{% url 'faq' %}">{% trans "FAQ" %}</a>
+
+    </div>
+
+    <small>
+        © {% now "Y" %} Food Link. {% trans "All rights reserved." %}
+    </small>
+
+</footer>
+
+</body>
+</html>

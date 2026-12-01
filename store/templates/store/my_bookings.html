@@ -1,0 +1,430 @@
+
+{% extends "store/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "My Bookings" %} | Food Link{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/booking.css' %}">
+
+<style>
+.my-bookings-page {
+    background: #fffaf7;
+    min-height: 80vh;
+    padding: 55px 20px 90px;
+    color: #242832;
+}
+
+.my-bookings-container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.my-bookings-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.my-bookings-heading span {
+    color: #e85d35;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.my-bookings-heading h1 {
+    font-size: clamp(30px, 5vw, 45px);
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.my-bookings-heading p {
+    color: #777;
+    font-size: 15px;
+}
+
+.booking-count {
+    display: inline-block;
+    background: #fff0e9;
+    color: #e85d35;
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.my-bookings-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.my-booking-card {
+    background: white;
+    border: 1px solid #f0e7e1;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.045);
+    transition: .25s ease;
+}
+
+.my-booking-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.08);
+}
+
+.my-booking-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #f1ebe6;
+}
+
+.my-booking-restaurant {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.my-booking-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #fff0e9;
+    border-radius: 14px;
+    font-size: 23px;
+}
+
+.my-booking-restaurant h3 {
+    font-size: 17px;
+    margin: 0;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.my-booking-restaurant small {
+    display: block;
+    color: #999;
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+.booking-status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background: #fff5dc;
+    color: #a66b00;
+}
+
+.status-confirmed {
+    background: #e4f8ec;
+    color: #168348;
+}
+
+.status-cancelled {
+    background: #ffe9e9;
+    color: #c63838;
+}
+
+.status-default {
+    background: #eee;
+    color: #555;
+}
+
+.my-booking-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding: 22px 0;
+}
+
+.booking-detail-label {
+    color: #999;
+    font-size: 11px;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.booking-detail-value {
+    color: #292d35;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.booking-request {
+    background: #fff9f5;
+    border-radius: 10px;
+    padding: 13px;
+    margin-bottom: 17px;
+}
+
+.booking-request strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.booking-request p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.my-booking-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid #f1ebe6;
+    padding-top: 15px;
+}
+
+.my-booking-footer span {
+    font-size: 11px;
+    color: #999;
+}
+
+.booking-new-btn {
+    display: inline-block;
+    background: #e85d35;
+    color: white;
+    text-decoration: none;
+    padding: 11px 18px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.booking-new-btn:hover {
+    background: #ca4726;
+    color: white;
+}
+
+.no-bookings {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    background: white;
+    padding: 55px 25px;
+    border-radius: 20px;
+    border: 1px solid #f0e7e1;
+}
+
+.no-bookings-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.no-bookings h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.no-bookings p {
+    color: #888;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+@media(max-width: 750px) {
+    .my-bookings-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 480px) {
+    .my-bookings-page {
+        padding: 35px 12px 60px;
+    }
+
+    .my-booking-card {
+        padding: 17px;
+    }
+
+    .my-booking-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .my-booking-details {
+        gap: 15px;
+    }
+
+    .my-booking-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="my-bookings-page">
+    <div class="my-bookings-container">
+
+        <div class="my-bookings-heading">
+            <span>{% trans "FOOD LINK EXPERIENCE" %}</span>
+
+            <h1>{% trans "My Bookings" %}</h1>
+
+            <p>
+                {% trans "Manage your restaurant reservations in one place." %}
+            </p>
+
+            <div class="booking-count">
+                {% blocktrans count counter=bookings|length %}
+                    {{ counter }} Reservation
+                {% plural %}
+                    {{ counter }} Reservations
+                {% endblocktrans %}
+            </div>
+        </div>
+
+        {% if bookings %}
+
+            <div class="my-bookings-list">
+
+                {% for booking in bookings %}
+
+                    <article class="my-booking-card">
+
+                        <div class="my-booking-top">
+
+                            <div class="my-booking-restaurant">
+                                <div class="my-booking-icon">🍽️</div>
+
+                                <div>
+                                    <h3>{{ booking.restaurant_name }}</h3>
+                                    <small>{% trans "Restaurant Reservation" %}</small>
+                                </div>
+                            </div>
+
+                            {% if booking.status == "Pending" %}
+                                <span class="booking-status status-pending">
+                                    ● {% trans "Pending" %}
+                                </span>
+                            {% elif booking.status == "Confirmed" %}
+                                <span class="booking-status status-confirmed">
+                                    ● {% trans "Confirmed" %}
+                                </span>
+                            {% elif booking.status == "Cancelled" %}
+                                <span class="booking-status status-cancelled">
+                                    ● {% trans "Cancelled" %}
+                                </span>
+                            {% else %}
+                                <span class="booking-status status-default">
+                                    {{ booking.get_status_display }}
+                                </span>
+                            {% endif %}
+
+                        </div>
+
+                        <div class="my-booking-details">
+
+                            <div>
+                                <span class="booking-detail-label">
+                                    📅 {% trans "BOOKING DATE" %}
+                                </span>
+
+                                <div class="booking-detail-value">
+                                    {{ booking.booking_date|date:"M d, Y" }}
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="booking-detail-label">
+                                    🕒 {% trans "BOOKING TIME" %}
+                                </span>
+
+                                <div class="booking-detail-value">
+                                    {{ booking.booking_time|time:"H:i" }}
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="booking-detail-label">
+                                    👥 {% trans "GUESTS" %}
+                                </span>
+
+                                <div class="booking-detail-value">
+                                    {% blocktrans with count=booking.guests %}
+                                        {{ count }} People
+                                    {% endblocktrans %}
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="booking-detail-label">
+                                    👤 {% trans "CUSTOMER" %}
+                                </span>
+
+                                <div class="booking-detail-value">
+                                    {{ booking.customer_name }}
+                                </div>
+                            </div>
+
+                        </div>
+
+                        {% if booking.special_request %}
+                            <div class="booking-request">
+                                <strong>{% trans "Special Request" %}</strong>
+                                <p>{{ booking.special_request }}</p>
+                            </div>
+                        {% endif %}
+
+                        <div class="my-booking-footer">
+                            <span>
+                                {% blocktrans with date=booking.created_at|date:"M d, Y" %}
+                                    Reserved on {{ date }}
+                                {% endblocktrans %}
+                            </span>
+
+                            <a href="{% url 'booking' %}" class="booking-new-btn">
+                                {% trans "Book Again" %} →
+                            </a>
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="no-bookings">
+                <div class="no-bookings-icon">🍽️</div>
+
+                <h2>{% trans "No Bookings Yet" %}</h2>
+
+                <p>
+                    {% blocktrans %}You haven't made any restaurant reservations yet. Discover your favorite restaurant and reserve your table today!{% endblocktrans %}
+                </p>
+
+                <a href="{% url 'booking' %}" class="booking-new-btn">
+                    {% trans "Make a Reservation" %} →
+                </a>
+            </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

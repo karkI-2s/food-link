@@ -1,0 +1,457 @@
+
+{% extends "store/base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Track Your Order" %} | Food Link{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/tracking.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="tracking-page">
+
+    <!-- HERO -->
+    <section class="tracking-hero">
+
+        <div class="tracking-hero-content">
+
+            <span class="tracking-label">
+                {% trans "FOOD LINK DELIVERY" %}
+            </span>
+
+            <h1>
+                {% trans "Track Your" %}
+                <span>{% trans "Order." %}</span>
+            </h1>
+
+            <p>
+                {% trans "Your favorite food is on its way. Follow your order journey and stay updated." %}
+            </p>
+
+        </div>
+
+        <div class="tracking-hero-icon">📦</div>
+
+    </section>
+
+
+    <div class="tracking-container">
+
+
+        <!-- ORDER HEADER -->
+        <section class="tracking-order-header">
+
+            <div>
+
+                <span class="tracking-small-label">
+                    {% trans "ORDER NUMBER" %}
+                </span>
+
+                <h2>#{{ order.id }}</h2>
+
+                <p>
+                    {% trans "Placed on" %}
+                    {{ order.created_at|date:"F d, Y" }}
+                </p>
+
+            </div>
+
+
+            <div class="tracking-header-status">
+
+                <span class="tracking-small-label">
+                    {% trans "CURRENT STATUS" %}
+                </span>
+
+                <strong>
+                    {% with status=order.status|default:"processing"|lower %}
+                        {% if status == "processing" %}
+                            {% trans "Processing" %}
+                        {% elif status == "confirmed" %}
+                            {% trans "Confirmed" %}
+                        {% elif status == "shipped" %}
+                            {% trans "Shipped" %}
+                        {% elif status == "delivered" %}
+                            {% trans "Delivered" %}
+                        {% elif status == "cancelled" %}
+                            {% trans "Cancelled" %}
+                        {% elif status == "pending" %}
+                            {% trans "Pending" %}
+                        {% else %}
+                            {{ order.get_status_display|default:order.status }}
+                        {% endif %}
+                    {% endwith %}
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRACKING TIMELINE -->
+        <section class="tracking-card">
+
+            <div class="tracking-card-heading">
+
+                <div>
+
+                    <span class="tracking-small-label">
+                        {% trans "DELIVERY JOURNEY" %}
+                    </span>
+
+                    <h2>
+                        {% trans "Where Is My Order?" %}
+                    </h2>
+
+                </div>
+
+                <span class="live-status">
+                    ● {% trans "ORDER UPDATE" %}
+                </span>
+
+            </div>
+
+
+            {% with current_status=order.status|lower %}
+
+            <div class="tracking-timeline">
+
+
+                <!-- PROCESSING -->
+                <div class="tracking-step
+                    {% if current_status == 'processing' or current_status == 'confirmed' or current_status == 'shipped' or current_status == 'delivered' %}completed{% endif %}">
+
+                    <div class="tracking-step-icon">✓</div>
+
+                    <div class="tracking-step-content">
+
+                        <h3>
+                            {% trans "Order Processing" %}
+                        </h3>
+
+                        <p>
+                            {% trans "Your order has been received." %}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONFIRMED -->
+                <div class="tracking-step
+                    {% if current_status == 'confirmed' or current_status == 'shipped' or current_status == 'delivered' %}completed{% endif %}">
+
+                    <div class="tracking-step-icon">✓</div>
+
+                    <div class="tracking-step-content">
+
+                        <h3>
+                            {% trans "Order Confirmed" %}
+                        </h3>
+
+                        <p>
+                            {% trans "Your order has been confirmed." %}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SHIPPED -->
+                <div class="tracking-step
+                    {% if current_status == 'shipped' or current_status == 'delivered' %}completed{% endif %}">
+
+                    <div class="tracking-step-icon">🚚</div>
+
+                    <div class="tracking-step-content">
+
+                        <h3>
+                            {% trans "Order Shipped" %}
+                        </h3>
+
+                        <p>
+                            {% trans "Your package is on its way." %}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DELIVERED -->
+                <div class="tracking-step
+                    {% if current_status == 'delivered' %}completed{% endif %}">
+
+                    <div class="tracking-step-icon">🏠</div>
+
+                    <div class="tracking-step-content">
+
+                        <h3>
+                            {% trans "Delivered" %}
+                        </h3>
+
+                        <p>
+                            {% trans "Your order has reached its destination." %}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+            {% endwith %}
+
+        </section>
+
+
+        <!-- DELIVERY INFORMATION -->
+        <div class="tracking-information-grid">
+
+
+            <!-- DELIVERY ADDRESS -->
+            <section class="tracking-info-card">
+
+                <div class="tracking-info-title">
+
+                    <span>📍</span>
+
+                    <h2>
+                        {% trans "Delivery Address" %}
+                    </h2>
+
+                </div>
+
+
+                <div class="tracking-address">
+
+                    <strong>{{ order.full_name }}</strong>
+
+                    <p>{{ order.address }}</p>
+
+                    <p>
+                        {{ order.city }}
+
+                        {% if order.country %}
+                            , {{ order.country }}
+                        {% endif %}
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ORDER INFORMATION -->
+            <section class="tracking-info-card">
+
+                <div class="tracking-info-title">
+
+                    <span>💳</span>
+
+                    <h2>
+                        {% trans "Order Information" %}
+                    </h2>
+
+                </div>
+
+
+                <div class="tracking-info-row">
+
+                    <span>
+                        {% trans "Order ID" %}
+                    </span>
+
+                    <strong>#{{ order.id }}</strong>
+
+                </div>
+
+
+                <div class="tracking-info-row">
+
+                    <span>
+                        {% trans "Order Date" %}
+                    </span>
+
+                    <strong>
+                        {{ order.created_at|date:"M d, Y" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="tracking-info-row">
+
+                    <span>
+                        {% trans "Payment Method" %}
+                    </span>
+
+                    <strong>
+                        {{ order.get_payment_method_display|default:order.payment_method|default:_("Not specified") }}
+                    </strong>
+
+                </div>
+
+
+                <div class="tracking-info-row">
+
+                    <span>
+                        {% trans "Total Amount" %}
+                    </span>
+
+                    <strong class="tracking-total">
+                        ¥{{ order.grand_total }}
+                    </strong>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- ORDER ITEMS -->
+        <section class="tracking-card tracking-products">
+
+            <div class="tracking-card-heading">
+
+                <div>
+
+                    <span class="tracking-small-label">
+                        {% trans "YOUR PURCHASE" %}
+                    </span>
+
+                    <h2>
+                        {% trans "Ordered Products" %}
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            {% for item in order.items.all %}
+
+                <div class="tracking-product-row">
+
+
+                    <!-- PRODUCT IMAGE -->
+                    <div class="tracking-product-image">
+
+                        {% if item.product.image %}
+
+                            <img
+                                src="{{ item.product.image.url }}"
+                                alt="{{ item.product.name }}"
+                                loading="lazy"
+                            >
+
+                        {% else %}
+
+                            <span>🍲</span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- PRODUCT INFORMATION -->
+                    <div class="tracking-product-info">
+
+                        <strong>
+                            {{ item.product.name }}
+                        </strong>
+
+                        <span>
+                            {% trans "Quantity" %}: {{ item.quantity }}
+                        </span>
+
+                    </div>
+
+
+                    <strong class="tracking-product-price">
+                        ¥{{ item.price }}
+                    </strong>
+
+                </div>
+
+
+            {% empty %}
+
+
+                <div class="tracking-empty">
+
+                    <span>📦</span>
+
+                    <p>
+                        {% trans "Product details are not available." %}
+                    </p>
+
+                </div>
+
+
+            {% endfor %}
+
+
+            <div class="tracking-total-row">
+
+                <span>
+                    {% trans "Order Total" %}
+                </span>
+
+                <strong>
+                    ¥{{ order.grand_total }}
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUPPORT -->
+        <section class="tracking-support">
+
+            <div class="tracking-support-icon">
+                💬
+            </div>
+
+
+            <div>
+
+                <h3>
+                    {% trans "Need Help With Your Order?" %}
+                </h3>
+
+                <p>
+                    {% trans "Our support team is ready to help you." %}
+                </p>
+
+            </div>
+
+
+            <a href="{% url 'contact' %}">
+                {% trans "Contact Support" %} →
+            </a>
+
+        </section>
+
+
+        <!-- BACK BUTTON -->
+        <div class="tracking-back">
+
+            <a href="{% url 'my_orders' %}">
+                ← {% trans "Back to My Orders" %}
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,154 @@
+
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% trans "Order Successful" %} | Food Link</title>
+
+    <link rel="stylesheet" href="{% static 'css/pages/order_success.css' %}">
+</head>
+
+<body>
+
+<div class="success-page">
+
+    <nav class="success-nav">
+
+        <a href="{% url 'home' %}" class="logo">
+            Food<span>Link</span>
+        </a>
+
+        <a href="{% url 'shop' %}" class="continue-link">
+            {% trans "Continue Shopping" %} →
+        </a>
+
+    </nav>
+
+
+    <main class="success-container">
+
+        <div class="success-card">
+
+            <div class="success-icon">✓</div>
+
+            <span class="success-label">
+                {% trans "ORDER CONFIRMED" %}
+            </span>
+
+            <h1>
+                {% trans "Thank You for Your Order!" %}
+            </h1>
+
+            <p class="success-message">
+                {% trans "Your delicious food journey starts here. We have received your order successfully." %}
+            </p>
+
+
+            <!-- ORDER NUMBER -->
+            <div class="order-number">
+
+                <span>{% trans "ORDER NUMBER" %}</span>
+
+                <strong>#FL-{{ order.id }}</strong>
+
+            </div>
+
+
+            <!-- ORDER INFORMATION -->
+            <div class="order-info">
+
+                <div>
+
+                    <span>{% trans "Customer" %}</span>
+
+                    <strong>
+                        {{ order.full_name }}
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>{% trans "Order Date" %}</span>
+
+                    <strong>
+                        {{ order.created_at|date:"M d, Y" }}
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>{% trans "Payment Method" %}</span>
+
+                    <strong>
+                        {{ order.get_payment_method_display|default:order.payment_method }}
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>{% trans "Order Status" %}</span>
+
+                    <strong class="status">
+                        {{ order.get_status_display|default:order.status }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOTAL AMOUNT -->
+            <div class="total-box">
+
+                <span>{% trans "Total Amount" %}</span>
+
+                <strong>
+                    ¥{{ order.grand_total }}
+                </strong>
+
+            </div>
+
+
+            <!-- SUCCESS ACTIONS -->
+            <div class="success-actions">
+
+                <a href="{% url 'order_detail' order.id %}" class="primary-btn">
+                    {% trans "Track Your Order" %} →
+                </a>
+
+                <a href="{% url 'shop' %}" class="secondary-btn">
+                    {% trans "Continue Shopping" %}
+                </a>
+
+            </div>
+
+
+            <!-- SUPPORT MESSAGE -->
+            <p class="support-text">
+                {% trans "Need help? Contact our Food Link support team." %}
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <footer>
+        © {% now "Y" %} Food Link.
+        {% trans "Fresh Food, Global Taste." %}
+    </footer>
+
+</div>
+
+</body>
+</html>
